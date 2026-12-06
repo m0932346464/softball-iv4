@@ -1594,7 +1594,7 @@ async function autoUpload() {
     for (const x of [s, p]) {
       if (!x || !x.link || !x.rows.some(r => r.res.some(Boolean))) continue;
       if (x.upload && x.upload.gid === g.id && x.upload.sig === sigOf(x)) continue;   // 這份已上傳過且沒改過
-      const side = x.link.side, P = buildPayload(x), ref = T.collection('uploads').doc();
+      const side = x.teamId && g.awayId === x.teamId ? 'away' : x.teamId && g.homeId === x.teamId ? 'home' : x.link.side, P = buildPayload(x), ref = T.collection('uploads').doc();   // 以紀錄表上的隊伍對到場次的先後攻，避免賽程先後攻和現場不同時標錯隊
       await ref.set({ gameId: g.id, gameNo: String(g.gameNo || ''), teamId: g[side + 'Id'] || x.teamId || '', side, sheetId: x.id, team: x.team || '', date: x.date || '', paCount: P.pas.length,
         runs: P.innings.reduce((a, b) => a + b, 0), payload: JSON.stringify(P), status: 'pending', createdBy: UP.user.uid, createdByName: UP.name || UP.user.email || '', createdAt: UPFB.TS(), at: Date.now(), auto: true });
       x.upload = { id: ref.id, tid: s.link.tid, gid: g.id, side, at: Date.now(), sig: 0 }; x.upload.sig = sigOf(x);
