@@ -1067,8 +1067,8 @@ async function loadHistory() {
           out.push({ id: d.id, tid: t.id, tname: t.name, ...b, glabel: g ? `${g.gameNo ? '#' + g.gameNo + ' ' : ''}vs ${tnm[opp] || '—'}${dt ? ` ${dt.m}/${dt.d}` : ''}` : '', gsort: g && g.scheduledAt ? g.scheduledAt.seconds : 0 }); });
         try {   // 守備：這隊防守時（對手打擊）的打席，有記失誤守備員或投手
           const ds = await col(t.id, 'balls').where('defTeamId', '==', td.id).get(), gm2 = t.id === U.tid ? Object.fromEntries(D.games.map(g => [g.id, g])) : gm;
-          ds.docs.forEach(d => { const b = d.data(), g = gm2[b.gameId], dt = g && tpe(g.scheduledAt);
-            outDef.push({ id: d.id, tid: t.id, tname: t.name, ...b, glabel: g ? `${g.gameNo ? '#' + g.gameNo + ' ' : ''}vs ${tnm[b.teamId] || '—'}${dt ? ` ${dt.m}/${dt.d}` : ''}` : '', gsort: g && g.scheduledAt ? g.scheduledAt.seconds : 0 }); });
+          ds.docs.forEach(d => { const b = d.data(), g = gm2[b.gameId], dt = g && tpe(g.scheduledAt), opp = g && (g.awayId === td.id ? g.homeId : g.homeId === td.id ? g.awayId : b.teamId);   // 對手＝這一場的另一隊（從防守方角度看）
+            outDef.push({ id: d.id, tid: t.id, tname: t.name, ...b, glabel: g ? `${g.gameNo ? '#' + g.gameNo + ' ' : ''}vs ${tnm[opp] || '—'}${dt ? ` ${dt.m}/${dt.d}` : ''}` : '', gsort: g && g.scheduledAt ? g.scheduledAt.seconds : 0 }); });
         } catch (_) {}
       }
     } catch (e) { /* 無權限或無資料時略過 */ }

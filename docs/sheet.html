@@ -1323,7 +1323,7 @@ function renderDef() {
 function openDef() { renderDef(); $('dlg-def').showModal(); }
 function defSaveLast() { const d = defOf(sh()); try { const m = JSON.parse(localStorage.getItem(DKEY) || '{}'); m[d.teamId || d.team] = d.pos; localStorage.setItem(DKEY, JSON.stringify(m)); } catch (_) {} }
 $('defbtn').onclick = openDef;
-$('def-team').onchange = e => { const d = defOf(sh()); d.teamId = e.target.value; d.team = ((RO.teams || []).find(t => t.id === d.teamId) || {}).name || ''; save(); renderDef(); };
+$('def-team').onchange = e => { const d = defOf(sh()); if (e.target.value && e.target.value === sh().teamId) { toast(`這張表記「${sh().team}」打擊，防守方要選對手`); e.target.value = d.teamId || ''; return; } d.teamId = e.target.value; d.team = ((RO.teams || []).find(t => t.id === d.teamId) || {}).name || ''; save(); renderDef(); };
 $('def-grid').addEventListener('change', e => { const pos = e.target.dataset.pos; if (!pos) return; const d = defOf(sh()), v = e.target.value.trim();
   defChange(d, pos, v); save(); renderDef(); renderDefBtn(); });
 $('def-last').onclick = () => { const d = defOf(sh()); try { const m = JSON.parse(localStorage.getItem(DKEY) || '{}'); const pos = m[d.teamId || d.team]; if (!pos) return; d.pos = Object.assign({}, pos); d.pits = pos.P ? [{ no: pos.P, inn: sh().inning || 1 }] : []; defSnap(d); save(); renderDef(); renderDefBtn(); toast('已帶入上一場的守位，有變動直接改'); } catch (_) {} };
