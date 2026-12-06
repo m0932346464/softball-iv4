@@ -1403,7 +1403,8 @@ function defHTML(p, tm) {
   const posOf = b => b.result === 'E' ? b.errPos : (xErrOf(p, b) || {}).pos;
   const byPos = {}; E.forEach(b => byPos[posOf(b)] = (byPos[posOf(b)] || 0) + 1);
   const eg = E.filter(cur).length;
-  let h = `<div class="st-grp"><b>防守失誤</b><small>${seen ? `合計 ${E.length} 次（本場 ${eg}・歷屆 ${E.length - eg}）` : '還沒有守備紀錄'}</small>`;
+  const reN = (D.histAll || []).filter(b => b.gameId !== U.gid).concat(D.gameBalls).filter(b => b.reOut && isMine(p, b)).length;
+  let h = (reN ? `<div class="st-grp"><b>跑壘出局</b><small>合計 ${reN} 次（上壘後在壘間出局，RE）</small></div>` : '') + `<div class="st-grp"><b>防守失誤</b><small>${seen ? `合計 ${E.length} 次（本場 ${eg}・歷屆 ${E.length - eg}）` : '還沒有守備紀錄'}</small>`;
   if (!seen) h += `<p class="note" style="margin:4px 0 0;font-size:12px">對手打擊的紀錄表填了「🧤 守備」名單並上傳匯入後，這裡會出現個人失誤與投手數據</p>`;
   else if (!E.length) h += `<p class="note" style="margin:4px 0 0;font-size:12px">沒有失誤紀錄 👍</p>`;
   else h += `<button type="button" class="ghost sm" id="err-map" style="margin:4px 0">${U.scope === 'batterErr' ? '✓ 球場圖顯示失誤落點中（切回打擊）' : '在球場圖看失誤落點'}</button><div class="lg" style="flex-wrap:wrap">${Object.entries(byPos).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span>${DPOSL[k] || '未指定'} ${n}</span>`).join('')}</div>

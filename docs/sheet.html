@@ -58,7 +58,7 @@ select.btn{padding-right:6px;max-width:260px}
 .hint{position:absolute;left:10px;top:8px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--surface) 85%,transparent);padding:2px 6px;border-radius:6px}
 .hint b{color:var(--cur)}
 /* code pad */
-.pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:6px}
+.pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:6px}
 .pad .grp{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
 .pad .grp::after{content:"";flex:1;border-top:1px dashed var(--rule)}
 .code{border:1px solid var(--rule);border-radius:7px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:42px;justify-content:center}
@@ -106,6 +106,7 @@ table.sheet{border-collapse:collapse;width:100%;min-width:540px;font-variant-num
 .chip small{font-weight:500;color:var(--muted);margin-left:3px}
 .chip.sel{background:#c2410c;border-color:#c2410c;color:#fff}.chip.sel small{color:#fde7d9}
 .chip.fe.sel{background:#b91c1c;border-color:#b91c1c}
+#ro-row.flash{outline:2px solid #b91c1c;border-radius:8px}
 td.res sub.fe{font-size:10px;color:#b91c1c;font-weight:900;margin-left:1px;vertical-align:baseline}
 #dlg-def .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:8px 0}
 #dlg-def .drow{display:flex;align-items:center;gap:8px;font-size:15px}
@@ -235,7 +236,7 @@ html,body{overflow:hidden}
 .pq small{font-weight:500;font-size:11.5px;color:var(--muted)}
 .pq[hidden]{display:none}
 /* 下方結果面板壓縮：組名放左邊、按鈕變矮，讓出空間給球場 */
-.pad{grid-template-columns:42px repeat(8,minmax(0,1fr));gap:4px;padding:5px}
+.pad{grid-template-columns:42px repeat(7,minmax(0,1fr));gap:4px;padding:5px}
 .pad .grp{grid-column:auto;margin:0;font-size:11px;line-height:1.2;justify-content:center;text-align:center;writing-mode:horizontal-tb}
 .pad .grp::after{display:none}
 .code{min-height:34px;padding:2px;line-height:1.05}
@@ -485,7 +486,7 @@ const RINGS = [
 const FOUL = [[8.5, '25F', '23F'], [36, '5F', '3F'], [46, '5DF', '3DF'], [56, '75F', '95F'], [67, '7F', '9F'], [999, '7DF', '9DF']];
 const RES = [
   { g: '上壘', cls: 'hit', list: [['1B', '一壘'], ['2B', '二壘'], ['3B', '三壘'], ['HR', '全壘'], ['BB', '保送'], ['FC', '野選'], ['E', '失誤上壘']] },
-  { g: '出局', cls: 'out', list: [['F', '高飛接殺'], ['G', '滾地封殺'], ['L', '平飛接殺'], ['FS', '高犧推進'], ['GS', '滾犧推進'], ['K', '三振'], ['DP', '雙殺'], ['RE', '跑壘失誤']] }
+  { g: '出局', cls: 'out', list: [['F', '高飛接殺'], ['G', '滾地封殺'], ['L', '平飛接殺'], ['FS', '高犧推進'], ['GS', '滾犧推進'], ['K', '三振'], ['DP', '雙殺']] }
 ];
 const NOLOC = new Set(['BB', 'K']);
 const PA = 4;                                   // 每人固定 4 個打席欄（同紙本）
@@ -534,6 +535,7 @@ function prep(r) {   // 每個打席各自記：sc＝這個打席上壘後有沒
   if (!r.id) r.id = 'w' + Math.random().toString(36).slice(2, 9);
   if (!r.sc) r.sc = Array(PA).fill('');
   if (!r.rbi) r.rbi = Array(PA).fill(0);
+  if (!r.ro) r.ro = Array(PA).fill('');   // ro＝這個打席上壘後在壘間出局（跑壘出局 RE），記在哪個打席發生
   if (!r.pr) r.pr = Array(PA).fill(null);
   if (!r.inn) r.inn = Array(PA).fill(0);
   if (!r.fe) r.fe = Array(PA).fill(''); if (!r.fen) r.fen = Array(PA).fill(''); if (!r.pit) r.pit = Array(PA).fill(''); if (!r.dv) r.dv = Array(PA).fill(0); if (!r.xe) r.xe = Array(PA).fill(''); if (!r.xen) r.xen = Array(PA).fill('');   // 安打加記失誤：守位、背號（逗號分隔）   // 失誤守位、當時守該位的背號、當時投手背號   // 這個打席在第幾局（按「換局」切換）   // 代跑：{ no: 代跑背號, swap: 是否換人 }
@@ -723,6 +725,7 @@ function renderPad() {
   h += `<div class="grp">其他</div><div class="rowtools">
     <button type="button" class="code etc" data-pr="1" style="min-width:70px"><b>PR</b><span>代跑</span></button>
     <button type="button" class="code etc" id="subbtn" style="min-width:70px"><b>PH</b><span>代打</span></button>
+    <button type="button" class="code etc" id="rebtn" style="min-width:70px"><b>RE</b><span>跑壘出局</span></button>
     <button type="button" class="btn" id="clr">清除這一格</button>
     <button type="button" class="btn pri" id="next" style="margin-left:auto">下一棒 ▶</button></div>`;
   $('pad').innerHTML = h;
@@ -752,7 +755,7 @@ function render() {
     h += `<tr class="${r.sub ? 'sub' : ''}${gone ? ' gone' : ''}${on ? ' cur' : ''}${dup ? ' dup' : ''}"${dup ? ' title="同一位球員同時在兩個棒次上場，請修正背號或替補"' : ''}><td class="ord" title="${r.sub ? '替補' : '先發'}">${r.slot || ''}${r.sub ? '<span class="tsub">替</span>' : ''}</td><td class="no${r.name && (isF(pOfRow(r)) || noSex(pOfRow(r))) ? ' fem' : ''}"><input data-no="${i}" inputmode="numeric" value="${r.no}" aria-label="第 ${r.ord} 棒背號">${r.name ? femCorner(pOfRow(r)) : ''}</td>${nameCell(r, i)}`;
     for (let k = 0; k < n; k++) h += `<td class="c loc${(r.loc[k] || '').length >= 4 ? ' long' : ''}${on && k === c.c ? (c.k === 'loc' ? ' on' : ' pair') : ''}" data-r="${i}" data-c="${k}" data-k="loc">${r.loc[k] || ''}${r.inn[k] && (r.loc[k] || r.res[k]) ? `<sub class="inn" title="第 ${r.inn[k]} 局">${r.inn[k]}</sub>` : ''}</td>`;
     h += `<td class="note"><input data-note="${i}:locNote" value="${r.locNote.replace(/"/g, '&quot;')}" aria-label="落點備註"></td>`;
-    for (let k = 0; k < n; k++) h += `<td class="c res${on && k === c.c ? (c.k === 'res' ? ' on' : ' pair') : ''}" data-r="${i}" data-c="${k}" data-k="res">${r.res[k] || ''}${r.res[k] === 'E' && r.fe && r.fe[k] ? `<sub class="fe" title="${DPOSL[r.fe[k]]}失誤${r.fen[k] ? ' #' + r.fen[k] : ''}">${DSHORT[r.fe[k]]}</sub>` : ''}${r.xe && r.xe[k] ? `<sub class="fe" title="加記失誤：${r.xe[k].split(',').map(x => DPOSL[x]).join('、')}">+${r.xe[k].split(',').map(x => DSHORT[x]).join('')}</sub>` : ''}${r.rbi[k] ? `<sup>${r.rbi[k]}</sup>` : ''}${r.sc[k] ? '<i class="run">●</i>' : ''}${r.pr[k] ? `<span class="prm" title="${r.pr[k].swap ? '換人代跑' : '臨時代跑'}">PR${r.pr[k].no}</span>` : ''}</td>`;
+    for (let k = 0; k < n; k++) h += `<td class="c res${on && k === c.c ? (c.k === 'res' ? ' on' : ' pair') : ''}" data-r="${i}" data-c="${k}" data-k="res">${r.res[k] || ''}${r.res[k] === 'E' && r.fe && r.fe[k] ? `<sub class="fe" title="${DPOSL[r.fe[k]]}失誤${r.fen[k] ? ' #' + r.fen[k] : ''}">${DSHORT[r.fe[k]]}</sub>` : ''}${r.ro && r.ro[k] ? '<sub class="fe" title="跑壘出局">RE</sub>' : ''}${r.xe && r.xe[k] ? `<sub class="fe" title="加記失誤：${r.xe[k].split(',').map(x => DPOSL[x]).join('、')}">+${r.xe[k].split(',').map(x => DSHORT[x]).join('')}</sub>` : ''}${r.rbi[k] ? `<sup>${r.rbi[k]}</sup>` : ''}${r.sc[k] ? '<i class="run">●</i>' : ''}${r.pr[k] ? `<span class="prm" title="${r.pr[k].swap ? '換人代跑' : '臨時代跑'}">PR${r.pr[k].no}</span>` : ''}</td>`;
     h += `<td class="note"><input data-note="${i}:resNote" value="${r.resNote.replace(/"/g, '&quot;')}" aria-label="結果備註"></td><td class="num r${on && c.k === 'stat' ? ' on' : ''}" data-n="${i}" data-f="R">${r.R || ''}</td><td class="num${on && c.k === 'stat' ? ' on' : ''}" data-n="${i}" data-f="RBI">${r.RBI || ''}</td></tr>`;
   });
   const lr = lineRuns(s), lrTxt = lr.length ? '逐局得分：' + lr.map((v, i) => `${i + 1}局 ${v}`).join('｜') : '', ex = s.prExtra || {}, exTxt = Object.keys(ex).map(k => `#${k}×${ex[k]}`).join('、'), tR = s.rows.reduce((a, r) => a + (r.R || 0), 0) + Object.values(ex).reduce((a, b) => a + b, 0), tB = s.rows.reduce((a, r) => a + (r.RBI || 0), 0);
@@ -998,7 +1001,10 @@ $('gamebar').onclick = e => { const b = e.target.closest('[data-go]'); if (!b ||
 /* ---------- 換局 ---------- */
 /* 出局數：F、G、K、FS、GS、RE、FC 各 1，DP 2；可點圓點修正（例如野選沒有人出局） */
 const OUTV = { F: 1, G: 1, L: 1, K: 1, FS: 1, GS: 1, RE: 1, FC: 1, DP: 2 };
-function outsIn(s, inn) { let n = (s.outAdj && s.outAdj[inn]) || 0; s.rows.forEach(r => r.res.forEach((v, k) => { if (v && (r.inn[k] || 0) === inn) n += OUTV[v] || 0; })); return Math.max(0, n); }
+function outsIn(s, inn) { let n = (s.outAdj && s.outAdj[inn]) || 0; const byId = {}; s.rows.forEach(r => byId[r.id] = r);
+  s.rows.forEach(r => r.res.forEach((v, k) => { if (v && (r.inn[k] || 0) === inn) n += OUTV[v] || 0;
+    if (v && r.ro && r.ro[k]) { const [bid, bk] = r.ro[k].split(':'), e = byId[bid]; if (e && (e.inn[+bk] || 0) === inn) n++; } }));   // 跑壘出局算在發生的那一局
+  return Math.max(0, n); }
 function autoInning() { const s = sh(), n = s.inning || 1; toast(`三人出局！${nextHalf(n)}`); }
 $('outs').onclick = e => { const d = e.target.closest('[data-o]'); if (!d) return; const s = sh(), inn = s.inning || 1, cur = Math.min(3, outsIn(s, inn)), want = +d.dataset.o === cur ? cur - 1 : +d.dataset.o;
   snap(); s.outAdj = s.outAdj || {}; s.outAdj[inn] = ((s.outAdj[inn] || 0) + want - cur); save(); render();
@@ -1022,9 +1028,9 @@ function buildPayload(s) {
   const pas = [];
   for (let k = 0; k < PA; k++) for (let sl = 1; sl <= n; sl++) {
     const i = at(sl, k); if (i < 0) continue; const r = s.rows[i]; if (!r.res[k]) continue;
-    const key = r.id + ':' + k, scorers = [];
-    s.rows.forEach(x => x.sc.forEach((v, j) => { if (v === key) scorers.push(x.pr[j] ? x.pr[j].no : x.no); }));
-    pas.push({ slot: r.slot, sub: r.sub || 0, no: r.no, pid: r.pid || '', round: k + 1, inn: r.inn[k] || 1, zone: r.loc[k] && r.loc[k] !== '—' ? r.loc[k] : '', res: r.res[k], rbi: r.rbi[k] || 0, pr: r.pr[k] || null, scorers, fe: r.fe && r.fe[k] || '', feNo: r.fen && r.fen[k] || '', xe: r.xe && r.xe[k] || '', xeNo: r.xen && r.xen[k] || '', pitNo: r.pit && r.pit[k] || '' });
+    const key = r.id + ':' + k, scorers = [], runOuts = [];
+    s.rows.forEach(x => { x.sc.forEach((v, j) => { if (v === key) scorers.push(x.pr[j] ? x.pr[j].no : x.no); }); (x.ro || []).forEach((v, j) => { if (v === key) runOuts.push(x.pr[j] ? x.pr[j].no : x.no); }); });
+    pas.push({ slot: r.slot, sub: r.sub || 0, no: r.no, pid: r.pid || '', round: k + 1, inn: r.inn[k] || 1, zone: r.loc[k] && r.loc[k] !== '—' ? r.loc[k] : '', res: r.res[k], rbi: r.rbi[k] || 0, pr: r.pr[k] || null, scorers, runOuts, reOut: !!(r.ro && r.ro[k]), fe: r.fe && r.fe[k] || '', feNo: r.fen && r.fen[k] || '', xe: r.xe && r.xe[k] || '', xeNo: r.xen && r.xen[k] || '', pitNo: r.pit && r.pit[k] || '' });
   }
   return { v: 1, head: { team: s.team, field: s.field, weather: s.weather, wind: s.wind, date: s.date, time: s.time }, innings: lineRuns(s), lineup: s.rows.filter(r => r.no).map(r => ({ slot: r.slot, sub: r.sub || 0, no: r.no, from: r.from || 0, pid: r.pid || '', name: r.name || '' })), teamId: s.teamId || '', def: s.def ? { teamId: s.def.teamId || '', pos: s.def.pos || {}, pits: s.def.pits || [] } : null, pas };
 }
@@ -1325,22 +1331,41 @@ $('def-swap').onclick = () => { const v = $('def-newp').value.trim(), d = defOf(
   const old = d.pos.P; defChange(d, 'P', v); $('def-newp').value = ''; save(); renderDef(); renderDefBtn(); toast(`第 ${sh().inning || 1} 局起由 ${defWho(v, d)} 投球${old ? `（換下 #${old}）` : ''}`); };
 $('def-ok').onclick = () => { defSaveLast(); $('dlg-def').close(); render(); };
 
+/* 跑壘出局（RE）：記在發生的這個打席，點壘上出局的跑者（打者本人上壘後被觸殺也算）；出局數＋1，不算打者的打數 */
+function roPanel(bat, c, key, cand) {
+  const list = cand.slice().reverse().filter(x => sh().rows[x.r].sc[x.c] !== key);
+  if (ONBASE.has(bat.res[c.c]) && bat.res[c.c] !== 'HR' && bat.sc[c.c] !== key) list.push({ r: c.r, c: c.c, self: 1 });
+  if (!list.length) return '';
+  return `<div class="rw" id="ro-row"><b>跑壘出局</b>${list.map(x => { const r = sh().rows[x.r]; return `<button type="button" class="chip fe${r.ro[x.c] === key ? ' sel' : ''}" data-ro="${x.r}:${x.c}">${x.self ? '打者本人' : '第 ' + (r.slot || r.ord) + ' 棒'}${r.no ? ' #' + r.no : ''}<small>${x.self ? '' : r.res[x.c] + '・第' + '一二三四'[x.c] + '輪'}</small></button>`; }).join('')}<small style="color:var(--muted)">跑者在壘間出局才點；出局數＋1，打者成績不受影響</small></div>`;
+}
+function toggleRO(ri, rk) {
+  const c = cur(), bat = sh().rows[c.r], key = bat.id + ':' + c.c, run = sh().rows[ri], s = sh(); snap();
+  if (run.ro[rk] === key) { run.ro[rk] = ''; toast(`取消：第 ${run.slot || run.ord} 棒${run.no ? ' #' + run.no : ''} 跑壘出局`); }
+  else { if (run.sc[rk]) { const [bid, bk] = run.sc[rk].split(':'), b = rowById(bid); if (b) b.rbi[+bk] = Math.max(0, b.rbi[+bk] - 1); run.sc[rk] = ''; }
+    run.ro[rk] = key; toast(`第 ${run.slot || run.ord} 棒${run.no ? ' #' + run.no : ''} 跑壘出局（RE）`); }
+  save(); render();
+  const inn = bat.inn[c.c] || 1; if (run.ro[rk] && inn === (s.inning || 1) && outsIn(s, inn) >= 3) autoInning();
+}
+$('pad').addEventListener('click', e => { if (!e.target.closest('#rebtn')) return; const c = cur(), bat = sh().rows[c.r];
+  if (!bat || !bat.res[c.c]) { toast('先記這一棒打者的結果，再在下方「跑壘出局」點出局的跑者'); return; }
+  const r = $('ro-row'); if (r) { r.scrollIntoView({ block: 'nearest' }); r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 900); } else toast('這個打席沒有在壘上的跑者'); });
 function renderStat() {
   const p = $('statp'), c = cur(), bat = sh().rows[c.r];
   if (!bat || !bat.res[c.c] || c.k === 'loc') { p.classList.remove('on'); return; }
   const key = bat.id + ':' + c.c, seq = seqPA(), at = seq.findIndex(x => x.r === c.r && x.c === c.c);
   const cand = [];
-  for (let j = at - 1; j >= 0 && j >= at - 12 && cand.length < 4; j--) { const x = seq[j], r = sh().rows[x.r]; if ((r.inn[x.c] || 1) !== (bat.inn[c.c] || 1)) break; if (ONBASE.has(r.res[x.c]) && r.res[x.c] !== 'HR' && (!r.sc[x.c] || r.sc[x.c] === key) && !cand.some(y => y.r === x.r)) cand.push(x); }   // 只列同一局的跑者
-  sh().rows.forEach((r, i) => r.sc.forEach((v, k) => { if (v === key && i !== c.r && !cand.some(y => y.r === i && y.c === k)) cand.push({ r: i, c: k }); }));
+  for (let j = at - 1; j >= 0 && j >= at - 12 && cand.length < 4; j--) { const x = seq[j], r = sh().rows[x.r]; if ((r.inn[x.c] || 1) !== (bat.inn[c.c] || 1)) break; if (ONBASE.has(r.res[x.c]) && r.res[x.c] !== 'HR' && (!r.sc[x.c] || r.sc[x.c] === key) && (!r.ro[x.c] || r.ro[x.c] === key) && !cand.some(y => y.r === x.r)) cand.push(x); }   // 只列同一局、還在壘上的跑者
+  sh().rows.forEach((r, i) => { r.sc.forEach((v, k) => { if (v === key && i !== c.r && !cand.some(y => y.r === i && y.c === k)) cand.push({ r: i, c: k }); }); r.ro.forEach((v, k) => { if (v === key && i !== c.r && !cand.some(y => y.r === i && y.c === k)) cand.push({ r: i, c: k }); }); });
   const chip = (x, self) => { const r = sh().rows[x.r]; return `<button type="button" class="chip${r.sc[x.c] === key ? ' sel' : ''}" data-run="${x.r}:${x.c}">${self ? (r.res[x.c] === 'HR' ? '✓ 打者本人（全壘打必得分）' : '打者本人') : '第 ' + (r.slot || r.ord) + ' 棒' + (r.sub ? '（替）' : '')}${r.no ? ' #' + r.no : ''}<small>${self ? '' : r.res[x.c] + '・第' + '一二三四'[x.c] + '輪' + (r.pr[x.c] ? '・PR #' + r.pr[x.c].no : '')}</small></button>`; };
   p.innerHTML = `<div class="t">第 ${bat.ord} 棒${bat.no ? ' #' + bat.no : ''} ${bat.res[c.c]}：有人回本壘嗎？<small>點回本壘的球員（可複選）；沒有就直接記下一棒</small></div>
-    <div class="rw"><b>回本壘</b>${cand.reverse().map(x => chip(x)).join('')}${chip({ r: c.r, c: c.c }, true)}<small style="color:var(--muted)">不在名單？點表格該球員的「得分」格</small></div>
-    <div class="rw"><b>本打席打點</b><span class="stepper"><button type="button" data-rbi="-1">−</button><b>${bat.rbi[c.c] || 0}</b><button type="button" data-rbi="1">＋</button></span><small style="color:var(--muted)">點回本壘的人會自動＋1；失誤、雙殺回來不算打點就按 −</small></div>${defPanel(bat, c.c)}`;
+    <div class="rw"><b>回本壘</b>${cand.slice().reverse().filter(x => sh().rows[x.r].ro[x.c] !== key).map(x => chip(x)).join('')}${bat.ro[c.c] === key ? '' : chip({ r: c.r, c: c.c }, true)}<small style="color:var(--muted)">不在名單？點表格該球員的「得分」格</small></div>
+    <div class="rw"><b>本打席打點</b><span class="stepper"><button type="button" data-rbi="-1">−</button><b>${bat.rbi[c.c] || 0}</b><button type="button" data-rbi="1">＋</button></span><small style="color:var(--muted)">點回本壘的人會自動＋1；失誤、雙殺回來不算打點就按 −</small></div>${roPanel(bat, c, key, cand)}${defPanel(bat, c.c)}`;
   p.classList.add('on');
 }
 $('statp').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.run) { const [r, k] = b.dataset.run.split(':').map(Number); toggleRun(r, k); }
+  else if (b.dataset.ro) { const [r, k] = b.dataset.ro.split(':').map(Number); toggleRO(r, k); }
   else if (b.dataset.xe) { const c = cur(), bat = sh().rows[c.r], d = defOf(sh()); snap(); const sel = (bat.xe[c.c] || '').split(',').filter(Boolean), pos = b.dataset.xe, i = sel.indexOf(pos);
     if (i >= 0) sel.splice(i, 1); else sel.push(pos);
     bat.xe[c.c] = sel.join(','); bat.xen[c.c] = sel.map(x => bat.dv[c.c] ? posAt(d, bat.dv[c.c], x) : (d.pos[x] || '')).join(','); save(); render(); }

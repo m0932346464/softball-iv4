@@ -362,13 +362,14 @@ function sheetToBalls(P, ctx) {
     const id = ctx.idOf(pa.no), p = id ? ctx.player(id) : null;
     const outN = { OUT: 1, K: 1, SF: 1, GS: 1, DP: 2 }[res] || 0;
     const scored = (pa.scorers || []).map(no => ctx.idOf(no) || '#' + no);
-    const run = { pre: [null, null, null], post: [null, null, null], scored, outs: res === 'DP' ? ['?'] : res === 'FC' ? ['?'] : [], bOut: outN > 0, rbi: pa.rbi || 0, voided: 0 };
+    const runOuts = (pa.runOuts || []).map(no => ctx.idOf(no) || '#' + no);   // 這個打席中在壘間出局的跑者（RE）
+    const run = { pre: [null, null, null], post: [null, null, null], scored, outs: (res === 'DP' || res === 'FC' ? ['?'] : []).concat(runOuts), bOut: outN > 0, rbi: pa.rbi || 0, voided: 0 };
     return {
       gameId: ctx.gameId, teamId: ctx.teamId, batterId: id || '#' + pa.no, batterNo: String(pa.no || ''), batterName: p ? p.name : '（未對應）',
       side: p && p.bats && p.bats !== 'S' ? p.bats : 'R', inning: pa.inn || 1, half: ctx.side === 'away' ? 'top' : 'bottom',
       result: res, type: sheetType(pa.res, pos), x: noLoc ? 0 : pos.x, y: noLoc ? 0 : pos.y, zone: noLoc ? '' : pa.zone, noLoc,
       slot: pa.slot || null, paper: { res: pa.res, zone: pa.zone || '', round: pa.round, pr: pa.pr || null },
-      source: 'sheet', uploadId: ctx.uploadId || '', createdBy: ctx.uid, at: base + i, run,
+      source: 'sheet', uploadId: ctx.uploadId || '', createdBy: ctx.uid, at: base + i, run, reOut: !!pa.reOut,
       ...sheetDef(pa, ctx)
     };
   });
