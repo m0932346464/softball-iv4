@@ -802,7 +802,8 @@ const DPOSL = { P: '投手', C: '捕手', '1B': '一壘', '2B': '二壘', '3B': 
 function renderDefStats() {
   const bs = D.balls.filter(b => b.defTeamId && (U.stTeam === 'all' || !U.stTeam || b.defTeamId === U.stTeam));
   const who = (id, no, name, tid) => { const p = id && D.players.find(x => x.id === id); return p ? `#${esc(p.no)} ${esc(p.name)}` : no ? `#${esc(no)}${name ? ' ' + esc(name) : ''}<small class="note">（未對應）</small>` : '<span class="note">（未填背號）</span>'; };
-  const E = {}; bs.filter(b => b.result === 'E').forEach(b => { const k = b.defTeamId + '|' + (b.errId || '#' + (b.errNo || '')); const o = E[k] || (E[k] = { b, n: 0, pos: {} }); o.n++; o.pos[b.errPos || '?'] = (o.pos[b.errPos || '?'] || 0) + 1; });
+  const E = {}, addE = (b, id, no, name, pos) => { const k = b.defTeamId + '|' + (id || '#' + (no || '')); const o = E[k] || (E[k] = { b: { errId: id, errNo: no, errName: name, defTeamId: b.defTeamId }, n: 0, pos: {} }); o.n++; o.pos[pos || '?'] = (o.pos[pos || '?'] || 0) + 1; };
+  bs.forEach(b => { if (b.result === 'E') addE(b, b.errId, b.errNo, b.errName, b.errPos); (b.xErr || []).forEach(x => addE(b, x.id, x.no, x.name, x.pos)); });
   const er = Object.values(E).sort((a, b) => b.n - a.n);
   $('err-rows').innerHTML = er.length ? er.map(o => `<tr><td>${who(o.b.errId, o.b.errNo, o.b.errName)}</td><td>${esc(teamName(o.b.defTeamId))}</td><td class="num"><b>${o.n}</b></td><td>${Object.entries(o.pos).map(([k, n]) => `${DPOSL[k] || '未指定'} ${n}`).join('、')}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">尚無失誤紀錄</td></tr>';
   const P = {}; bs.filter(b => b.pitNo || b.pitcherId).forEach(b => { const k = b.defTeamId + '|' + (b.pitcherId || '#' + b.pitNo); const o = P[k] || (P[k] = { b, pa: 0, BB: 0, K: 0, H: 0, E: 0 }); o.pa++; if (b.result === 'BB') o.BB++; if (b.result === 'K') o.K++; if (['1B', '2B', '3B', 'HR'].includes(b.result)) o.H++; if (b.result === 'E') o.E++; });
@@ -1068,7 +1069,7 @@ function histTemplate() {
 }
 
 /* ---- 匯出：本屆打席 CSV（與匯入範本同格式，可再匯入）＋完整備份 JSON ---- */
-const toSheetRes = b => (b.paper && b.paper.res) || { OUT: b.type === 'G' ? 'G' : 'F', SF: 'FS', GS: 'GS', K: 'K', BB: 'BB', DP: 'DP', FC: 'FC', E: 'E', '1B': '1B', '2B': '2B', '3B': '3B', HR: 'HR' }[b.result] || b.result;
+const toSheetRes = b => (b.paper && b.paper.res) || { OUT: b.type === 'G' ? 'G' : b.type === 'L' ? 'L' : 'F', SF: 'FS', GS: 'GS', K: 'K', BB: 'BB', DP: 'DP', FC: 'FC', E: 'E', '1B': '1B', '2B': '2B', '3B': '3B', HR: 'HR' }[b.result] || b.result;
 function exportBallsCSV() {
   const t = curTour(); if (!t) return;
   const rows = [HCOLS].concat([...D.balls].sort((a, b) => (a.at || 0) - (b.at || 0)).map(b => {

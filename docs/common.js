@@ -345,10 +345,11 @@ function sheetZoneXY(code) {
   return { x: +(d * M * Math.sin(q)).toFixed(1), y: +(d * M * Math.cos(q)).toFixed(1), m: d };
 }
 /* 紙本結果代號 → 系統結果與擊球型態 */
-const SHEET_RES = { F: 'OUT', G: 'OUT', RE: 'OUT', FS: 'SF', GS: 'GS', K: 'K', BB: 'BB', DP: 'DP', FC: 'FC', E: 'E', '1B': '1B', '2B': '2B', '3B': '3B', HR: 'HR' };
+const SHEET_RES = { F: 'OUT', G: 'OUT', L: 'OUT', RE: 'OUT', FS: 'SF', GS: 'GS', K: 'K', BB: 'BB', DP: 'DP', FC: 'FC', E: 'E', '1B': '1B', '2B': '2B', '3B': '3B', HR: 'HR' };
 function sheetType(res, pos) {
   if (res === 'F' || res === 'FS' || res === 'HR') return 'F';
   if (res === 'G' || res === 'GS' || res === 'DP' || res === 'FC') return 'G';
+  if (res === 'L') return 'L';
   const inf = pos && pos.m < 46;
   if (['1B', '2B', '3B'].includes(res)) return inf ? 'G' : 'L';
   return inf ? 'G' : 'F';
@@ -376,7 +377,9 @@ function sheetToBalls(P, ctx) {
 function sheetDef(pa, ctx) {
   const dId = no => no && ctx.defIdOf ? ctx.defIdOf(no) : '', dName = id => (id && ctx.player(id) || {}).name || '';
   const eId = pa.fe ? dId(pa.feNo) : '', pId = dId(pa.pitNo);
-  return { defTeamId: ctx.defTeamId || '', errPos: pa.fe || '', errNo: pa.fe ? String(pa.feNo || '') : '', errId: eId, errName: dName(eId), pitNo: String(pa.pitNo || ''), pitcherId: pId, pitName: dName(pId) };
+  const xp = String(pa.xe || '').split(',').filter(Boolean), xn = String(pa.xeNo || '').split(',');
+  const xErr = xp.map((pos, i) => { const no = xn[i] || '', id = dId(no); return { pos, no, id, name: dName(id) }; });   // 安打加記的失誤
+  return { xErr, defTeamId: ctx.defTeamId || '', errPos: pa.fe || '', errNo: pa.fe ? String(pa.feNo || '') : '', errId: eId, errName: dName(eId), pitNo: String(pa.pitNo || ''), pitcherId: pId, pitName: dName(pId) };
 }
 /* 由 payload 建立打序（{pos, players:[{id, from}]}；from 用該員第一個打席的局數） */
 function sheetLineup(P, idOf) {

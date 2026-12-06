@@ -1390,7 +1390,9 @@ function renderScout() {
 /* 防守（模擬）：這位球員守備時的失誤、擔任投手時的對戰數據；資料來自對手打擊的紀錄表（有填守備名單） */
 const DPOSL = { P: '投手', C: '捕手', '1B': '一壘', '2B': '二壘', '3B': '三壘', SS: '游擊', LF: '左外', LCF: '左中', RCF: '右中', RF: '右外' };
 function defPool(tm) { return (D.defAll || []).filter(b => b.gameId !== U.gid).concat(D.gameBalls.filter(b => b.defTeamId === tm)); }
-const errOf = (p, b) => b.result === 'E' && (b.errId === p.id || (b.errName && b.errName === p.name));
+const xMine = (p, x) => x.id === p.id || (x.name && x.name === p.name);
+const xErrOf = (p, b) => (b.xErr || []).find(x => xMine(p, x));   // 安打加記的失誤
+const errOf = (p, b) => (b.result === 'E' && (b.errId === p.id || (b.errName && b.errName === p.name))) || !!xErrOf(p, b);
 function errBalls(p, tm) { return p ? defPool(tm).filter(b => errOf(p, b)) : []; }
 function defHTML(p, tm) {
   const all = defPool(tm);
@@ -1398,13 +1400,14 @@ function defHTML(p, tm) {
   const mineE = b => errOf(p, b), mineP = b => b.pitcherId === p.id || (b.pitName && b.pitName === p.name);
   const E = all.filter(mineE).sort((a, b) => (b.gsort || tsv(b)) - (a.gsort || tsv(a))), Pb = all.filter(mineP);
   const seen = all.length > 0;
-  const byPos = {}; E.forEach(b => byPos[b.errPos] = (byPos[b.errPos] || 0) + 1);
+  const posOf = b => b.result === 'E' ? b.errPos : (xErrOf(p, b) || {}).pos;
+  const byPos = {}; E.forEach(b => byPos[posOf(b)] = (byPos[posOf(b)] || 0) + 1);
   const eg = E.filter(cur).length;
   let h = `<div class="st-grp"><b>防守失誤</b><small>${seen ? `合計 ${E.length} 次（本場 ${eg}・歷屆 ${E.length - eg}）` : '還沒有守備紀錄'}</small>`;
   if (!seen) h += `<p class="note" style="margin:4px 0 0;font-size:12px">對手打擊的紀錄表填了「🧤 守備」名單並上傳匯入後，這裡會出現個人失誤與投手數據</p>`;
   else if (!E.length) h += `<p class="note" style="margin:4px 0 0;font-size:12px">沒有失誤紀錄 👍</p>`;
   else h += `<button type="button" class="ghost sm" id="err-map" style="margin:4px 0">${U.scope === 'batterErr' ? '✓ 球場圖顯示失誤落點中（切回打擊）' : '在球場圖看失誤落點'}</button><div class="lg" style="flex-wrap:wrap">${Object.entries(byPos).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span>${DPOSL[k] || '未指定'} ${n}</span>`).join('')}</div>
-    <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:12px">${E.slice(0, 6).map(b => `<span>${cur(b) ? '<b>本場</b>' : esc(b.glabel || b.tname || '')}　${b.inning || ''} 局　${DPOSL[b.errPos] || ''}${b.zone ? '・落點 ' + esc(b.zone) : ''}　打者 #${esc(b.batterNo || '')}</span>`).join('')}${E.length > 6 ? `<span class="note">另有 ${E.length - 6} 次</span>` : ''}</div>`;
+    <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:12px">${E.slice(0, 6).map(b => `<span>${cur(b) ? '<b>本場</b>' : esc(b.glabel || b.tname || '')}　${b.inning || ''} 局　${DPOSL[posOf(b)] || ''}${b.result !== 'E' ? `（${esc(b.paper && b.paper.res || b.result)}加記）` : ''}${b.zone ? '・落點 ' + esc(b.zone) : ''}　打者 #${esc(b.batterNo || '')}</span>`).join('')}${E.length > 6 ? `<span class="note">另有 ${E.length - 6} 次</span>` : ''}</div>`;
   h += '</div>';
   if (Pb.length) {
     const c = k => Pb.filter(b => b.result === k).length, hit = Pb.filter(b => ['1B', '2B', '3B', 'HR'].includes(b.result)).length, g = Pb.filter(cur).length;
