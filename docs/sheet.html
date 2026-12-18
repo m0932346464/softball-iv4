@@ -83,6 +83,8 @@ table.sheet{border-collapse:collapse;width:100%;min-width:540px;font-variant-num
 .sheet td.ord{font-weight:700;width:40px}
 .sheet td.no input{width:100%;height:100%;border:0;background:transparent;text-align:center;font-weight:700}
 .sheet tr:nth-child(even) td{background:color-mix(in srgb,var(--dirt) 35%,transparent)}
+.sheet tr.addslot td{height:34px;text-align:left;padding:0 8px;background:var(--surface);font-size:12px;color:var(--muted)}
+.sheet tr.addslot button{font:700 13px inherit;padding:4px 12px;margin-right:10px;border:1px dashed var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
 .sheet td.c{cursor:pointer;font:700 17px var(--display);letter-spacing:.02em;position:relative}
 .sheet td.c.loc{color:#8a4b1f}
 :root[data-theme="dark"] .sheet td.c.loc{color:#f0b27f}
@@ -490,7 +492,7 @@ const RES = [
 ];
 const NOLOC = new Set(['BB', 'K']);
 const PA = 4;                                   // 每人固定 4 個打席欄（同紙本）
-const SLOTS = 12;                               // 棒次 1–12；替補不再預留空白列，需要時才在該棒下方新增
+const SLOTS = 12, MAXSLOT = 15;                 // 預設 12 棒；不夠時表格最下方按「＋ 新增第 13 棒」，最多 15 棒；替補需要時才在該棒下方新增
 
 /* ---------- 狀態（存在這台裝置） ---------- */
 const KEY = 'sb-iv3-sheets', $ = id => document.getElementById(id);
@@ -522,7 +524,7 @@ function norm(sht) {            // 舊資料（第三版）轉換：代1–代6 
 function blankSheet(copyFrom) {
   const id = 's' + Date.now().toString(36);
   const src = copyFrom ? copyFrom.rows.filter(r => !r.sub) : [];
-  const rows = Array.from({ length: SLOTS }, (_, i) => Object.assign(mkRow(i + 1, 0, src[i] ? src[i].no : ''), src[i] ? { pid: src[i].pid || '', name: src[i].name || '' } : {}));
+  const rows = Array.from({ length: Math.min(MAXSLOT, Math.max(SLOTS, src.length)) }, (_, i) => Object.assign(mkRow(i + 1, 0, src[i] ? src[i].no : ''), src[i] ? { pid: src[i].pid || '', name: src[i].name || '' } : {}));
   rows.forEach(prep);
   return { id, teamId: copyFrom ? copyFrom.teamId || '' : '', team: copyFrom ? copyFrom.team : '', field: copyFrom ? copyFrom.field : '', weather: '', wind: '', date: today(), time: nowHM(), rows, cur: { r: 0, c: 0, k: 'loc' }, updated: Date.now() };
 }
@@ -758,11 +760,15 @@ function render() {
     for (let k = 0; k < n; k++) h += `<td class="c res${on && k === c.c ? (c.k === 'res' ? ' on' : ' pair') : ''}" data-r="${i}" data-c="${k}" data-k="res">${r.res[k] || ''}${r.res[k] === 'E' && r.fe && r.fe[k] ? `<sub class="fe" title="${DPOSL[r.fe[k]]}失誤${r.fen[k] ? ' #' + r.fen[k] : ''}">${DSHORT[r.fe[k]]}</sub>` : ''}${r.ro && r.ro[k] ? '<sub class="fe" title="跑壘出局">RE</sub>' : ''}${r.xe && r.xe[k] ? `<sub class="fe" title="加記失誤：${r.xe[k].split(',').map(x => DPOSL[x]).join('、')}">+${r.xe[k].split(',').map(x => DSHORT[x]).join('')}</sub>` : ''}${r.rbi[k] ? `<sup>${r.rbi[k]}</sup>` : ''}${r.sc[k] ? '<i class="run">●</i>' : ''}${r.pr[k] ? `<span class="prm" title="${r.pr[k].swap ? '換人代跑' : '臨時代跑'}">PR${r.pr[k].no}</span>` : ''}</td>`;
     h += `<td class="note"><input data-note="${i}:resNote" value="${r.resNote.replace(/"/g, '&quot;')}" aria-label="結果備註"></td><td class="num r${on && c.k === 'stat' ? ' on' : ''}" data-n="${i}" data-f="R">${r.R || ''}</td><td class="num${on && c.k === 'stat' ? ' on' : ''}" data-n="${i}" data-f="RBI">${r.RBI || ''}</td></tr>`;
   });
+  { const top = Math.max(0, ...s.rows.filter(r => !r.sub).map(r => r.slot || 0));
+    if (top < MAXSLOT) h += `<tr class="addslot"><td colspan="${2 * n + 7}"><button type="button" data-addslot="${top + 1}">＋ 新增第 ${top + 1} 棒</button><span>打者超過 ${top} 人時使用，最多 ${MAXSLOT} 棒</span></td></tr>`; }
   const lr = lineRuns(s), lrTxt = lr.length ? '逐局得分：' + lr.map((v, i) => `${i + 1}局 ${v}`).join('｜') : '', ex = s.prExtra || {}, exTxt = Object.keys(ex).map(k => `#${k}×${ex[k]}`).join('、'), tR = s.rows.reduce((a, r) => a + (r.R || 0), 0) + Object.values(ex).reduce((a, b) => a + b, 0), tB = s.rows.reduce((a, r) => a + (r.RBI || 0), 0);
   h += `</tbody><tfoot><tr><td colspan="${2 * n + 5}" style="text-align:right;padding-right:10px;font-weight:700">${lrTxt ? `<span style="float:left;padding-left:10px;font-weight:600">${lrTxt}</span>` : ''}${exTxt ? `<span style="font-weight:500;color:var(--muted);margin-right:12px">含代跑得分（不在名單）：${exTxt}</span>` : ''}全場合計</td><td class="tot">${tR}</td><td class="tot">${tB}</td></tr></tfoot>`;
   const ae = document.activeElement, keep = ae && $('sheet').contains(ae) ? (ae.dataset.no != null ? `input[data-no="${ae.dataset.no}"]` : ae.dataset.note ? `input[data-note="${ae.dataset.note}"]` : '') : '';
   $('sheet').innerHTML = h;
   if (keep) { const el = $('sheet').querySelector(keep); if (el) el.focus(); }   // 重畫表格時保留正在輸入的欄位
+  { const tr = $('sheet').querySelector('tr.cur'), w = tr && tr.closest('.tblwrap');   // 超過 12 棒時表格可上下捲動：目前這一棒自動捲到看得到的位置
+    if (w) { const head = $('sheet').tHead ? $('sheet').tHead.offsetHeight : 0, t = tr.offsetTop, b = t + tr.offsetHeight; if (t - head < w.scrollTop) w.scrollTop = t - head; else if (b > w.scrollTop + w.clientHeight) w.scrollTop = b - w.clientHeight; } }
   const row = s.rows[c.r];
   const step = !(s.team || '').trim() ? '<b>①</b> 先填最上方基本資料（隊伍、球場、天氣、風勢）' : starters().slice(0, 10).some(r => !r.no) ? '<b>②</b> 在表格「背號」欄填本場第 1–10 棒背號（至少 10 人，按 Enter 換下一棒）' : '';
   $('hint').innerHTML = step || `第 <b>${s.inning || 1}</b> 局・第 <b>${row.ord}</b> 棒${row.no ? ' #' + row.no : ''}${row.name ? ' ' + esc(row.name) + sexTag(pOfRow(row)) : ''}・第 <b>${'一二三四'[c.c]}</b> 輪　${c.k === 'loc' ? '點球場記落點（三振、保送不點落點，直接按結果）' : c.k === 'stat' ? '有人回本壘就在下方面板點選；沒有就直接記下一棒' : '請按結果代碼'}`;
@@ -1420,6 +1426,8 @@ $('pr-ok').onclick = () => {
 
 /* 表格操作 */
 $('sheet').addEventListener('click', e => {
+  const add = e.target.closest('[data-addslot]'); if (add) { const s = sh(), k = +add.dataset.addslot; if (k > MAXSLOT) return; snap(); s.rows.push(prep(mkRow(k, 0, ''))); save(); render();
+    const el = document.querySelector(`input[data-no="${s.rows.length - 1}"]`); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); } toast(`已新增第 ${k} 棒，請填背號`); return; }
   const nmc = e.target.closest('td.nm'); if (nmc) { const i = +nmc.dataset.nm; if (sh().rows[i].no) openPL(i); else toast('先填背號'); return; }
   const td = e.target.closest('td.c'); if (td) { pick(+td.dataset.r, +td.dataset.c, td.dataset.k); return; }
   const nm = e.target.closest('td.num'); if (!nm) return;
@@ -1439,7 +1447,7 @@ const HEAD = ['h-team', 'h-field', 'h-weather', 'h-wind', 'h-date', 'h-time'];
 $('head').addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); const i = HEAD.indexOf(e.target.id);
   if (i < HEAD.length - 1) $(HEAD[i + 1]).focus(); else { e.target.blur(); const el = document.querySelector('input[data-no="0"]'); if (el) el.focus(); } });
 $('sheet').addEventListener('keydown', e => { const t = e.target; if (e.key !== 'Enter' || t.dataset.no == null) return; e.preventDefault();
-  const i = +t.dataset.no; t.blur(); requestAnimationFrame(() => { if ($('dlg-pl').open) { PL.next = i + 1; return; } const el = document.querySelector(`input[data-no="${i + 1}"]`); if (el && i < 11) el.focus(); else render(); }); });
+  const i = +t.dataset.no; t.blur(); requestAnimationFrame(() => { if ($('dlg-pl').open) { PL.next = i + 1; return; } const el = document.querySelector(`input[data-no="${i + 1}"]`); if (el) el.focus(); else render(); }); });
 
 
 /* ---------- 查此打者：跳出視窗顯示這位打者的落點（歷屆＋本場） ---------- */
