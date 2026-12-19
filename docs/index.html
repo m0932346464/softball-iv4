@@ -531,14 +531,28 @@ table.box tfoot td:nth-child(2){white-space:normal;line-height:1.3}
 .cf-h{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}.cf-h b{font-size:15px}.cf-h span{font-size:13px;color:var(--muted)}
 .cf .mini-field{width:100%;height:auto;overflow:visible}
 .cmp-bars{display:flex;flex-direction:column;gap:12px}
+/* 本場 vs 歷史：每列「項目｜本場｜歷史」左右對照，數字緊跟在長條後 */
+.cp{display:grid;grid-template-columns:5.2em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:center;font-size:15px;padding:4px 0;border-top:1px dashed var(--rule)}
+.cg>.cp:nth-child(2){border-top:0}
+.cp .k{font-weight:700;color:var(--ink)}
+.cp-h{border:0;padding:0 13px;font-size:14px;color:var(--muted);font-weight:700;text-align:left}.cp-h>span{justify-self:start}
+.cp-h i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cp-h i.n,.cb1 i.n{background:var(--accent)}.cp-h i.h,.cb1 i.h{background:color-mix(in srgb,var(--accent) 40%,var(--surface))}
+.cb1{display:grid;grid-template-columns:minmax(0,1fr) 3.8em;gap:8px;align-items:center;min-width:0}
+.cb1 .trk{display:block;height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.cb1 i{display:block;height:100%;border-radius:6px}
+.cb1 em{font-style:normal;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cb1.na em{font-size:13px;font-weight:500;color:var(--muted)}
+.cb1.na .trk{background:repeating-linear-gradient(135deg,var(--sunk) 0 6px,transparent 6px 10px)}
+@media (max-width:600px){.cp{grid-template-columns:4.4em minmax(0,1fr) minmax(0,1fr);gap:4px 8px;font-size:14px}.cb1{grid-template-columns:minmax(0,1fr);gap:2px}.cb1 em{font-size:15px}}
 .cl{display:flex;gap:14px;font-size:13px;color:var(--muted)}.cl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .cl i.n,.cb1 i.n{background:var(--accent)}.cl i.h,.cb1 i.h{background:color-mix(in srgb,var(--accent) 35%,var(--surface))}
 .cg{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--surface)}.cg>b{font-size:14px}
-.cp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
-.cp-bars{display:flex;flex-direction:column;gap:3px}
-.cb1{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px;align-items:center}
-.cb1 i{display:block;height:9px;border-radius:0 4px 4px 0}
-.cb1 em{font-style:normal;font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+
+
+
+
+
 /* 賽後統計分析（嵌入）版面：表頭與分頁固定在上方，內容依性質限制寬度並置中 */
 html.embed body{background:var(--bg)}
 html.embed .analysis{width:100%;max-width:1240px;margin:0 auto;justify-self:center}
@@ -1638,7 +1652,8 @@ function renderCmp() {
   const zc = {}; hb.filter(hasLoc).forEach(b => { const z = FD.zoneCode(b); zc[z] = (zc[z] || 0) + 1; });
   const top = Object.entries(zc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
   const fieldBox = (t, bs, sub) => `<div class="cf"><div class="cf-h"><b>${t}</b><span>${sub}</span></div>${miniFieldSVG(D.tour && D.tour.field, bs.map(b => Object.assign({}, b, { gameId: b.gameId || U.gid })), { curGame: t === '本場' ? U.gid : '' })}</div>`;
-  const pair = (k, a, b, fmt, mx) => `<div class="cp" title="${k}：本場 ${fmt(a.v, a.ok)}、歷史 ${fmt(b.v, b.ok)}"><span class="k">${k}</span><div class="cp-bars"><div class="cb1"><i class="n" style="width:${a.ok && a.v > 0 ? Math.max(1.5, a.v / mx * 100) : 0}%"></i><em>${fmt(a.v, a.ok)}</em></div><div class="cb1"><i class="h" style="width:${b.ok && b.v > 0 ? Math.max(1.5, b.v / mx * 100) : 0}%"></i><em>${fmt(b.v, b.ok)}</em></div></div></div>`;
+  const bar = (x, fmt, mx, c) => `<div class="cb1${x.ok ? '' : ' na'}"><span class="trk"><i class="${c}" style="width:${x.ok && x.v > 0 ? Math.max(1.5, x.v / mx * 100) : 0}%"></i></span><em>${x.ok ? fmt(x.v, x.ok) : '無資料'}</em></div>`;
+  const pair = (k, a, b, fmt, mx) => `<div class="cp" title="${k}：本場 ${fmt(a.v, a.ok)}、歷史 ${fmt(b.v, b.ok)}"><span class="k">${k}</span>${bar(a, fmt, mx, 'n')}${bar(b, fmt, mx, 'h')}</div>`;
   const r3 = (v, ok) => ok ? fmt3(v) : '—', pp = (v, ok) => ok ? Math.round(v * 100) + '%' : '—';
   const rmx = Math.max(1, now.slg || 0, his.slg || 0);
   const cat = r => ({ hit: pc(r.h, r.pa), bb: pc(r.BB + r.E + r.FC, r.pa), k: pc(r.K, r.pa), out: pc(r.OUT + r.SF + r.GS + r.DP, r.pa) });
@@ -1646,7 +1661,7 @@ function renderCmp() {
   const dirP = (r, k) => r.fair ? r[k] / r.fair : 0;
   $('cmp').innerHTML = `<div class="cmp-fields">${fieldBox('本場', nowB, `${now.pa} 打席・${now.ab} 打數 ${now.h} 安`)}${fieldBox('歷史', hb, `${his.pa} 打席・${his.ab} 打數 ${his.h} 安${top.length ? '・常落 ' + top.join('、') : ''}`)}</div>
     <div class="cmp-bars">
-      <div class="cl"><span><i class="n"></i>本場</span><span><i class="h"></i>歷史（不含本場）</span></div>
+      <div class="cp cp-h"><span></span><span><i class="n"></i>本場</span><span><i class="h"></i>歷史（不含本場）</span></div>
       <div class="cg"><b>打擊表現</b>${pair('打擊率', { v: now.avg, ok: now.ab }, { v: his.avg, ok: his.ab }, r3, rmx)}${pair('上壘率', { v: now.obp, ok: now.pa }, { v: his.obp, ok: his.pa }, r3, rmx)}${pair('長打率', { v: now.slg, ok: now.ab }, { v: his.slg, ok: his.ab }, r3, rmx)}</div>
       <div class="cg"><b>打席結果比例</b>${pair('安打', { v: cn.hit, ok: now.pa }, { v: ch.hit, ok: his.pa }, pp, 1)}${pair('保送上壘', { v: cn.bb, ok: now.pa }, { v: ch.bb, ok: his.pa }, pp, 1)}${pair('三振', { v: cn.k, ok: now.pa }, { v: ch.k, ok: his.pa }, pp, 1)}${pair('出局', { v: cn.out, ok: now.pa }, { v: ch.out, ok: his.pa }, pp, 1)}</div>
       <div class="cg"><b>擊球方向</b>${pair('拉打', { v: dirP(now, 'pull'), ok: now.fair }, { v: dirP(his, 'pull'), ok: his.fair }, pp, 1)}${pair('中間', { v: dirP(now, 'center'), ok: now.fair }, { v: dirP(his, 'center'), ok: his.fair }, pp, 1)}${pair('推打', { v: dirP(now, 'oppo'), ok: now.fair }, { v: dirP(his, 'oppo'), ok: his.fair }, pp, 1)}</div>
