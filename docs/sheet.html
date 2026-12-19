@@ -292,7 +292,8 @@ table.endline td.tot{font-weight:900;font-size:17px}
 .ckrow select,.ckrow input{flex:1;font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink)}
 .more{position:relative}.more>summary{list-style:none;cursor:pointer}.more>summary::-webkit-details-marker{display:none}
 .more .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:120px}
-.more .menu .btn{text-align:left}
+.more .menu .btn{text-align:left;text-decoration:none;color:var(--ink)}
+.more .menu .menu-h{font-size:12px;color:var(--muted);font-weight:700;padding:6px 4px 0;border-top:1px dashed var(--rule);margin-top:2px}
 /* 已連結本場選單 */
 dialog.lk{padding:18px 20px 14px}
 .lk-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}.lk-head>div{flex:1;min-width:0}
@@ -356,11 +357,16 @@ if ('serviceWorker' in navigator) {
     <button class="btn" id="undo" title="復原上一個動作">↶ 復原</button>
     <button class="btn" id="linkbtn" title="連結本場比賽：每局結束自動回報比分到逐局比分紀錄">🔗 連結本場</button>
     <button class="btn pri" id="upbtn" title="上傳到管理後台">☁ 上傳</button>
-    <details class="more"><summary class="btn" title="匯出 CSV、備份、還原、列印">⋯ 更多</summary><div class="menu">
+    <details class="more"><summary class="btn" title="匯出 CSV、備份、還原、列印、前往其他頁面">⋯ 更多</summary><div class="menu">
     <button class="btn" id="exp-csv" title="匯出 CSV">匯出 CSV</button>
     <button class="btn" id="exp-json" title="把紀錄表存成檔案備份">備份</button>
     <button class="btn" id="imp" title="讀回備份檔">還原</button>
-    <button class="btn" id="print">列印</button></div></details>
+    <button class="btn" id="print">列印</button>
+    <div class="menu-h">前往其他頁面</div>
+    <a class="btn" href="score.html">📋 逐局比分紀錄</a>
+    <a class="btn" href="index.html">🎯 後台資訊中控</a>
+    <a class="btn" href="admin.html">🗂 賽務管理後台</a>
+    <a class="btn" href="standings.html">🏆 預賽排名看板</a></div></details>
     <button class="btn" id="fs">⛶</button>
     <input type="file" id="imp-file" accept=".json,application/json" hidden>
   </div>
