@@ -83,6 +83,9 @@
 .spray-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .sp-card{border:1px solid var(--rule);border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;break-inside:avoid;background:var(--surface)}
 .sp-card .ord{font:700 22px var(--display);line-height:1;grid-row:1/3;text-align:center;min-width:1.4em}
+.sp-card.sub{border:1.5px dashed #c2410c;background:color-mix(in srgb,#f97316 6%,var(--surface))}
+.sp-card.sub .ord{color:#c2410c;grid-row:2/4}
+.sp-card .sub-line{grid-column:1/-1;font-size:12px;font-weight:700;color:#9a3412;background:color-mix(in srgb,#f97316 16%,var(--surface));border-radius:6px;padding:3px 8px;margin-bottom:4px}
 .sp-card .ord small{display:block;font:500 10px var(--body);color:var(--muted)}
 .sp-card .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp-card .meta{font-size:12px;color:var(--muted)}
@@ -1505,8 +1508,8 @@ function spCard(p, tm, o) {
   const pc = k => n ? Math.round(fair.filter(b => FD.side(b) === k).length / n * 100) : 0;
   const out = n ? Math.round(fair.filter(b => FD.zoneOf(b) === 'out').length / n * 100) : 0;
   const tip = !n ? '' : pc('L') >= 55 ? '偏左側' : pc('R') >= 55 ? '偏右側' : pc('C') >= 50 ? '偏中間' : '分散';
-  return `<div class="sp-card sp-go ${o.now ? 'cur' : ''}" data-p="${p.id}" role="button" tabindex="0"><div class="ord">${o.sub ? '↳' : o.slot}<small>${esc(o.tag || '')}</small></div>
-    <div class="nm">${pLab(p)}</div><div class="meta">本場 ${n} 球${n ? `・外野 ${out}%` : ''}${o.extra ? '・' + o.extra : ''}</div>
+  return `<div class="sp-card sp-go${o.now ? ' cur' : ''}${o.sub ? ' sub' : ''}" data-p="${p.id}" role="button" tabindex="0">${o.sub ? `<div class="sub-line">🔄 第 ${o.slot} 棒替補上場${o.extra ? '・' + o.extra.replace(/^替補（|）$/g, '').replace(/^原 /, '換下 ') : ''}</div>` : ''}<div class="ord">${o.slot}<small>${esc(o.tag || (o.sub ? '替補' : ''))}</small></div>
+    <div class="nm">${pLab(p)}</div><div class="meta">本場 ${n} 球${n ? `・外野 ${out}%` : ''}</div>
     ${miniFieldSVG(D.tour && D.tour.field, game.map(b => Object.assign({}, b, { gameId: U.gid })), { curGame: U.gid })}
     <div class="seq">${game.length ? game.map(b => `<span title="${b.inning ? b.inning + ' 局' : ''}${hasLoc(b) ? '・' + FD.zoneCode(b) : ''}">${paperCode(b)}</span>`).join('') : '<span class="note" style="border:0">本場尚未打擊</span>'}</div>
     ${tip ? `<div class="tipline">${tip}${out >= 70 ? '・外野後退' : out <= 35 ? '・內野球多' : ''}</div>` : ''}</div>`;
@@ -1610,7 +1613,7 @@ $('cmp-b').onchange = e => { U.cmpB = e.target.value; saveU(); renderCmp(); };
 function renderSpray() {
   const L = lineup(), tm = batTeamId(), FD = FV.field, rangeHist = (U.sprayR || 'hist') === 'hist';
   [...$('spray-range').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (U.sprayR || 'hist')));
-  const slots = L.length ? L.flatMap((s, i) => s.players.map((x, j) => ({ id: x.id, slot: i + 1, pos: s.pos, sub: j > 0 })))
+  const slots = L.length ? L.flatMap((s, i) => s.players.map((x, j) => ({ id: x.id, slot: i + 1, pos: s.pos, sub: j > 0, prev: j > 0 ? s.players[j - 1].id : '', from: x.from })))
     : rosterOf(tm).filter(p => D.gameBalls.some(b => b.batterId === p.id) || (rangeHist && D.histBalls.some(b => isMine(p, b)))).map(p => ({ id: p.id, slot: '', pos: '' }));
   const ci = curSlotIdx();
   $('spray-note').textContent = `${teamName(tm)}・${slots.length} 人・${rangeHist ? '歷屆＋本場' : '本場'}`;
@@ -1622,7 +1625,7 @@ function renderSpray() {
     const pc = k => n ? Math.round(fair.filter(b => FD.side(b) === k).length / n * 100) : 0;
     const out = n ? Math.round(fair.filter(b => FD.zoneOf(b) === 'out').length / n * 100) : 0;
     const tip = !n ? '' : pc('L') >= 55 ? '偏左側' : pc('R') >= 55 ? '偏右側' : pc('C') >= 50 ? '偏中間' : '分散';
-    return `<div class="sp-card ${o.slot === ci + 1 && !o.sub ? 'cur' : ''}"><div class="ord">${o.sub ? '↳' : o.slot}<small>${esc(o.pos || '')}</small></div>
+    return `<div class="sp-card${o.slot === ci + 1 && !o.sub ? ' cur' : ''}${o.sub ? ' sub' : ''}">${o.sub ? subLine(o.slot, o.prev ? pById(o.prev) : null, fromOf(o.id, o.from)) : ''}<div class="ord">${o.slot}<small>${o.sub ? '替補' : esc(o.pos || '')}</small></div>
       <div class="nm">${pLab(p)}</div><div class="meta">${n} 球${n ? `・外野 ${out}%` : ''}</div>
       ${miniFieldSVG(D.tour && D.tour.field, all.map(b => Object.assign({}, b, { gameId: b.gameId || U.gid })), { curGame: U.gid })}
       <div class="seq">${game.length ? game.map(b => `<span>${paperCode(b)}</span>`).join('') : '<span class="note" style="border:0">本場尚未打擊</span>'}</div>
@@ -1999,6 +2002,7 @@ let LUS = 'away';
 /* 替補預設局數：這一隊下一次（或正在）進攻的局 */
 const subDefaultInn = () => LUS === U.side ? U.inn : LUS === 'away' ? Math.min(15, U.inn + 1) : U.inn;
 /* 替補球員實際起始局：以本場第一個打席為準（若比登錄的局數更早） */
+function subLine(slot, prevP, inn) { return `<div class="sub-line">🔄 第 ${slot} 棒替補上場${prevP ? `・換下 #${esc(prevP.no || '')} ${esc(prevP.name || '')}` : ''}${inn && inn < 99 ? `・第 ${inn} 局起` : ''}</div>`; }
 function fromOf(id, f) {
   const inns = D.gameBalls.filter(b => b.batterId === id).map(b => b.inning || 99);
   return inns.length ? Math.min(f || 99, ...inns) : f;
