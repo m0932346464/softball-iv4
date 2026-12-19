@@ -14,7 +14,26 @@
 <title>大賽戰情總覽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* 手機：卡片不超出畫面、標題說明收起、頁首精簡 */
+.lc,.box,.col{min-width:0}
+@media (max-width:600px){
+  .page{padding-block:10px 30px;gap:12px}
+  .box>h2 small{display:none}
+  .box>h2{font-size:17px;padding:10px 12px}
+  .live-grid{padding:10px;gap:10px}
+  .lc{padding:10px 12px}
+  .lc .tr .nm{font-size:18px}
+  .lc .tr .sc{font-size:36px}
+  .lc .meta{flex-wrap:wrap}
+  .mast-bar{gap:8px!important}
+  .mast-bar .w-t{flex:1 1 100%}
+  .clock{font-size:16px}
+  .og{grid-template-columns:auto minmax(0,1fr);row-gap:2px}
+  .og .r{grid-column:2;justify-self:start}
+  table.gl td{padding:8px 6px}
+  table.gl td.f{display:none}
+}
+</style>
 <link rel="stylesheet" href="common.css">
 <style>
 /* 大賽戰情總覽：電腦或投影一眼看完所有場次（字大、資訊精簡） */
@@ -28,7 +47,7 @@
 .box>h2 .n{margin-left:auto;font:700 15px var(--display);color:var(--muted)}
 .empty{padding:16px;color:var(--muted);font-size:15px}
 /* 進行中 */
-.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;padding:12px}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:12px;padding:12px}
 .lc{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
 .lc:hover{border-color:var(--accent)}
 .lc.ours{border:2px solid #d4ae4a;background:color-mix(in srgb,#f3dd8c 16%,var(--surface))}
