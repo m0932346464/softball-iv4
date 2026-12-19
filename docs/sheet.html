@@ -100,6 +100,10 @@ table.sheet{border-collapse:collapse;width:100%;min-width:540px;font-variant-num
 .sheet td.c.res i.run{font-style:normal;color:#c2410c;font-size:11px;margin-left:2px}
 .statp{position:relative;flex:none;width:100%;margin-top:4px;background:var(--surface);border:2px solid var(--cur);border-radius:12px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none;font-size:13px}
 .statp.on{display:block}
+.lnask{display:flex;gap:14px;align-items:center;background:#fff4e5;border:2px solid #c2410c;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.lnask>div{flex:1;min-width:0}.lnask b{display:block;font-size:17px;color:#9a3412}.lnask small{display:block;color:#7c2d12;margin-top:2px;font-size:12px}
+.lnask button{flex:none;font:900 18px var(--display);background:#c2410c;color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;box-shadow:0 3px 0 #7c2d12}
+:root[data-theme="dark"] .lnask{background:#3b1d0e}
 .fieldbox.lnmode #field,.fieldbox.lnmode .pq{display:none!important}
 .fieldbox.lnmode .statp{flex:1;min-height:0;overflow:auto}
 .statp .t{font-weight:900;font-size:14px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
@@ -1385,9 +1389,11 @@ function renderLnp(p, bat) {
   s.rows.forEach((r, i) => { if (r.no && activeIdx(r.slot) === i) { if (r.pid) used.add(r.pid); usedNo.add(String(r.no)); } });
   const ros = RO.players.filter(x => x.teamId === s.teamId && !used.has(x.id) && !(usedNo.has(String(x.no)) && !RO.players.some(y => y !== x && y.teamId === s.teamId && y.no === x.no))).sort((a, b) => (parseInt(a.no) || 999) - (parseInt(b.no) || 999));
   const pl = prevLineup(s), noneYet = !starters().some(r => r.no);
-  p.innerHTML = `<div class="t">第 ${bat.slot} 棒上場：輸入背號<small>輸入後就記這一棒的成績，記完自動換下一棒</small></div>
+  const ask = openFirst() && bat.slot > 10;
+  p.innerHTML = `${ask ? `<div class="lnask"><div><b>第 ${bat.slot - 1} 棒已打完，這隊還有第 ${bat.slot} 棒嗎？</b><small>沒有：按右邊按鈕，本場固定 ${bat.slot - 1} 棒、回第 1 棒打第二輪；有：在下方輸入背號或點名單</small></div><button type="button" data-ln="close">沒有了，回第 1 棒 ▶</button></div>` : ''}
+    <div class="t">第 ${bat.slot} 棒上場：輸入背號<small>輸入後就記這一棒的成績，記完自動換下一棒</small></div>
     <div class="rw"><b>背號</b><input id="ln-no" inputmode="numeric" autocomplete="off" placeholder="背號" style="width:90px;font:700 18px var(--display);padding:4px 8px;border:2px solid var(--line);border-radius:8px;text-align:center"><button type="button" class="chip sel" data-ln="ok">確定</button>
-      ${openFirst() && bat.slot > 10 ? `<button type="button" class="chip" data-ln="close" style="margin-left:auto">沒有第 ${bat.slot} 棒了，回第 1 棒 ▶</button>` : ''}</div>
+</div>
     ${noneYet && pl.length ? `<div class="rw"><b>上一場</b><button type="button" class="chip" data-ln="copy">↺ 沿用上一場打序（${pl.length} 人：${pl.slice(0, 3).map(r => '#' + esc(r.no) + (r.name ? ' ' + esc(r.name) : '')).join('、')}…）</button></div>` : ''}
     ${ros.length ? `<div class="rw" style="align-items:flex-start"><b>名單</b>${ros.map(x => `<button type="button" class="chip" data-lnp="${x.id}">#${esc(x.no)} ${esc(x.name)}${isF(x) ? '<small>女</small>' : ''}</button>`).join('')}</div>` : s.teamId ? '' : '<div class="rw"><small style="color:var(--muted)">隊伍沒有對到名單，直接輸入背號即可</small></div>'}`;
   p.classList.add('on');
