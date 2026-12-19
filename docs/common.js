@@ -105,6 +105,7 @@ function miniFieldSVG(dims, balls, opt = {}) {
 }
 const TYP = Object.fromEntries(TYPES.map(t => [t.k, t]));
 const PRESETS = { m: { L: 300, C: 300, B: 65, P: 50 }, w: { L: 275, C: 275, B: 65, P: 50 } };
+const isOurs = name => /北科|臺北科技大學|台北科技大學/.test(String(name || ''));   // 本隊：排名、比分頁用淡金色標示
 const STATUS = { scheduled: '未開賽', live: '比賽中', final: '已結束' };
 const HAND = { R: '右打', L: '左打', S: '左右開弓' };
 const SEX = { M: '男', F: '女' };

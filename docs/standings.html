@@ -61,6 +61,25 @@ tr.xrow td{padding:8px 12px;text-align:left;background:color-mix(in srgb,var(--a
 .xsm{display:none;font-size:13px;color:var(--muted);margin-bottom:6px}.xsm b{color:var(--ink)}
 @media (max-width:640px){.xsm{display:block}.std-tip{display:block!important}}
 .std-tip{display:none;font-size:12px;color:var(--muted);margin:2px 0 6px}
+/* 品牌：組別金色、獎牌色名次、北科整列淡金 */
+.grp-tabs button{font-size:15px}
+.grp-tabs button[aria-pressed="true"]{background:linear-gradient(180deg,#f3dd8c,#d4ae4a);color:#0b2f63;border-color:#c9982e;box-shadow:0 3px 0 #a8801f}
+.gsec h2{font-size:20px;border-left:6px solid var(--gold);padding-left:10px}
+table.std{border:0;box-shadow:0 6px 22px rgba(11,47,99,.12);border-radius:14px}
+table.std th{border-bottom:3px solid var(--gold);font-size:13px;letter-spacing:.06em}
+table.std td{font-size:16px}
+table.std td.pts{font:700 24px var(--display);color:var(--accent)}
+.rk{width:34px;height:34px;font-size:19px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.rk.r1{background:linear-gradient(180deg,#fbe9a6,#d4ae4a);color:#5a4206}
+.rk.r2{background:linear-gradient(180deg,#f2f4f8,#b9c1cf);color:#38445a}
+.rk.r3{background:linear-gradient(180deg,#f6d6b5,#c98a52);color:#5b3412}
+tr.ours td{background:#fff7dc}
+tr.ours td.tm{box-shadow:inset 6px 0 0 var(--gold)}
+:root[data-theme="dark"] tr.ours td{background:#2a2410}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) tr.ours td{background:#2a2410}}
+.gm{border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px rgba(11,47,99,.07)}
+.gm .t{font:700 15px var(--display);color:var(--accent)}
+.gm.ours{border-color:var(--gold);box-shadow:inset 5px 0 0 var(--gold),0 2px 10px rgba(11,47,99,.07)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
@@ -76,7 +95,7 @@ if ('serviceWorker' in navigator) {
 <body>
 <header class="mast">
   <div class="in mast-top">
-    <h1>預賽排名看板</h1>
+    <h1>預賽排名看板<span class="brand-eyebrow">TAIPEI TECH EMBA · 台北科大壘球隊</span></h1>
     <div class="who">
       <span class="sync" id="sync"><i></i><span id="sync-txt">即時同步</span></span>
       <a href="score.html" style="color:var(--mast-ink)">逐局比分紀錄</a>
@@ -170,14 +189,14 @@ function render() {
     return `<section class="gsec">
       <h2>${esc(g)} 組積分與排名 <span class="state ${done ? 'final' : 'temp'}">${done ? '最終排名' : '暫定排名'}</span><span class="note" style="font-weight:400;font-size:12px">${gGames.filter(x => x.status === 'final').length}/${gGames.length} 場已結束</span></h2>
       <p class="std-tip">點學校可展開場數、防守局數與名次依據</p><table class="std"><thead><tr><th>排名</th><th class="tm">學校</th><th class="hide-sm">場數</th><th>勝</th><th>和</th><th>敗</th><th>積分</th><th>得分</th><th>失分</th><th class="hide-sm">防守局數</th><th class="hide-sm">名次依據</th></tr></thead>
-      <tbody>${list.map(r => { const pv = prev.get(r.id), mv = pv != null ? pv - r.rank : 0, open = OPEN.has(r.id); return `<tr class="trow${open ? ' open' : ''}" data-team="${r.id}" tabindex="0" aria-expanded="${open}"><td><span class="rk ${r.g ? 'r' + r.rank : ''}">${r.rank}</span>${mv ? `<span class="mv ${mv > 0 ? 'up' : 'dn'}" title="與最近一場結束前相比">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</span>` : ''}</td>
-        <td class="tm">${esc(r.name)}<span class="caret">${open ? '▴' : '▾'}</span>${r.live ? '<span class="livepill">● 比賽中</span>' : ''}</td><td class="hide-sm">${r.g}</td>
+      <tbody>${list.map(r => { const pv = prev.get(r.id), mv = pv != null ? pv - r.rank : 0, open = OPEN.has(r.id); return `<tr class="trow${open ? ' open' : ''}${isOurs(r.name) ? ' ours' : ''}" data-team="${r.id}" tabindex="0" aria-expanded="${open}"><td><span class="rk ${r.g ? 'r' + r.rank : ''}">${r.rank}</span>${mv ? `<span class="mv ${mv > 0 ? 'up' : 'dn'}" title="與最近一場結束前相比">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</span>` : ''}</td>
+        <td class="tm">${esc(r.name)}${isOurs(r.name) ? '<span class="ours-tag">我們</span>' : ''}<span class="caret">${open ? '▴' : '▾'}</span>${r.live ? '<span class="livepill">● 比賽中</span>' : ''}</td><td class="hide-sm">${r.g}</td>
         <td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="pts">${r.pts}</td><td>${r.rs}</td><td>${r.ra}</td><td class="hide-sm">${r.def}</td>
         <td class="hide-sm">${r.basis ? `<span class="basis ${r.basis === '需抽籤' ? 'lot' : ''}">${r.basis}</span>` : ''}</td></tr>
         ${open ? `<tr class="xrow"><td colspan="11"><div class="xsm">場數 <b>${r.g}</b>・防守局數 <b>${r.def}</b>${r.basis ? `・名次依據 <b>${r.basis}</b>` : ''}</div><div class="xg">${teamGames(r.id).map(x => x.res === 'next'
           ? `<span class="gx next">下一場 ${hhmm(x.g)}${x.g.field ? ' ' + esc(x.g.field) : ''} vs ${esc(x.opp)}</span>`
           : `<span class="gx ${x.res}">${{ w: '勝', l: '敗', d: '和', live: '● 進行中' }[x.res]} ${esc(x.opp)} ${x.ms ?? 0}:${x.os ?? 0}</span>`).join('') || '<span class="note">尚無賽程</span>'}</div></td></tr>` : ''}`; }).join('')}</tbody></table>
-      ${live.length || next.length ? `<div class="games">${live.concat(next).map(x => `<div class="gm ${x.status === 'live' ? 'live' : ''}"><span class="t">${hhmm(x)}<br>${esc(x.field || '')}</span><span class="a">${esc(teamName(x.awayId))}</span><span class="sc">${x.status === 'live' ? `${x.awayScore ?? 0} : ${x.homeScore ?? 0}` : 'vs'}</span><span>${esc(teamName(x.homeId))}</span><span class="st">${x.status === 'live' ? '● 比賽中' : '未開賽'}</span></div>`).join('')}</div>` : ''}
+      ${live.length || next.length ? `<div class="games">${live.concat(next).map(x => `<div class="gm ${x.status === 'live' ? 'live' : ''}${isOurs(teamName(x.awayId)) || isOurs(teamName(x.homeId)) ? ' ours' : ''}"><span class="t">${hhmm(x)}<br>${esc(x.field || '')}</span><span class="a">${esc(teamName(x.awayId))}</span><span class="sc">${x.status === 'live' ? `${x.awayScore ?? 0} : ${x.homeScore ?? 0}` : 'vs'}</span><span>${esc(teamName(x.homeId))}</span><span class="st">${x.status === 'live' ? '● 比賽中' : '未開賽'}</span></div>`).join('')}</div>` : ''}
     </section>`;
   }).join('') || '<p class="empty-state">尚無分組資料</p>';
   fixSpan(); saveU();

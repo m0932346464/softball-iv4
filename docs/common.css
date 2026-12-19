@@ -28,10 +28,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* masthead */
 /* 品牌：社旗的藍＋金（台北科大 EMBA 壘球隊）；標題前放打者徽章，頂欄下緣一道金線 */
-.mast{background:linear-gradient(100deg,#0d3b78 0%,var(--mast) 55%,#062654 100%);color:var(--mast-ink);border-bottom:3px solid var(--gold);box-shadow:inset 0 -1px 0 var(--gold-2)}
-.mast h1{display:flex;align-items:center;gap:10px}
-.mast h1::before{content:"";flex:none;width:1.45em;height:1.7em;background:url(icons/emblem.png) center/contain no-repeat}
-.mast-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;padding-block:18px 14px}
+.mast{position:relative;overflow:hidden;background:linear-gradient(105deg,#0f4689 0%,var(--mast) 48%,#04214b 100%);color:var(--mast-ink);border-bottom:4px solid var(--gold)}
+.mast::after{content:"";position:absolute;top:-20px;bottom:-20px;right:70px;width:10px;transform:skewX(-24deg);background:linear-gradient(180deg,#f6e39a,#c9982e);box-shadow:22px 0 0 rgba(243,221,140,.55);opacity:.35;pointer-events:none}
+.mast>*{position:relative;z-index:1}
+.mast h1{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.mast h1::before{content:"";flex:none;width:1.35em;height:1.55em;background:url(icons/emblem.png) center/contain no-repeat}
+.brand-eyebrow{flex:none;margin-left:6px;font:700 12px/1 var(--display);letter-spacing:.2em;color:#e8cf7a;padding:4px 10px;border:1px solid rgba(232,207,122,.55);border-radius:999px;white-space:nowrap}
+@media (max-width:900px){.brand-eyebrow{display:none}}
+/* 本隊（北科）醒目標示：淡金底＋左側金線 */
+.ours-tag{display:inline-block;margin-left:8px;font:700 12px/1 var(--body);background:var(--mast);color:var(--gold-2);padding:4px 8px;border-radius:999px;vertical-align:middle}
+.mast-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-block:12px 8px}
 .eyebrow{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--mast-muted);text-transform:uppercase}
 h1{font-family:var(--body);font-weight:700;font-size:24px;margin:2px 0 0;line-height:1.2;letter-spacing:.02em;text-wrap:balance}
 .game{display:flex;gap:10px;flex-wrap:wrap}
@@ -171,7 +177,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;position:sticky;top:0;backg
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--r3);display:inline-block}
 .sync.pending i{background:var(--r2)}
 .sync.off i{background:var(--r1)}
-.mast-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding-block:0 14px}
+.mast-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding-block:0 10px}
 .mast-bar label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mast-muted);letter-spacing:.06em;min-width:0}
 .mast-bar select,.mast-bar input{background:var(--mast-2);border-color:transparent;color:var(--mast-ink);color-scheme:dark}
 .mast-bar .grow{flex:1 1 240px}
