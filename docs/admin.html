@@ -273,7 +273,7 @@ if ('serviceWorker' in navigator) {
       <div class="panel">
         <div class="ph"><h2>賽程與比分</h2><span class="note">比分改完按 Enter 或離開欄位即儲存</span></div>
         <div class="pb"><div class="tbl-wrap" style="max-height:none"><table>
-          <thead><tr><th>#</th><th>時間</th><th>場地</th><th>輪次</th><th>客隊</th><th class="num">比分</th><th>主隊</th><th>狀態</th><th></th></tr></thead>
+          <thead><tr><th style="width:110px">場次</th><th>時間</th><th>場地</th><th>輪次</th><th style="text-align:right">客隊（先攻）</th><th style="text-align:center;width:190px">比分</th><th>主隊（後攻）</th><th style="width:130px">狀態</th><th style="width:44px"></th></tr></thead>
           <tbody id="game-rows"></tbody>
         </table></div></div>
       </div>
@@ -701,9 +701,9 @@ $('imp-go').onclick = async () => {
 function renderGames() {
   $('game-rows').innerHTML = D.games.length ? D.games.map(g => `<tr data-id="${g.id}">
     <td style="white-space:nowrap"><button class="gedit" type="button" aria-label="修改場次">修改</button>${esc(g.gameNo || '')}</td><td>${fmtDT(g.scheduledAt)}</td><td>${esc(g.field || '')}</td><td>${esc(g.round || '')}</td>
-    <td>${esc(teamName(g.awayId))}</td>
-    <td class="num" style="white-space:nowrap"><input class="inline-edit" type="number" min="0" data-k="awayScore" value="${g.awayScore ?? ''}" aria-label="客隊得分"> : <input class="inline-edit" type="number" min="0" data-k="homeScore" value="${g.homeScore ?? ''}" aria-label="主隊得分"></td>
-    <td>${esc(teamName(g.homeId))}</td>
+    <td style="text-align:right;font-weight:600">${esc(teamName(g.awayId))}</td>
+    <td style="white-space:nowrap;text-align:center"><input class="inline-edit" type="number" min="0" data-k="awayScore" value="${g.awayScore ?? ''}" aria-label="客隊得分"> : <input class="inline-edit" type="number" min="0" data-k="homeScore" value="${g.homeScore ?? ''}" aria-label="主隊得分"></td>
+    <td style="font-weight:600">${esc(teamName(g.homeId))}</td>
     <td><select data-k="status" aria-label="狀態">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${g.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
     <td><button class="del" type="button" aria-label="刪除場次">×</button></td></tr>`).join('')
     : '<tr><td colspan="9" class="empty">尚無場次</td></tr>';
