@@ -194,7 +194,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;position:sticky;top:0;backg
 .badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .badge.live{background:color-mix(in srgb,var(--r1) 18%,transparent);color:var(--r1)}
 .badge.final{background:color-mix(in srgb,var(--r3) 18%,transparent);color:var(--r3)}
-.badge.pending{background:color-mix(in srgb,var(--r2) 20%,transparent);color:var(--r2)}
+.badge.pending{background:#fde9cf;color:#92400e}
 th.sort{cursor:pointer;user-select:none}
 th.sort[aria-sort]::after{content:" ▾";color:var(--accent)}
 td.num,th.num{text-align:right}
@@ -270,7 +270,7 @@ td.num,th.num{text-align:right}
 /* 例外標示（第四版）：女、左打，紅色 */
 :root { --xt-bg: #fee2e2; --xt: #dc2626; }
 .xt { display: inline-flex; align-items: center; justify-content: center; height: 1.45em; padding: 0 .28em; margin: 0 .1em 0 .3em; border-radius: 5px; font-size: .78em; font-weight: 800; line-height: 1; vertical-align: .1em; white-space: nowrap; background: var(--xt-bg); color: var(--xt); }
-.xt.xu { background: #eef0f3; color: #8a94a3; }
+.xt.xu { background: #e3e7ed; color: #4b5563; }
 /* 寬螢幕：標題在左、選單與連結在右（左右排列，頁首更矮） */
 @media (min-width:1000px){
   .mast.lr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t w" "t b";column-gap:32px;row-gap:6px;align-items:center;
@@ -298,3 +298,11 @@ td.num,th.num{text-align:right}
 .fz button{border:0;background:transparent;color:var(--mast-ink,#fff);font:700 13px/1 var(--body,system-ui);padding:6px 9px;cursor:pointer;min-height:30px}
 .fz button:hover{background:color-mix(in srgb,var(--mast-ink,#fff) 15%,transparent)}
 .fz .fz-now{font-size:12px;color:var(--mast-ink,#fff);opacity:.85;padding:0 4px;min-width:2.4em;text-align:center}
+
+/* 頁首連結改成好按的按鈕（平板手指點得到，至少 34px 高） */
+.mast .who{gap:6px;font-size:13px}
+.mast .who>a{display:inline-flex;align-items:center;min-height:34px;padding:4px 11px;border:1px solid color-mix(in srgb,var(--mast-ink,#fff) 30%,transparent);border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.mast .who>a:hover{background:color-mix(in srgb,var(--mast-ink,#fff) 14%,transparent)}
+.mast .who>button,.mast .fs-btn{min-height:34px;font-size:14px;border-radius:8px}
+.fz button{min-height:34px}
+@media (max-width:600px){.mast .who{flex-wrap:wrap;gap:6px}.mast .who>*{flex:none}.mast .who #sync-txt,.mast .who #who-email{display:none}.mast .who>a{min-height:36px;padding:4px 10px;font-size:14px}}
