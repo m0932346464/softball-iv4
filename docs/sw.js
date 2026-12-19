@@ -3,7 +3,7 @@
    - CSS / JS / 圖示 / Firebase 程式庫 / 字型：先用手機上的，背景再更新
    - Firestore、登入等資料請求不經過這裡，由 Firebase 自己的離線暫存處理
    改版時把 VERSION 加一，舊快取會自動清掉。 */
-const VERSION = 'v39';
+const VERSION = 'v40';
 const CACHE = 'softball-' + VERSION;
 const BASE = new URL('./', self.location).href;
 const abs = (p) => new URL(p, BASE).href;
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (e) => {
       const key = pageKey(url);
       const c = await caches.open(CACHE);
       try {
-        const fresh = await clean(await fetch(req));
+        const fresh = await clean(await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }));   // 不用瀏覽器 10 分鐘的暫存，改版後一重新整理就是新版
         if (fresh.ok) c.put(key, fresh.clone());
         return fresh;
       } catch (err) {
@@ -86,7 +86,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
       const hit = await c.match(req, { ignoreSearch: inScope });
-      const update = fetch(req).then((r) => {
+      const update = fetch(inScope ? new Request(req, { cache: 'no-cache' }) : req).then((r) => {
         if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone());
         return r;
       }).catch(() => null);
