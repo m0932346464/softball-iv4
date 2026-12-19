@@ -100,6 +100,8 @@ table.sheet{border-collapse:collapse;width:100%;min-width:540px;font-variant-num
 .sheet td.c.res i.run{font-style:normal;color:#c2410c;font-size:11px;margin-left:2px}
 .statp{position:relative;flex:none;width:100%;margin-top:4px;background:var(--surface);border:2px solid var(--cur);border-radius:12px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none;font-size:13px}
 .statp.on{display:block}
+.fieldbox.lnmode #field,.fieldbox.lnmode .pq{display:none!important}
+.fieldbox.lnmode .statp{flex:1;min-height:0;overflow:auto}
 .statp .t{font-weight:900;font-size:14px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
 .statp .t small{font-weight:500;color:var(--muted)}
 .statp .rw{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
@@ -615,7 +617,7 @@ function ready() {
   if (!sh().rows[cur().r].res[cur().c] && cur().k !== 'stat' && partner(sh()) && !turnCheck()) return false;   // 先檢查半局順序：不是這一隊進攻就切到對方
   if (!(sh().team || '').trim()) { toast('① 請先填寫最上方基本資料（隊伍）'); setTimeout(() => $('h-team').focus(), 30); return false; }
   const row = sh().rows[cur().r];
-  if (!row.no) { toast(`② 請先在左下方輸入第 ${row.ord} 棒的背號（或點名單上的球員）`); setTimeout(() => { const el = $('ln-no'); if (el) el.focus(); }, 30); return false; }
+  if (!row.no) { toast(`② 請先在左邊輸入第 ${row.ord} 棒的背號（或點名單上的球員）`); setTimeout(() => { const el = $('ln-no'); if (el) el.focus(); }, 30); return false; }
   if (!row.res[cur().c] && !turnCheck()) return false;   // 已記過的格子可修改；新打席要照半局順序
   return true;
 }
@@ -775,7 +777,7 @@ function render() {
   { const tr = $('sheet').querySelector('tr.cur'), w = tr && tr.closest('.tblwrap');   // 超過 12 棒時表格可上下捲動：目前這一棒自動捲到看得到的位置
     if (w) { const head = $('sheet').tHead ? $('sheet').tHead.offsetHeight : 0, t = tr.offsetTop, b = t + tr.offsetHeight; if (t - head < w.scrollTop) w.scrollTop = t - head; else if (b > w.scrollTop + w.clientHeight) w.scrollTop = b - w.clientHeight; } }
   const row = s.rows[c.r];
-  const step = !(s.team || '').trim() ? '<b>①</b> 先填最上方基本資料（隊伍、球場、天氣、風勢）' : !row.no && !row.res[c.c] ? `<b>②</b> 第 ${row.slot} 棒上場：在左下方輸入背號或點名單上的球員，再記這一棒的成績` : '';
+  const step = !(s.team || '').trim() ? '<b>①</b> 先填最上方基本資料（隊伍、球場、天氣、風勢）' : !row.no && !row.res[c.c] ? `<b>②</b> 第 ${row.slot} 棒上場：在左邊輸入背號或點名單上的球員，再記這一棒的成績` : '';
   $('hint').innerHTML = step || `第 <b>${s.inning || 1}</b> 局・第 <b>${row.ord}</b> 棒${row.no ? ' #' + row.no : ''}${row.name ? ' ' + esc(row.name) + sexTag(pOfRow(row)) : ''}・第 <b>${'一二三四'[c.c]}</b> 輪　${c.k === 'loc' ? '點球場記落點（三振、保送不點落點，直接按結果）' : c.k === 'stat' ? '有人回本壘就在下方面板點選；沒有就直接記下一棒' : '請按結果代碼'}`;
   { const pq = $('pq'), on = !step && row.pid && s.teamId; pq.hidden = !on;   // 查此打者：放在球場右下角空白處，不遮球場
     if (on) { pq.dataset.pid = row.pid; pq.dataset.ri = c.r; pq.href = `index.html?t=${encodeURIComponent(s.tid || RO.tid || '')}&g=${encodeURIComponent((s.link && s.link.gid) || '')}&p=${encodeURIComponent(row.pid)}&tm=${encodeURIComponent(s.teamId)}`; pq.innerHTML = `🔍 查此打者<small>${row.no ? '#' + esc(row.no) + ' ' : ''}${esc(row.name || '')} 歷屆落點</small>`; } }
@@ -1362,7 +1364,9 @@ $('pad').addEventListener('click', e => { if (!e.target.closest('#rebtn')) retur
   const r = $('ro-row'); if (r) { r.scrollIntoView({ block: 'nearest' }); r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 900); } else toast('這個打席沒有在壘上的跑者'); });
 function renderStat() {
   const p = $('statp'), c = cur(), bat = sh().rows[c.r];
-  if (bat && !bat.no && !bat.res[c.c] && !endedOf(sh()) && (sh().team || '').trim()) { renderLnp(p, bat); return; }
+  const lnOn = !!(bat && !bat.no && !bat.res[c.c] && !endedOf(sh()) && (sh().team || '').trim());
+  p.closest('.fieldbox').classList.toggle('lnmode', lnOn);   // 登錄背號時不需要球場：收起球場，名單一次全部顯示
+  if (lnOn) { renderLnp(p, bat); return; }
   if (!bat || !bat.res[c.c] || c.k === 'loc') { p.classList.remove('on'); return; }
   const key = bat.id + ':' + c.c, seq = seqPA(), at = seq.findIndex(x => x.r === c.r && x.c === c.c);
   const cand = [];
@@ -1385,7 +1389,7 @@ function renderLnp(p, bat) {
     <div class="rw"><b>背號</b><input id="ln-no" inputmode="numeric" autocomplete="off" placeholder="背號" style="width:90px;font:700 18px var(--display);padding:4px 8px;border:2px solid var(--line);border-radius:8px;text-align:center"><button type="button" class="chip sel" data-ln="ok">確定</button>
       ${openFirst() && bat.slot > 10 ? `<button type="button" class="chip" data-ln="close" style="margin-left:auto">沒有第 ${bat.slot} 棒了，回第 1 棒 ▶</button>` : ''}</div>
     ${noneYet && pl.length ? `<div class="rw"><b>上一場</b><button type="button" class="chip" data-ln="copy">↺ 沿用上一場打序（${pl.length} 人：${pl.slice(0, 3).map(r => '#' + esc(r.no) + (r.name ? ' ' + esc(r.name) : '')).join('、')}…）</button></div>` : ''}
-    ${ros.length ? `<div class="rw" style="max-height:132px;overflow:auto;align-items:flex-start"><b>名單</b>${ros.map(x => `<button type="button" class="chip" data-lnp="${x.id}">#${esc(x.no)} ${esc(x.name)}${isF(x) ? '<small>女</small>' : ''}</button>`).join('')}</div>` : s.teamId ? '' : '<div class="rw"><small style="color:var(--muted)">隊伍沒有對到名單，直接輸入背號即可</small></div>'}`;
+    ${ros.length ? `<div class="rw" style="align-items:flex-start"><b>名單</b>${ros.map(x => `<button type="button" class="chip" data-lnp="${x.id}">#${esc(x.no)} ${esc(x.name)}${isF(x) ? '<small>女</small>' : ''}</button>`).join('')}</div>` : s.teamId ? '' : '<div class="rw"><small style="color:var(--muted)">隊伍沒有對到名單，直接輸入背號即可</small></div>'}`;
   p.classList.add('on');
 }
 function setLn(no, pid) {
