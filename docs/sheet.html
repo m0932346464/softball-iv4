@@ -139,7 +139,7 @@ td.res sub.fe{font-size:10px;color:#b91c1c;font-weight:900;margin-left:1px;verti
 .legend span b{font-family:var(--display);color:var(--ink);margin-left:2px}
 .toast{zoom:var(--k,1);position:fixed;left:50%;top:var(--toast-top,64px);transform:translateX(-50%);box-shadow:0 6px 18px rgba(0,0,0,.25);font-weight:700;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:min(760px,calc(100% - 32px))}
 .toast.on{opacity:1}
-.toast.mid{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);background:#b42318;color:#fff;font-size:20px;font-weight:700;padding:18px 28px;border-radius:14px;max-width:560px;text-align:center;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.toast.mid{white-space:pre-line;top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);background:#b42318;color:#fff;font-size:20px;font-weight:700;padding:18px 28px;border-radius:14px;max-width:560px;text-align:center;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 dialog{border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);padding:22px 24px;width:560px;max-width:calc(100vw / var(--k,1) - 32px);font-size:16px;zoom:var(--k,1)}
 dialog .btn{font-size:16px;padding:10px 20px;border-radius:10px}
 dialog::backdrop{background:rgba(0,0,0,.35)}
@@ -1026,8 +1026,12 @@ function outsIn(s, inn) { let n = (s.outAdj && s.outAdj[inn]) || 0; const byId =
 function autoInning() { const s = sh(), n = s.inning || 1; toast(`三人出局！${nextHalf(n)}`); }
 $('outs').onclick = e => { const d = e.target.closest('[data-o]'); if (!d) return; const s = sh(), inn = s.inning || 1, cur = Math.min(3, outsIn(s, inn)), want = +d.dataset.o === cur ? cur - 1 : +d.dataset.o;
   snap(); s.outAdj = s.outAdj || {}; s.outAdj[inn] = ((s.outAdj[inn] || 0) + want - cur); save(); render();
-  if (want >= 3) autoInning(); else toast(`第 ${inn} 局改為 ${want} 出局`); };
-$('inn-up').onclick = () => { const s = sh(); if (!turnCheck()) return; snap(); toast(nextHalf(s.inning || 1)); };
+  if (want >= 3) { if (!armInn(s)) { undo.pop(); s.outAdj[inn] = (s.outAdj[inn] || 0) - (want - cur); save(); render(); return; } autoInning(); } else toast(`第 ${inn} 局改為 ${want} 出局`); };
+/* 防誤觸：這半局一個打席都還沒記就要換局，要再按一次確認（避免連按把局數跳到第 10 局） */
+let innArm = 0;
+const emptyHalf = s => !s.rows.some(r => r.res.some((v, k) => v && (r.inn[k] || 0) === (s.inning || 1)));
+function armInn(s) { if (!emptyHalf(s) || Date.now() - innArm < 4000) { innArm = 0; return true; } innArm = Date.now(); toastMid(`第 ${s.inning || 1} 局還沒有記任何打席，確定要換到第 ${(s.inning || 1) + 1} 局？\n4 秒內再按一次確認（按錯可用「↶ 復原」）`, 4000); return false; }
+$('inn-up').onclick = () => { const s = sh(); if (!turnCheck()) return; if (!armInn(s)) return; snap(); toast(nextHalf(s.inning || 1)); };
 $('inn-dn').onclick = () => { const s = sh(); if ((s.inning || 1) <= 1) return; snap(); s.inning--; save(); render(); toast(`改回第 ${s.inning} 局`); };
 function lineRuns(s) {   // 本隊逐局得分：依「打回來的那個打席」所在局數計
   const byId = {}; s.rows.forEach(r => byId[r.id] = r);
