@@ -461,19 +461,6 @@ $('board').addEventListener('click', e => {
 $('sel-t').onchange = e => { U.tid = e.target.value; U.day = ''; U.field = ''; open_(); };
 addEventListener('online', () => renderBoard()); addEventListener('offline', () => { $('sync').className = 'sync off'; $('sync-txt').textContent = '離線（暫存在裝置）'; });
 </script>
-<script>
-/* 全螢幕：電腦、Android、iPad 可用；iPhone 請用「加入主畫面」開啟 */
-(() => {
-  const b = document.getElementById('fs-btn'); if (!b) return;
-  const el = document.documentElement, can = el.requestFullscreen || el.webkitRequestFullscreen;
-  const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-  if (!can || standalone) { b.hidden = true; return; }
-  const on = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const sync = () => { b.textContent = on() ? '⛶ 離開全螢幕' : '⛶ 全螢幕'; setTimeout(() => dispatchEvent(new Event('resize')), 150); };
-  b.onclick = async () => { try { if (on()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else await can.call(el, { navigationUI: 'hide' }); } catch (e) { toast('這個瀏覽器不允許全螢幕，請用瀏覽器選單或「加入主畫面」'); } };
-  document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
-})();
-</script>
 <dialog id="ana-dlg" class="ana-dlg" aria-labelledby="ana-title">
   <div class="ana-h"><b id="ana-title">賽後統計分析</b><span class="note" id="ana-sub"></span><span class="spacer"></span><button class="ghost" type="button" id="ana-close">關閉</button></div>
   <iframe id="ana-frame" title="賽後統計分析"></iframe>

@@ -287,3 +287,8 @@ td.num,th.num{text-align:right}
 @media (min-width:700px){
   .mast-bar label{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
 }
+
+.fs-btn{border:1px solid var(--mast-2,#2a3a5c);background:transparent;color:var(--mast-ink,#fff);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.fs-btn:hover{background:var(--mast-2,#2a3a5c)}
+.fs-btn.fs-again{border-color:var(--gold);color:var(--gold-2);animation:fsPulse 1.2s ease-in-out 3}
+@keyframes fsPulse{50%{box-shadow:0 0 0 4px rgba(212,174,74,.35)}}

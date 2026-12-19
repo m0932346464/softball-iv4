@@ -2275,18 +2275,5 @@ $('swap-sides').onclick = () => {
 })();
 renderControls();
 </script>
-<script>
-/* 全螢幕：電腦、Android、iPad 可用；iPhone 請用「加入主畫面」開啟 */
-(() => {
-  const b = document.getElementById('fs-btn'); if (!b) return;
-  const el = document.documentElement, can = el.requestFullscreen || el.webkitRequestFullscreen;
-  const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-  if (!can || standalone) { b.hidden = true; return; }
-  const on = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const sync = () => { b.textContent = on() ? '⛶ 離開全螢幕' : '⛶ 全螢幕'; setTimeout(() => dispatchEvent(new Event('resize')), 150); };
-  b.onclick = async () => { try { if (on()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else await can.call(el, { navigationUI: 'hide' }); } catch (e) { toast('這個瀏覽器不允許全螢幕，請用瀏覽器選單或「加入主畫面」'); } };
-  document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
-})();
-</script>
 </body>
 </html>

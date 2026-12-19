@@ -1765,6 +1765,11 @@ $('imp-file').onchange = async e => {
 };
 $('print').onclick = () => print();
 $('fs').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (_) { toast('這個瀏覽器不允許全螢幕'); } };
+/* 從其他頁面在全螢幕狀態切過來：第一次點畫面就恢復全螢幕（瀏覽器規定換頁會離開全螢幕） */
+(() => { const K = 'sb-fs'; let leaving = false; addEventListener('pagehide', () => { leaving = true; });
+  document.addEventListener('fullscreenchange', () => { try { if (document.fullscreenElement) sessionStorage.setItem(K, '1'); else if (!leaving) sessionStorage.removeItem(K); } catch (_) {} });
+  let again = false; try { again = sessionStorage.getItem(K) === '1'; } catch (_) {}
+  if (again && !document.fullscreenElement && document.documentElement.requestFullscreen) { const once = () => { document.removeEventListener('pointerdown', once, true); if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); }; document.addEventListener('pointerdown', once, true); } })();
 $('undo').disabled = true;
 
 function fit() {   // 上方若有其他橫條（例如示範版提示列），扣掉它的高度；直放（高大於寬）改用上下排列的版面
