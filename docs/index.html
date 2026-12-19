@@ -43,12 +43,12 @@
 .lu-row.errno .lu-p input,.lu-row.errpos select[data-k=pos]{border-color:var(--r1)}
 @media (max-width:600px){.lu-row{grid-template-columns:30px minmax(0,1fr) 108px}.lu-row>.inn-row{grid-column:2/-1;justify-content:flex-end}.lu-row .hist{grid-column:2/-1}}
 .lu-sub .lu-p{flex:1;min-width:160px}
-.lu-row .hist{grid-column:2/-1;font-size:11px;color:var(--muted);margin-top:-2px}
+.lu-row .hist{grid-column:2/-1;font-size:12px;color:var(--muted);margin-top:-2px}
 .lu-sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--sunk);padding:6px;border-radius:6px}
 .lu-sub select{flex:1;min-width:140px}
 .cmp{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:0;font-size:13px;font-variant-numeric:tabular-nums}
 .cmp>div{padding:6px 8px;border-bottom:1px solid var(--rule)}
-.cmp .h{font-size:11px;font-weight:700;color:var(--muted)}
+.cmp .h{font-size:12px;font-weight:700;color:var(--muted)}
 .cmp .v{text-align:right}
 .cmp .k{color:var(--muted)}
 .box td.num,.box th.num{text-align:right}
@@ -60,7 +60,7 @@
 .inn-state .half{font-weight:700;font-size:14px}
 .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .act-grid button{width:100%;justify-content:center;gap:6px}
-.act-grid button small{margin-left:6px;font-size:11px;color:var(--muted);font-weight:400}
+.act-grid button small{margin-left:6px;font-size:12px;color:var(--muted);font-weight:400}
 .stepper.locked{border-color:transparent;background:none}
 .stepper.locked button{display:none}
 .stepper .inn-pre{display:none;font-size:13px;color:var(--muted);align-self:center}
@@ -85,16 +85,16 @@
 .sp-card .ord{font:700 22px var(--display);line-height:1;grid-row:1/3;text-align:center;min-width:1.4em}
 .sp-card .ord small{display:block;font:500 10px var(--body);color:var(--muted)}
 .sp-card .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-card .meta{font-size:11px;color:var(--muted)}
+.sp-card .meta{font-size:12px;color:var(--muted)}
 .sp-card .mini-field{grid-column:1/-1;width:100%;height:auto;margin-top:4px;overflow:visible;padding:0 6px}
 .sp-card .seq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;font:600 12px var(--display)}
 .sp-card .seq span{border:1px solid var(--rule);border-radius:4px;padding:0 5px}
-.sp-card .tipline{grid-column:1/-1;font-size:11px;color:var(--accent);font-weight:700}
+.sp-card .tipline{grid-column:1/-1;font-size:12px;color:var(--accent);font-weight:700}
 .sp-card.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .sheet th,.sheet td{text-align:center;white-space:nowrap}
 .sheet td.nm,.sheet th.nm{text-align:left}
-.sheet td .z{display:block;font-size:11px;color:var(--muted)}
-.sheet td .z em.inn{font-style:normal;margin-left:4px;font-size:10px;opacity:.8}
+.sheet td .z{display:block;font-size:12px;color:var(--muted)}
+.sheet td .z em.inn{font-style:normal;margin-left:4px;font-size:12px;opacity:.8}
 .sheet td .c{font:700 14px var(--display)}
 .sheet th.grp{border-left:2px solid var(--line)}
 .sheet td.pa1{border-left:2px solid var(--line)}
@@ -139,9 +139,9 @@ body.fit.swap .entry-panel .tend-wrap .fctl{order:-1;width:100%;justify-content:
 .half-log{display:flex;flex-direction:column;gap:4px;min-height:0}
 .hl-wrap{border:1px solid var(--rule);border-radius:10px;overflow:auto;max-height:260px}
 table.hl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-table.hl th{position:sticky;top:0;background:var(--sunk);color:var(--muted);font-weight:500;text-align:left;padding:5px 6px;font-size:11px}
+table.hl th{position:sticky;top:0;background:var(--sunk);color:var(--muted);font-weight:500;text-align:left;padding:5px 6px;font-size:12px}
 table.hl td{border-top:1px solid var(--rule);padding:5px 6px;vertical-align:top}
-table.hl td small{display:block;color:var(--muted);font-size:10.5px}
+table.hl td small{display:block;color:var(--muted);font-size:11.5px}
 table.hl .n{color:var(--muted);width:18px}
 table.hl .bt{white-space:nowrap;font-weight:700}
 table.hl .o{text-align:center;width:34px}
@@ -165,12 +165,12 @@ table.hl tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:
 .bases .bd svg{position:absolute;left:50%;top:0;width:120px!important;height:100px!important;max-width:none;transform:translateX(-50%)}
 .bases .b1,.bases .b2,.bases .b3{position:absolute;transform:translate(-50%,-50%);z-index:1}
 .bases .b1{left:calc(50% + 46px);top:48px}.bases .b2{left:50%;top:12px}.bases .b3{left:calc(50% - 46px);top:48px}
-.rn{border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.rn{border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:110px;overflow:hidden;text-overflow:ellipsis}
 .rn:disabled{cursor:default;opacity:.7}
 .rn-e{display:block;width:1px;height:1px}
-.bs-r{display:flex;flex-direction:column;align-items:flex-end;font-size:11px;color:var(--muted)}
+.bs-r{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--muted)}
 .bs-r b{font:700 26px/1 var(--display);color:var(--r1)}
-.bs-r small{font-size:10px;max-width:96px;text-align:right}
+.bs-r small{font-size:12px;max-width:96px;text-align:right}
 .bases-menu{position:absolute;z-index:20;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.22);padding:8px;display:flex;flex-direction:column;gap:6px;width:220px;font-size:12px}
 .bm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.bm-row.two{grid-template-columns:1fr 1fr}
 .bm-row button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 2px;font-weight:700;font-size:12px;cursor:pointer}
@@ -185,7 +185,7 @@ table.hl tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:
 #sheet-rows td.skip{box-shadow:inset 0 0 0 2px var(--r1)}
 #sheet-rows td.skip-note{background:color-mix(in srgb,var(--r1) 10%,transparent);color:var(--r1);font-weight:700;text-align:left;padding:8px 12px}
 #sheet-head th.cont,#sheet-rows td.cont{background:color-mix(in srgb,var(--sunk) 70%,transparent)}
-#sheet-head th small{font-size:10px;margin-left:2px}
+#sheet-head th small{font-size:12px;margin-left:2px}
 
 /* 落點旁結果選單 */
 .field-body{position:relative}
@@ -197,7 +197,7 @@ table.hl tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:
 .qp-r button:hover,.qp-r button:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
 .qp-r i{width:10px;height:10px;border-radius:50%}
 .qp-t{display:flex}.qp-t button{flex:1;padding:5px 0}
-.qp-f{display:flex;align-items:center;gap:8px}.qp-f .note{flex:1;font-size:11px}
+.qp-f{display:flex;align-items:center;gap:8px}.qp-f .note{flex:1;font-size:12px}
 .qp{padding:8px;gap:6px;font-size:12px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 60%,transparent),0 10px 26px rgba(0,0,0,.22)}
 .qp .qp-h b{font-size:16px}
 .qp-r{gap:4px}.qp-r button{font-size:11.5px}
@@ -281,16 +281,16 @@ body.fit .mast-bar{padding-block:0 8px}
   /* 上半部壓縮，讓打席紀錄約佔右欄一半 */
   body.fit .entry-panel>.pb{gap:6px}
   body.fit .entry-panel .now{padding:3px 6px;gap:6px}
-  body.fit .entry-panel .now .slot{min-width:34px;font-size:11px}
+  body.fit .entry-panel .now .slot{min-width:34px;font-size:12px}
   body.fit .entry-panel .now .slot b{font-size:20px}
   body.fit .entry-panel .now .who2 .nm{font-size:15px}
   body.fit .entry-panel .now .nav{width:30px;height:34px}
-  body.fit .entry-panel .ondeck{font-size:11px;margin-top:-3px}
+  body.fit .entry-panel .ondeck{font-size:12px;margin-top:-3px}
   body.fit .entry-panel .inn-lbl{display:none}
   body.fit .entry-panel .inn-state{min-height:0}
   body.fit .entry-panel .inn-state output{font-size:18px}
   body.fit .qi{height:32px;font-size:14px}
-  body.fit .old-pick>summary{padding:0;font-size:11px}
+  body.fit .old-pick>summary{padding:0;font-size:12px}
   body.fit .bases .bd{height:72px;transform:scale(.74);transform-origin:50% 0}
   body.fit .bases{padding:0 10px}
   body.fit .bs-r b{font-size:22px}
@@ -384,7 +384,7 @@ body.detail .analysis .tbl-wrap{max-height:none}
 .sc-list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;font:inherit;color:var(--ink);cursor:pointer}
 .sc-list button:hover{background:var(--bg)}
 .sc-list button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent)}
-.sc-list .sl{font-weight:700;font-size:13px;color:var(--muted);text-align:center}.sc-list .sl.sub{font-size:11px}
+.sc-list .sl{font-weight:700;font-size:13px;color:var(--muted);text-align:center}.sc-list .sl.sub{font-size:12px}
 .sc-list .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-list .st{font-size:12px;color:var(--muted);white-space:nowrap}
 .sc-card{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .sc-card h3{margin:0;font-size:16px}.sc-card table{width:100%;border-collapse:collapse;font-size:13px}
@@ -440,7 +440,7 @@ body.solo #sc-pick,body.solo #modebar{display:none!important}
 #q-hn.on{background:#fef3c7;border-color:#f59e0b}
 #q-player{font:inherit;font-size:14px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--surface);color:var(--ink);width:180px}
 #sc-q{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
-.sc-list .ot{font-size:11px;color:var(--accent);font-weight:700;margin-left:4px}
+.sc-list .ot{font-size:12px;color:var(--accent);font-weight:700;margin-left:4px}
 #sc-pick{display:none!important}   /* 上方已可選學校、球員，不再列清單 */
 .sc-stats{display:flex;flex-direction:column;gap:10px}
 body.fit.swap .left-col .sc-stats{flex:1 1 0;min-height:0;overflow-y:auto;padding-right:2px}
@@ -517,7 +517,7 @@ table.box tfoot td:nth-child(2){white-space:normal;line-height:1.3}
 .tabs.grouped{display:flex;gap:0;align-items:stretch}
 .tabs.grouped .tgrp{display:flex;align-items:stretch;flex:1 1 auto;position:relative;padding-top:18px;border-left:1px solid var(--rule)}
 .tabs.grouped .tgrp:first-child{border-left:0}
-.tabs.grouped .tgl{position:absolute;top:4px;left:12px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.tabs.grouped .tgl{position:absolute;top:4px;left:12px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
 .tabs.grouped .tab{flex:1 1 auto;padding:8px 12px 10px}
 /* 本場 vs 歷史：圖表優先 */
 .cmp2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -568,22 +568,22 @@ body.fit .sc-card{gap:6px}
 table.ps{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 table.ps th,table.ps td{border-bottom:1px solid var(--rule);padding:0!important;height:46px;text-align:center;white-space:nowrap}
 table.ps thead th{height:28px;font-size:12px;color:var(--muted);font-weight:700;background:var(--sunk)}
-table.ps thead tr.g th{height:22px;font-size:11px;letter-spacing:.1em;background:var(--surface)}
+table.ps thead tr.g th{height:22px;font-size:12px;letter-spacing:.1em;background:var(--surface)}
 table.ps th.grp,table.ps td.pa1{border-left:2px solid var(--line)}
 table.ps td.pa{border-left:1px solid var(--rule);padding:4px!important}
 table.ps td.pa.pa1{border-left:2px solid var(--line)}
 table.ps td.ord{font:700 15px var(--display);color:var(--muted)}
 table.ps td.no{font:700 17px var(--display)}
 table.ps td.nm,table.ps th.nm{text-align:left;padding-left:6px!important;overflow:hidden;text-overflow:ellipsis}
-table.ps td.nm small{display:block;font-size:11px;color:var(--muted)}
+table.ps td.nm small{display:block;font-size:12px;color:var(--muted)}
 table.ps tr.sub td{background:color-mix(in srgb,var(--sunk) 60%,transparent)}
-.subtag{font:700 11px var(--body);background:var(--accent);color:#fff;border-radius:4px;padding:1px 5px}
+.subtag{font:700 12px var(--body);background:var(--accent);color:#fff;border-radius:4px;padding:1px 5px}
 table.ps td.st{font:700 16px var(--display);font-variant-numeric:tabular-nums}
 table.ps tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sunk) 45%,transparent)}
 table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:2px solid var(--line)}
 .ps .cell{position:relative;height:100%;min-height:38px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .ps .cell b{font:700 17px var(--display);letter-spacing:.02em}
-.ps .cell span{font-size:11px;color:var(--muted);margin-top:2px}
+.ps .cell span{font-size:12px;color:var(--muted);margin-top:2px}
 .ps .cell i.inn{position:absolute;left:4px;top:3px;font:700 10px var(--display);font-style:normal;color:var(--muted)}
 .ps .cell.hit,.ps-lg i.hit{background:color-mix(in srgb,#dc2626 13%,var(--surface))}.ps .cell.hit b{color:#b91c1c}
 .ps .cell.hr,.ps-lg i.hr{background:color-mix(in srgb,#7c3aed 16%,var(--surface))}.ps .cell.hr b{color:#6d28d9}
@@ -632,7 +632,7 @@ table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:
   .mast-bar{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;padding-block:0 8px!important}
   .mast-bar .modebar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}
   .mast-bar .modebar button{padding:7px 2px;font-size:13px}
-  .mast-bar>label{flex-direction:column!important;align-items:stretch!important;gap:2px!important;font-size:11px;min-width:0}
+  .mast-bar>label{flex-direction:column!important;align-items:stretch!important;gap:2px!important;font-size:12px;min-width:0}
   .mast-bar>label>select{width:100%!important;min-width:0;font-size:13px}
 }
 /* 固定欄要用不透明底色，左右滑時不會透出後面的格子 */
