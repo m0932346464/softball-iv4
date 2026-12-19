@@ -17,6 +17,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 .fs-btn{border:1px solid var(--mast-2,#2a3a5c);background:transparent;color:var(--mast-ink,#fff);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
 .fs-btn:hover{background:var(--mast-2,#2a3a5c)}
+.fctl .lens{flex:none}.fctl .lens button{font-weight:700;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="common.css">
 <style>
@@ -737,10 +738,10 @@ if ('serviceWorker' in navigator) {
       <div class="tend" id="tend" aria-live="polite"></div>
       <div class="fctl">
         <span class="count" id="field-count">0 球</span>
+        <div class="seg lens" id="lens" role="tablist" aria-label="球場圖顯示"><button type="button" data-v="bat">⚾ 打擊落點</button><button type="button" data-v="err">🧤 守備失誤</button></div>
         <select id="scope" aria-label="落點顯示範圍">
           <option value="batterHist">選定球員・歷屆＋本場</option>
           <option value="batterGame">選定球員・本場</option>
-          <option value="batterErr">選定球員・守備失誤落點</option>
           <option value="teamHist">全隊・歷屆＋本場</option>
           <option value="team">全隊・本屆</option>
           <option value="game">全隊・本場</option>
@@ -1236,7 +1237,7 @@ function renderControls() {
   const g = game();
   if (g) { $('bat-side').children[0].textContent = `${teamName(g.awayId)}（上）`; $('bat-side').children[1].textContent = `${teamName(g.homeId)}（下）`; }
   [...$('view-mode').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === U.view));
-  $('scope').value = U.scope;
+  { const err = U.scope === 'batterErr'; [...$('lens').children].forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'err') === err)); $('scope').hidden = err; if (!err) $('scope').value = U.scope; }
   $('legend').innerHTML = U.view === 'grid' ? '<span><i style="background:color-mix(in srgb,var(--accent) 25%,transparent)"></i>少</span><span><i style="background:color-mix(in srgb,var(--accent) 80%,transparent)"></i>多</span><span class="note">格內數字＝落點球數，代號為落點紀錄表格位</span>' : RESULTS.filter(r => r.loc).map(r => `<span><i style="background:var(${r.c})"></i>${r.label}</span>`).join('') + (['batterHist', 'teamHist', 'team'].includes(U.scope) ? '<span class="lg-sep"><i style="background:var(--muted);box-shadow:0 0 0 1.5px var(--ink)"></i>本場（深）</span><span><i style="background:var(--muted);opacity:.35"></i>歷屆（淡）</span>' : '');
   saveU();
 }
@@ -1432,7 +1433,7 @@ function fitGames() {
   if (more) { more.hidden = n === bl.length; more.textContent = `另有 ${bl.length - n} 場較早的紀錄未顯示`; }
 }
 addEventListener('resize', () => requestAnimationFrame(fitGames));
-document.addEventListener('click', e => { if (e.target.id !== 'err-map') return; U.scope = U.scope === 'batterErr' ? 'batterHist' : 'batterErr'; saveU(); renderControls(); renderData(); });
+document.addEventListener('click', e => { if (e.target.id !== 'err-map') return; $('lens').querySelector(`[data-v="${U.scope === 'batterErr' ? 'bat' : 'err'}"]`).click(); });
 document.addEventListener('click', e => { if (e.target.id !== 'solo-off') return; U.solo = ''; saveU(); applyFit(); renderData(); });
 $('sc-q').addEventListener('input', e => { U.scq = e.target.value; saveU(); renderScout(); });
 $('sc-list').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; { const pp = pById(b.dataset.p); if (pp && pp.teamId !== batTeamId()) { goPlayer(pp); return; } } U.pick = b.dataset.p; if (!U.scope.startsWith('batter')) U.scope = 'batterHist'; saveU(); renderControls(); subscribeScope(); });
@@ -2225,6 +2226,9 @@ $('det-team').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => { if (e.target.closest('a.to-score') && U.gid) { try { localStorage.setItem('sb-nav-back', JSON.stringify({ t: U.tid, g: U.gid, at: Date.now() })); } catch (_) {} } });
 $('spray-range').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) { U.sprayR = v; saveU(); renderSpray(); } });
 setTimeout(setMode, 0);
+$('lens').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const err = b.dataset.v === 'err'; if (err === (U.scope === 'batterErr')) return;
+  if (err) { U.batScope = U.scope; U.scope = 'batterErr'; } else U.scope = U.batScope && U.batScope !== 'batterErr' ? U.batScope : 'batterHist';
+  saveU(); renderControls(); subscribeScope(); renderData(); };
 $('scope').onchange = e => { U.scope = e.target.value; renderControls(); subscribeScope(); };
 $('view-mode').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (!v) return; U.view = v; FV.setView(v); renderControls(); });
 $('cur-side').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) { U.handOverride = v; renderControls(); } });
