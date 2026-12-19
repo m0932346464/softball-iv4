@@ -15,20 +15,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-.fs-btn{border:1px solid var(--mast-2,#2a3a5c);background:transparent;color:var(--mast-ink,#fff);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.fs-btn{border:1px solid var(--mast-2,#2a3a5c);background:transparent;color:var(--mast-ink,#fff);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
 .fs-btn:hover{background:var(--mast-2,#2a3a5c)}
 .fctl .lens{flex:none}.fctl .lens button{font-weight:700;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="common.css">
 <style>
 .now{display:flex;align-items:center;gap:8px;background:var(--sunk);border:1px solid var(--rule);border-radius:8px;padding:8px}
-.now .slot{font-family:var(--display);font-size:13px;color:var(--muted);min-width:44px;text-align:center;line-height:1.1}
+.now .slot{font-family:var(--display);font-size:14px;color:var(--muted);min-width:44px;text-align:center;line-height:1.1}
 .now .slot b{display:block;font-size:26px;color:var(--ink)}
 .now .who2{flex:1;min-width:0}
 .now .who2 .nm{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now .who2 .sub{font-size:12px;color:var(--muted)}
+.now .who2 .sub{font-size:13px;color:var(--muted)}
 .now .nav{width:36px;height:44px;border:1px solid var(--rule);background:var(--surface);border-radius:6px;font-size:16px}
-.ondeck{font-size:12px;color:var(--muted)}
+.ondeck{font-size:13px;color:var(--muted)}
 .ondeck b{color:var(--ink);font-weight:500}
 .opts.r3x{grid-template-columns:repeat(4,minmax(0,1fr))}
 .opts.r3x .chip{padding-inline:2px;white-space:nowrap}
@@ -39,78 +39,78 @@
 .lu-p{display:flex;align-items:center;gap:8px;min-width:0}
 .lu-p input{width:64px;flex:none;text-align:center;font-weight:700}
 .lu-p .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.lu-p .nm.bad{color:var(--r1);font-weight:400;font-size:13px}
-.lu-p .nm.dim{color:var(--muted);font-weight:400;font-size:13px}
+.lu-p .nm.bad{color:var(--r1);font-weight:400;font-size:14px}
+.lu-p .nm.dim{color:var(--muted);font-weight:400;font-size:14px}
 .lu-row.errno .lu-p input,.lu-row.errpos select[data-k=pos]{border-color:var(--r1)}
 @media (max-width:600px){.lu-row{grid-template-columns:30px minmax(0,1fr) 108px}.lu-row>.inn-row{grid-column:2/-1;justify-content:flex-end}.lu-row .hist{grid-column:2/-1}}
 .lu-sub .lu-p{flex:1;min-width:160px}
-.lu-row .hist{grid-column:2/-1;font-size:12px;color:var(--muted);margin-top:-2px}
+.lu-row .hist{grid-column:2/-1;font-size:13px;color:var(--muted);margin-top:-2px}
 .lu-sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--sunk);padding:6px;border-radius:6px}
 .lu-sub select{flex:1;min-width:140px}
-.cmp{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:0;font-size:13px;font-variant-numeric:tabular-nums}
+.cmp{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:0;font-size:14px;font-variant-numeric:tabular-nums}
 .cmp>div{padding:6px 8px;border-bottom:1px solid var(--rule)}
-.cmp .h{font-size:12px;font-weight:700;color:var(--muted)}
+.cmp .h{font-size:13px;font-weight:700;color:var(--muted)}
 .cmp .v{text-align:right}
 .cmp .k{color:var(--muted)}
 .box td.num,.box th.num{text-align:right}
 .box tr.cur{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .box tfoot td{font-weight:700;border-top:2px solid var(--line)}
-.outs{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--muted);margin-left:auto}
+.outs{display:inline-flex;gap:5px;align-items:center;font-size:14px;color:var(--muted);margin-left:auto}
 .outs span{margin-left:4px;font-weight:500;color:var(--ink)}
 .inn-state{display:flex;align-items:center;gap:10px}
 .inn-state .half{font-weight:700;font-size:14px}
 .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .act-grid button{width:100%;justify-content:center;gap:6px}
-.act-grid button small{margin-left:6px;font-size:12px;color:var(--muted);font-weight:400}
+.act-grid button small{margin-left:6px;font-size:13px;color:var(--muted);font-weight:400}
 .stepper.locked{border-color:transparent;background:none}
 .stepper.locked button{display:none}
-.stepper .inn-pre{display:none;font-size:13px;color:var(--muted);align-self:center}
+.stepper .inn-pre{display:none;font-size:14px;color:var(--muted);align-self:center}
 .stepper.locked .inn-pre{display:inline}
 .stepper.locked output{min-width:1.4em;padding:0 2px}
 .mini-acts{display:flex;align-items:center;gap:6px;justify-content:flex-end}
 .mini-acts .spacer{flex:1}
 .mini-acts #undo{color:var(--ink);font-weight:500}
-.mini-acts button.ghost{min-height:28px;padding:2px 10px;font-size:12px;color:var(--muted)}
-.mini-acts #inn-edit.primary{min-height:28px;padding:2px 10px;font-size:12px}
+.mini-acts button.ghost{min-height:28px;padding:2px 10px;font-size:13px;color:var(--muted)}
+.mini-acts #inn-edit.primary{min-height:28px;padding:2px 10px;font-size:13px}
 .act-grid button.primary{animation:none}
-.guide-d summary{cursor:pointer;font-size:12px;color:var(--muted);padding:2px 0}
+.guide-d summary{cursor:pointer;font-size:13px;color:var(--muted);padding:2px 0}
 .guide-d .guide{margin-top:6px}
 .box th,.box td{padding-inline:6px;white-space:nowrap}
 .box td:nth-child(2){white-space:normal;min-width:5.5em}
 .outs i{width:12px;height:12px;border-radius:50%;border:2px solid var(--r1);display:inline-block}
 .outs i.on{background:var(--r1)}
-.guide{font-size:12px;color:var(--muted);background:var(--sunk);border-radius:6px;padding:8px 10px}
-.book-link{color:var(--mast-ink);font-size:12px}
+.guide{font-size:13px;color:var(--muted);background:var(--sunk);border-radius:6px;padding:8px 10px}
+.book-link{color:var(--mast-ink);font-size:13px}
 .spray-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .sp-card{border:1px solid var(--rule);border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;break-inside:avoid;background:var(--surface)}
 .sp-card .ord{font:700 22px var(--display);line-height:1;grid-row:1/3;text-align:center;min-width:1.4em}
 .sp-card.sub{border:1.5px dashed #c2410c;background:color-mix(in srgb,#f97316 6%,var(--surface))}
 .sp-card.sub .ord{color:#c2410c;grid-row:2/4}
-.sp-card .sub-line{grid-column:1/-1;font-size:12px;font-weight:700;color:#9a3412;background:color-mix(in srgb,#f97316 16%,var(--surface));border-radius:6px;padding:3px 8px;margin-bottom:4px}
-.sp-card .ord small{display:block;font:500 10px var(--body);color:var(--muted)}
+.sp-card .sub-line{grid-column:1/-1;font-size:13px;font-weight:700;color:#9a3412;background:color-mix(in srgb,#f97316 16%,var(--surface));border-radius:6px;padding:3px 8px;margin-bottom:4px}
+.sp-card .ord small{display:block;font:500 11px var(--body);color:var(--muted)}
 .sp-card .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-card .meta{font-size:12px;color:var(--muted)}
+.sp-card .meta{font-size:13px;color:var(--muted)}
 .sp-card .mini-field{grid-column:1/-1;width:100%;height:auto;margin-top:4px;overflow:visible;padding:0 6px}
-.sp-card .seq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;font:600 12px var(--display)}
+.sp-card .seq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;font:600 13px var(--display)}
 .sp-card .seq span{border:1px solid var(--rule);border-radius:4px;padding:0 5px}
-.sp-card .tipline{grid-column:1/-1;font-size:12px;color:var(--accent);font-weight:700}
+.sp-card .tipline{grid-column:1/-1;font-size:13px;color:var(--accent);font-weight:700}
 .sp-card.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .sheet th,.sheet td{text-align:center;white-space:nowrap}
 .sheet td.nm,.sheet th.nm{text-align:left}
-.sheet td .z{display:block;font-size:12px;color:var(--muted)}
-.sheet td .z em.inn{font-style:normal;margin-left:4px;font-size:12px;opacity:.8}
+.sheet td .z{display:block;font-size:13px;color:var(--muted)}
+.sheet td .z em.inn{font-style:normal;margin-left:4px;font-size:13px;opacity:.8}
 .sheet td .c{font:700 14px var(--display)}
 .sheet th.grp{border-left:2px solid var(--line)}
 .sheet td.pa1{border-left:2px solid var(--line)}
 .mini-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.mini-legend{display:flex;gap:10px;font-size:12px;color:var(--muted)}
+.mini-legend{display:flex;gap:10px;font-size:13px;color:var(--muted)}
 @media print{
   .mast,#demo-bar,.detail-head,.tabs,.tabpane .inn-row button,.tabpane .seg{display:none!important}
   body{background:#fff}.panel{border:0}.spray-grid{grid-template-columns:repeat(4,1fr)}.tbl-wrap{max-height:none;overflow:visible}
 }
-.swap-sides{border:1px dashed var(--mast-muted);background:transparent;color:var(--mast-ink);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;white-space:nowrap;align-self:center}
+.swap-sides{border:1px dashed var(--mast-muted);background:transparent;color:var(--mast-ink);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;white-space:nowrap;align-self:center}
 .swap-sides:hover{background:var(--mast-2)}
-.lock-note{display:flex;flex-direction:column;gap:2px;margin:12px 14px 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--r1) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--r1) 45%,transparent);font-size:13px}
+.lock-note{display:flex;flex-direction:column;gap:2px;margin:12px 14px 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--r1) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--r1) 45%,transparent);font-size:14px}
 .lock-note b{color:var(--r1)}
 #lineup .pb>*{flex-shrink:0}
 /* 賽事轉播稿 */
@@ -120,7 +120,7 @@
 .cast h3{margin:0 0 4px;font-size:15px;color:var(--accent);border-bottom:1px solid var(--rule);padding-bottom:4px}
 .cast ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
 .cast .sum{margin:6px 0 0;font-weight:700;color:var(--ink);background:var(--sunk);border-radius:6px;padding:4px 10px}
-.cast-ls{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;align-self:flex-start}
+.cast-ls{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;align-self:flex-start}
 .cast-ls th,.cast-ls td{border:1px solid var(--rule);padding:3px 8px;text-align:center}
 .cast-ls th:first-child{text-align:left}
 .cast-ls .r{font-weight:700;color:var(--r1)}
@@ -136,32 +136,32 @@ body.fit.swap .left-col .bases{background:var(--surface)}
 body.fit.swap .left-col .bases .bd{transform:none;height:100px}
 body.fit.swap .left-col .mini-acts{flex-wrap:wrap;justify-content:flex-start;gap:4px}
 body.fit.swap .left-col .mini-acts .spacer{flex-basis:100%;height:0}
-body.fit.swap .left-col .mini-acts button{padding:3px 8px;font-size:12px;min-height:30px}
+body.fit.swap .left-col .mini-acts button{padding:3px 8px;font-size:13px;min-height:30px}
 body.fit.swap .entry-panel .tend-wrap{flex:1 1 0!important;min-height:0;overflow-y:auto;flex-direction:column;flex-wrap:nowrap;border:1px solid var(--rule);border-radius:10px;gap:10px;padding:10px 12px}
 body.fit.swap .entry-panel .tend-wrap .fctl{order:-1;width:100%;justify-content:flex-start}
 /* 本半局打席紀錄 */
 .half-log{display:flex;flex-direction:column;gap:4px;min-height:0}
 .hl-wrap{border:1px solid var(--rule);border-radius:10px;overflow:auto;max-height:260px}
-table.hl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-table.hl th{position:sticky;top:0;background:var(--sunk);color:var(--muted);font-weight:500;text-align:left;padding:5px 6px;font-size:12px}
+table.hl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.hl th{position:sticky;top:0;background:var(--sunk);color:var(--muted);font-weight:500;text-align:left;padding:5px 6px;font-size:13px}
 table.hl td{border-top:1px solid var(--rule);padding:5px 6px;vertical-align:top}
-table.hl td small{display:block;color:var(--muted);font-size:11.5px}
+table.hl td small{display:block;color:var(--muted);font-size:13px}
 table.hl .n{color:var(--muted);width:18px}
 table.hl .bt{white-space:nowrap;font-weight:700}
 table.hl .o{text-align:center;width:34px}
 table.hl .r{color:var(--r1);font-weight:700;width:64px}
 table.hl .r small{color:var(--r1);font-weight:400}
 table.hl tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
-.hl-empty{margin:0;font-size:12px;color:var(--muted)}
-.hl-chk{font-size:12px}
+.hl-empty{margin:0;font-size:13px;color:var(--muted)}
+.hl-chk{font-size:13px}
 .hl-ok{color:var(--r3);font-weight:700}.hl-bad{color:var(--r1);font-weight:700}.hl-pend{color:var(--muted)}
 /* 右側精簡：有落點的結果在球場上選；這裡只留不需落點的三振、四壞 */
-.quick-in .qi-hint{margin:0;font-size:12px;color:var(--muted)}
+.quick-in .qi-hint{margin:0;font-size:13px;color:var(--muted)}
 .quick-in .lbl .qi-hint{display:inline;font-weight:400;letter-spacing:0;margin-left:6px}
 .qi-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .qi{height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
 .qi:hover{border-color:var(--accent)}
-.old-pick>summary{cursor:pointer;font-size:12px;color:var(--muted);padding:2px 0}
+.old-pick>summary{cursor:pointer;font-size:13px;color:var(--muted);padding:2px 0}
 .old-pick[open]{display:flex;flex-direction:column;gap:10px}
 /* 壘上跑者 */
 .bases{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:10px;padding:6px 10px}
@@ -169,63 +169,63 @@ table.hl tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:
 .bases .bd svg{position:absolute;left:50%;top:0;width:120px!important;height:100px!important;max-width:none;transform:translateX(-50%)}
 .bases .b1,.bases .b2,.bases .b3{position:absolute;transform:translate(-50%,-50%);z-index:1}
 .bases .b1{left:calc(50% + 46px);top:48px}.bases .b2{left:50%;top:12px}.bases .b3{left:calc(50% - 46px);top:48px}
-.rn{border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.rn{border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:110px;overflow:hidden;text-overflow:ellipsis}
 .rn:disabled{cursor:default;opacity:.7}
 .rn-e{display:block;width:1px;height:1px}
-.bs-r{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--muted)}
+.bs-r{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--muted)}
 .bs-r b{font:700 26px/1 var(--display);color:var(--r1)}
-.bs-r small{font-size:12px;max-width:96px;text-align:right}
-.bases-menu{position:absolute;z-index:20;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.22);padding:8px;display:flex;flex-direction:column;gap:6px;width:220px;font-size:12px}
+.bs-r small{font-size:13px;max-width:96px;text-align:right}
+.bases-menu{position:absolute;z-index:20;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.22);padding:8px;display:flex;flex-direction:column;gap:6px;width:220px;font-size:13px}
 .bm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.bm-row.two{grid-template-columns:1fr 1fr}
-.bm-row button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 2px;font-weight:700;font-size:12px;cursor:pointer}
+.bm-row button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 2px;font-weight:700;font-size:13px;cursor:pointer}
 .bm-row button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .bm-row .sc{border-color:var(--r1);color:var(--r1)}.bm-row .ot{color:var(--muted)}
 .pk-opts{display:flex;flex-direction:column;gap:6px}
 .pk{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14px;text-align:left;cursor:pointer}
 .pk.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pk:disabled{opacity:.4;cursor:not-allowed}
-.pk-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pk-row>span{min-width:120px;font-weight:700;font-size:13px}.pk-row .pk{padding:6px 10px;font-size:13px}
-.runs-auto{font-size:13px;color:var(--r3);font-weight:700}
+.pk-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pk-row>span{min-width:120px;font-weight:700;font-size:14px}.pk-row .pk{padding:6px 10px;font-size:14px}
+.runs-auto{font-size:14px;color:var(--r3);font-weight:700}
 #sheet-rows td.skip{box-shadow:inset 0 0 0 2px var(--r1)}
 #sheet-rows td.skip-note{background:color-mix(in srgb,var(--r1) 10%,transparent);color:var(--r1);font-weight:700;text-align:left;padding:8px 12px}
 #sheet-head th.cont,#sheet-rows td.cont{background:color-mix(in srgb,var(--sunk) 70%,transparent)}
-#sheet-head th small{font-size:12px;margin-left:2px}
+#sheet-head th small{font-size:13px;margin-left:2px}
 
 /* 落點旁結果選單 */
 .field-body{position:relative}
-.qp{position:absolute;z-index:6;width:min(238px,calc(100% - 12px));background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:10px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.qp{position:absolute;z-index:6;width:min(238px,calc(100% - 12px));background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px}
 .qp-h{display:flex;align-items:baseline;gap:8px}
 .qp-h b{font:700 18px var(--display)}
 .qp-r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.qp-r button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}
+.qp-r button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .qp-r button:hover,.qp-r button:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
 .qp-r i{width:10px;height:10px;border-radius:50%}
 .qp-t{display:flex}.qp-t button{flex:1;padding:5px 0}
-.qp-f{display:flex;align-items:center;gap:8px}.qp-f .note{flex:1;font-size:12px}
-.qp{padding:8px;gap:6px;font-size:12px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 60%,transparent),0 10px 26px rgba(0,0,0,.22)}
+.qp-f{display:flex;align-items:center;gap:8px}.qp-f .note{flex:1;font-size:13px}
+.qp{padding:8px;gap:6px;font-size:13px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 60%,transparent),0 10px 26px rgba(0,0,0,.22)}
 .qp .qp-h b{font-size:16px}
-.qp-r{gap:4px}.qp-r button{font-size:11.5px}
-.qp-t button{padding:3px 0;font-size:11.5px}
+.qp-r{gap:4px}.qp-r button{font-size:13px}
+.qp-t button{padding:3px 0;font-size:13px}
 .qp-f .note{display:none}
 .qp.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:45;border-radius:14px 14px 0 0;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(0,0,0,.2)}
-.qp.sheet .qp-r button{padding:8px 1px;font-size:13px}.qp-f{justify-content:flex-end}.qp-f button{padding:2px 10px;min-height:26px}
+.qp.sheet .qp-r button{padding:8px 1px;font-size:14px}.qp-f{justify-content:flex-end}.qp-f button{padding:2px 10px;min-height:26px}
 /* 記錄後復原提示 */
-.snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--mast);color:var(--mast-ink);border-radius:10px;padding:8px 8px 8px 14px;display:flex;gap:12px;align-items:center;font-size:13px;max-width:calc(100% - 32px);overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--mast);color:var(--mast-ink);border-radius:10px;padding:8px 8px 8px 14px;display:flex;gap:12px;align-items:center;font-size:14px;max-width:calc(100% - 32px);overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .snack .m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .snack button{background:#f0a030;color:#13203a;border:0;border-radius:7px;padding:5px 12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .snack .bar{position:absolute;left:0;bottom:0;height:3px;background:#f0a030;width:100%;transform-origin:left}
 .snack.run .bar{animation:snackbar 4.2s linear forwards}
 @keyframes snackbar{to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.snack.run .bar{animation:none}}
-.lu-note{display:flex;flex-direction:column;gap:6px;margin:12px 14px 0;padding:12px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font-size:13px}
+.lu-note{display:flex;flex-direction:column;gap:6px;margin:12px 14px 0;padding:12px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font-size:14px}
 .lu-note b{color:var(--accent);font-size:15px}
 .entry-panel.need-lu .pb>.fld:not(:first-child),.entry-panel.need-lu .pb>.guide-d{opacity:.38;pointer-events:none;user-select:none}
 .entry-panel.need-lu #prev-b,.entry-panel.need-lu #next-b{visibility:hidden}
 .lock-note a{color:var(--accent)}
 .entry-panel.locked .pb{opacity:.42;pointer-events:none;user-select:none}
 body.locked-game #field-pts{cursor:not-allowed}
-.audit{margin:12px 14px 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--r2) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--r2) 55%,transparent);font-size:13px;display:flex;flex-direction:column;gap:4px}
-.audit-badge{font-size:12px;color:#13203a;background:var(--r2);border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap;font-weight:700}
+.audit{margin:12px 14px 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--r2) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--r2) 55%,transparent);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.audit-badge{font-size:13px;color:#13203a;background:var(--r2);border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap;font-weight:700}
 .audit ul{margin:2px 0 0;padding-left:18px;columns:2;column-gap:28px}
 @media (max-width:760px){.audit ul{columns:1}}
 .dlg{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--ink) 45%,transparent);display:grid;place-items:center;padding:16px}
@@ -236,14 +236,14 @@ body.locked-game #field-pts{cursor:not-allowed}
 .runs-pad .big{height:72px;font-size:28px}
 .runs-quick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .runs-quick button{min-height:38px;font:700 16px var(--display)}
-.runs-line{font-size:12px;color:var(--muted)}
+.runs-line{font-size:13px;color:var(--muted)}
 .runs-line table{border-collapse:collapse;width:100%}.runs-line td,.runs-line th{border:1px solid var(--rule);text-align:center;padding:2px 3px;font-variant-numeric:tabular-nums}
 .runs-line td.cur{background:color-mix(in srgb,var(--accent) 18%,transparent);font-weight:700}
 .lg-sep{margin-left:10px;padding-left:10px;border-left:1px solid var(--rule)}
 .title-row{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;min-width:0}
-.game-label{font-size:13px;color:var(--mast-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.game-label{font-size:14px;color:var(--mast-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .game-label b{color:var(--mast-ink);font-weight:700}
-.change-game{font-size:12px;color:var(--mast-ink);border:1px solid var(--mast-2);border-radius:6px;padding:2px 10px;text-decoration:none;white-space:nowrap}
+.change-game{font-size:13px;color:var(--mast-ink);border:1px solid var(--mast-2);border-radius:6px;padding:2px 10px;text-decoration:none;white-space:nowrap}
 .change-game:hover{background:var(--mast-2)}
 .pick{display:contents}
 /* 一頁式：電腦／平板整頁不捲動，球場依剩餘空間自動縮放 */
@@ -285,20 +285,20 @@ body.fit .mast-bar{padding-block:0 8px}
   /* 上半部壓縮，讓打席紀錄約佔右欄一半 */
   body.fit .entry-panel>.pb{gap:6px}
   body.fit .entry-panel .now{padding:3px 6px;gap:6px}
-  body.fit .entry-panel .now .slot{min-width:34px;font-size:12px}
+  body.fit .entry-panel .now .slot{min-width:34px;font-size:13px}
   body.fit .entry-panel .now .slot b{font-size:20px}
   body.fit .entry-panel .now .who2 .nm{font-size:15px}
   body.fit .entry-panel .now .nav{width:30px;height:34px}
-  body.fit .entry-panel .ondeck{font-size:12px;margin-top:-3px}
+  body.fit .entry-panel .ondeck{font-size:13px;margin-top:-3px}
   body.fit .entry-panel .inn-lbl{display:none}
   body.fit .entry-panel .inn-state{min-height:0}
   body.fit .entry-panel .inn-state output{font-size:18px}
   body.fit .qi{height:32px;font-size:14px}
-  body.fit .old-pick>summary{padding:0;font-size:12px}
+  body.fit .old-pick>summary{padding:0;font-size:13px}
   body.fit .bases .bd{height:72px;transform:scale(.74);transform-origin:50% 0}
   body.fit .bases{padding:0 10px}
   body.fit .bs-r b{font-size:22px}
-  body.fit .mini-acts button{padding:2px 8px;font-size:11.5px;min-height:28px}
+  body.fit .mini-acts button{padding:2px 8px;font-size:13px;min-height:28px}
   body.fit .half-log .lbl{margin:0}
   body.fit .quick-in{position:relative}
   body.fit .old-pick>summary{position:absolute;right:0;top:0;line-height:16px}
@@ -331,7 +331,7 @@ body.fit .mast-bar{padding-block:0 8px}
   body.fit .now{padding-block:4px}
   body.fit .now .slot b{font-size:20px}
   body.fit .tend-wrap{padding:7px 12px}
-  body.fit .tend .tip{font-size:12px}
+  body.fit .tend .tip{font-size:13px}
   body.fit .guide-d{display:none}
   body.fit .ondeck{display:none}
   body.fit .entry-panel .lbl{margin-bottom:-2px}
@@ -341,20 +341,20 @@ body.fit .mast-bar{padding-block:0 8px}
 .tend-wrap{display:flex;gap:8px 14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--sunk);border-radius:8px 8px 0 0}
 .tend{display:flex;flex-direction:column;gap:6px;flex:1 1 360px;min-width:0}
 .fctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.fctl .count{font-size:12px;color:var(--muted);font-family:var(--body);font-weight:500}
-.fctl select{height:32px;font-size:13px}
+.fctl .count{font-size:13px;color:var(--muted);font-family:var(--body);font-weight:500}
+.fctl select{height:32px;font-size:14px}
 .fctl .seg{height:32px;display:flex;flex:1 1 100%}
 .fctl .seg button{flex:1;padding:0 8px}
 .fctl select{flex:1 1 150px;min-width:0}
 .tend .t1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .tend .t1 b{font-size:16px}
-.tend .t1 .note{font-size:12px}
+.tend .t1 .note{font-size:13px}
 .tend .t2{display:flex;gap:6px;flex-wrap:wrap}
-.tend .pill{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.tend .pill{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted)}
 .tend .pill b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
 .tend .pill.hot{border-color:var(--accent);color:var(--accent)}
 .tend .pill.hot b{color:var(--accent)}
-.tend .tip{font-size:13px;font-weight:700;color:var(--accent)}
+.tend .tip{font-size:14px;font-weight:700;color:var(--accent)}
 .tend .tip.none{font-weight:400;color:var(--muted)}
 body:not(.detail) .layout.scorer .analysis{display:none}
 @media (min-width:761px){body:not(.detail) .layout.scorer{grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:"field entry"}}
@@ -383,19 +383,19 @@ body.detail .analysis .tbl-wrap{max-height:none}
 .entry-panel>.pb,.entry-panel .lu-note,.entry-panel .lock-note,#swap-sides,.qp{display:none!important}
 #sel-status{pointer-events:none;appearance:none;-webkit-appearance:none;padding-right:8px}
 .scout{display:flex;flex-direction:column;gap:10px;padding:12px;min-height:0;flex:1}
-.scout .sc-h,.sc-pick .sc-h,.sc-stats .sc-h{display:flex;flex-direction:column;gap:2px}.sc-h b{font-size:16px}.sc-h .note{font-size:12px}
+.scout .sc-h,.sc-pick .sc-h,.sc-stats .sc-h{display:flex;flex-direction:column;gap:2px}.sc-h b{font-size:16px}.sc-h .note{font-size:13px}
 .sc-list{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;border:1px solid var(--rule);border-radius:10px;padding:4px}
 .sc-list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;font:inherit;color:var(--ink);cursor:pointer}
 .sc-list button:hover{background:var(--bg)}
 .sc-list button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent)}
-.sc-list .sl{font-weight:700;font-size:13px;color:var(--muted);text-align:center}.sc-list .sl.sub{font-size:12px}
-.sc-list .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-list .st{font-size:12px;color:var(--muted);white-space:nowrap}
+.sc-list .sl{font-weight:700;font-size:14px;color:var(--muted);text-align:center}.sc-list .sl.sub{font-size:13px}
+.sc-list .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-list .st{font-size:13px;color:var(--muted);white-space:nowrap}
 .sc-card{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
-.sc-card h3{margin:0;font-size:16px}.sc-card table{width:100%;border-collapse:collapse;font-size:13px}
+.sc-card h3{margin:0;font-size:16px}.sc-card table{width:100%;border-collapse:collapse;font-size:14px}
 .sc-card th,.sc-card td{padding:4px 4px;text-align:center;border-bottom:1px solid var(--rule)}.sc-card th:first-child,.sc-card td:first-child{text-align:left}
 .sc-card tr.tot td{font-weight:700}
-.sc-pa{display:flex;flex-wrap:wrap;gap:4px}.sc-pa span{font-size:12px;border:1px solid var(--rule);border-radius:6px;padding:2px 6px;white-space:nowrap}.sc-pa span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
-.sc-pa .lbl{font-size:12px;color:var(--muted);width:100%;margin-top:2px;border:0!important;padding:0!important}
+.sc-pa{display:flex;flex-wrap:wrap;gap:4px}.sc-pa span{font-size:13px;border:1px solid var(--rule);border-radius:6px;padding:2px 6px;white-space:nowrap}.sc-pa span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.sc-pa .lbl{font-size:13px;color:var(--muted);width:100%;margin-top:2px;border:0!important;padding:0!important}
 body.fit.swap .left-col .sc-pick{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
 body.fit.swap .left-col .sc-list{flex:1 1 0;max-height:none;background:var(--surface)}
 .sc-pick{display:flex;flex-direction:column;gap:8px}
@@ -405,16 +405,16 @@ body.fit.swap .scout{overflow-y:auto}
 .audit.info{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-color:color-mix(in srgb,var(--accent) 30%,var(--rule))}
 /* ---------- 戰情看板：比賽中防守準備／賽前全隊情蒐 ---------- */
 .modebar{display:flex;gap:0;border:1px solid rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
-.modebar button{border:0;background:transparent;color:var(--mast-ink);font:inherit;font-size:13px;font-weight:700;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.modebar button{border:0;background:transparent;color:var(--mast-ink);font:inherit;font-size:14px;font-weight:700;padding:7px 10px;cursor:pointer;white-space:nowrap}
 .modebar button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
 .board{display:none;grid-column:1/-1}
 body.m-board:not(.detail) .layout.scorer{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"board"!important}
 body.m-board .layout.scorer .field-panel,body.m-board .layout.scorer .entry-panel{display:none!important}
 body.m-board:not(.detail) .board{display:flex;flex-direction:column;gap:14px}
 .bd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.bd-head h2{margin:0;font-size:20px}.bd-head .note{font-size:13px}
+.bd-head h2{margin:0;font-size:20px}.bd-head .note{font-size:14px}
 .bd-sec{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.bd-sec>h3{margin:0;font-size:16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.bd-sec>h3 small{font-weight:500;color:var(--muted);font-size:12px}
+.bd-sec>h3{margin:0;font-size:16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.bd-sec>h3 small{font-weight:500;color:var(--muted);font-size:13px}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .pcs.sm{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 @media (min-width:1100px){.pcs.up{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -422,44 +422,44 @@ body.m-board:not(.detail) .board{display:flex;flex-direction:column;gap:14px}
 .pc:hover{border-color:var(--accent)}
 .pc.now{border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
 .pc-h{display:flex;align-items:center;gap:8px;min-width:0}
-.pc-h .sl{min-width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.pc-h .sl{min-width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .pc-h .sl.sub{background:var(--muted)}
-.pc-h b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc-h small{color:var(--muted);font-size:12px;white-space:nowrap}
-.pc-h .tg{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.pc-h b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc-h small{color:var(--muted);font-size:13px;white-space:nowrap}
+.pc-h .tg{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
 .pc .mini-field{width:100%;height:auto;max-height:170px}
-.pc-st{font-size:12px;color:var(--muted)}.pc-st b{color:var(--ink)}
-.pc-pl{display:flex;flex-wrap:wrap;gap:4px}.pc-pl span{font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;white-space:nowrap}.pc-pl span.hot{border-color:var(--accent);color:var(--accent);font-weight:700}
-.pc-tip{font-size:12.5px;font-weight:700;color:var(--accent);line-height:1.45}
+.pc-st{font-size:13px;color:var(--muted)}.pc-st b{color:var(--ink)}
+.pc-pl{display:flex;flex-wrap:wrap;gap:4px}.pc-pl span{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;white-space:nowrap}.pc-pl span.hot{border-color:var(--accent);color:var(--accent);font-weight:700}
+.pc-tip{font-size:14px;font-weight:700;color:var(--accent);line-height:1.45}
 .pc-tip.none{color:var(--muted);font-weight:500}
-.pc-pa{display:flex;flex-wrap:wrap;gap:3px}.pc-pa span{font-size:11.5px;border:1px solid var(--rule);border-radius:5px;padding:0 5px;white-space:nowrap}.pc-pa span i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.pc-pa{display:flex;flex-wrap:wrap;gap:3px}.pc-pa span{font-size:13px;border:1px solid var(--rule);border-radius:5px;padding:0 5px;white-space:nowrap}.pc-pa span i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle}
 .pc.mini .mini-field{display:none}
 .bd-empty{color:var(--muted);font-size:14px;margin:4px 0}
 @media print{.mast,.modebar{display:none}.pc{break-inside:avoid}}
-.nod{gap:6px}.chipb{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}.chipb:hover{border-color:var(--accent)}
+.nod{gap:6px}.chipb{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}.chipb:hover{border-color:var(--accent)}
 body.solo #sc-pick,body.solo #modebar{display:none!important}
-.solo-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);border:1px dashed var(--rule);border-radius:10px;padding:8px 10px}
+.solo-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);border:1px dashed var(--rule);border-radius:10px;padding:8px 10px}
 .solo-bar button{margin-left:auto}
 .sc-list button{grid-template-columns:30px minmax(0,1fr)!important;row-gap:1px!important}.sc-list .sl{grid-row:1/3}.sc-list .st{grid-column:2}
 #q-hn{font:inherit;font-size:14px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--surface);color:var(--ink);width:150px}
 #q-hn.on{background:#fef3c7;border-color:#f59e0b}
 #q-player{font:inherit;font-size:14px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--surface);color:var(--ink);width:180px}
 #sc-q{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
-.sc-list .ot{font-size:12px;color:var(--accent);font-weight:700;margin-left:4px}
+.sc-list .ot{font-size:13px;color:var(--accent);font-weight:700;margin-left:4px}
 #sc-pick{display:none!important}   /* 上方已可選學校、球員，不再列清單 */
 .sc-stats{display:flex;flex-direction:column;gap:10px}
 body.fit.swap .left-col .sc-stats{flex:1 1 0;min-height:0;overflow-y:auto;padding-right:2px}
-.st-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surface);border-radius:8px}
+.st-tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border-radius:8px}
 .st-tbl th,.st-tbl td{padding:3px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
-.st-tbl thead th{font-size:11.5px;color:var(--muted);text-align:right}
+.st-tbl thead th{font-size:13px;color:var(--muted);text-align:right}
 .st-tbl tbody th{text-align:left;font-weight:600;color:var(--muted)}
 .st-tbl td:last-child{font-weight:700}
 .st-tbl tr.sep th,.st-tbl tr.sep td{border-top:2px solid var(--rule)}
-.st-grp{display:flex;flex-direction:column;gap:4px;font-size:12.5px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
-.st-grp small{color:var(--muted);font-size:11.5px}
+.st-grp{display:flex;flex-direction:column;gap:4px;font-size:14px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.st-grp small{color:var(--muted);font-size:13px}
 .st-bar{display:grid;grid-template-columns:34px minmax(0,1fr) 68px;gap:6px;align-items:center}
 .st-bar i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden;display:block}
 .st-bar i b{display:block;height:100%;background:var(--accent);border-radius:4px}
-.st-bar em{font-style:normal;color:var(--muted);text-align:right;font-size:11.5px}
+.st-bar em{font-style:normal;color:var(--muted);text-align:right;font-size:13px}
 .sc-card .sc-pa .lbl b{font-weight:700}
 /* 三種模式同寬：統一最寬 1320px（不用全寬），頁首高度相同 */
 @media (min-width:761px){body.m-board .in{max-width:1320px}body.m-board>.page{width:100%;padding-block:10px}
@@ -467,10 +467,10 @@ body.m-board .mast-top{padding-block:8px 6px}body.m-board .mast-top h1{font-size
 /* 球員統計柱狀圖：歷屆淺、本場深（同一色相兩階），疊加＝合計 */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .tl{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:1px}
-.tl span{font-size:11.5px;color:var(--muted)}.tl b{font:700 20px var(--display);color:var(--ink);line-height:1.1}
-.st-grp .lg{display:flex;gap:12px;font-size:11.5px;color:var(--muted)}.st-grp .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.cb,.rl{display:grid;grid-template-columns:52px minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:12.5px;line-height:1.35}
-.rl{grid-template-columns:30px minmax(0,1fr) 40px;font-size:11.5px}
+.tl span{font-size:13px;color:var(--muted)}.tl b{font:700 20px var(--display);color:var(--ink);line-height:1.1}
+.st-grp .lg{display:flex;gap:12px;font-size:13px;color:var(--muted)}.st-grp .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cb,.rl{display:grid;grid-template-columns:4.6em minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:14px;line-height:1.35}
+.rl{grid-template-columns:30px minmax(0,1fr) 40px;font-size:13px}
 .cb .k,.rb .k{color:var(--ink)}.cb .v,.rl .v{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .tr{display:flex;gap:2px;height:10px;align-items:stretch}
 .tr i,.lg i{display:block;border-radius:0 4px 4px 0}
@@ -479,8 +479,8 @@ body.m-board .mast-top{padding-block:8px 6px}body.m-board .mast-top h1{font-size
 .tr i.a{background:color-mix(in srgb,var(--accent) 68%,var(--surface))}
 .tr i.h+i.g{border-radius:0 4px 4px 0}.tr i.h:has(+i.g){border-radius:0}
 .rb{display:flex;flex-direction:column;gap:2px;padding:3px 0;border-top:1px solid var(--rule)}.rb:first-of-type{border-top:0}
-.rb .k{font-size:12.5px;font-weight:600}.rl em{font-style:normal;color:var(--muted)}
-.st-raw summary{cursor:pointer;font-size:12.5px;color:var(--muted);padding:4px 0}
+.rb .k{font-size:14px;font-weight:600}.rl em{font-style:normal;color:var(--muted)}
+.st-raw summary{cursor:pointer;font-size:14px;color:var(--muted);padding:4px 0}
 /* 三欄寬度：統計 | 球場 | 傾向與逐場 */
 @media (min-width:1180px){body.fit.swap .field-panel{grid-template-columns:clamp(300px,27vw,360px) minmax(0,1fr)!important}
   body:not(.detail):not(.m-board) .layout.scorer{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px)!important}}
@@ -488,18 +488,18 @@ body.m-board .mast-top{padding-block:8px 6px}body.m-board .mast-top h1{font-size
 /* 統計分頁 */
 .ov-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px}
 @media (max-width:900px){.ov-grid{grid-template-columns:1fr}}
-.ov-grid .sec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}.ov-grid .sec h3 small{font-weight:500;color:var(--muted);font-size:12px}
+.ov-grid .sec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}.ov-grid .sec h3 small{font-weight:500;color:var(--muted);font-size:13px}
 .ov-side h3:not(:first-child){margin-top:16px!important}
 .ovg{display:flex;flex-direction:column;gap:5px;padding:8px 0;border-top:1px solid var(--rule)}.ovg:first-child{border-top:0;padding-top:0}
-.ovg-h{display:flex;justify-content:space-between;font-size:13px}.ovg-h span{color:var(--muted)}
-.ovb{display:grid;grid-template-columns:76px minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:13px}
+.ovg-h{display:flex;justify-content:space-between;font-size:14px}.ovg-h span{color:var(--muted)}
+.ovb{display:grid;grid-template-columns:76px minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:14px}
 .ovb .k{display:flex;align-items:center;gap:6px;white-space:nowrap}.ovb .k i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .ovb .tr{height:12px;display:block}.ovb .tr i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:4px}
-.ovb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ovb .v em{font-style:normal;font-weight:500;color:var(--muted);font-size:12px;margin-left:6px;display:inline-block;min-width:32px}
+.ovb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ovb .v em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px;margin-left:6px;display:inline-block;min-width:32px}
 .ovb.z{color:var(--muted)}.ovb.z .k i{opacity:.35}
 .ov-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ovt{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:var(--surface)}
-.ovt span{font-size:12.5px;color:var(--muted)}.ovt b{font:700 24px var(--display);line-height:1.1;color:var(--ink)}.ovt em{font-style:normal;font-size:12px;color:var(--muted)}
+.ovt span{font-size:14px;color:var(--muted)}.ovt b{font:700 24px var(--display);line-height:1.1;color:var(--ink)}.ovt em{font-style:normal;font-size:13px;color:var(--muted)}
 .ovt i{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 18%,transparent);margin-top:4px;overflow:hidden}.ovt i u{display:block;height:100%;background:var(--accent);border-radius:3px}
 .sp-card.sp-go{cursor:pointer}.sp-card.sp-go:hover{border-color:var(--accent)}.board .sp-card.cur{border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
 @media (min-width:1100px){.spray-grid.up{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -507,7 +507,7 @@ body.m-board .mast-top{padding-block:8px 6px}body.m-board .mast-top h1{font-size
 html.embed .mast,html.embed #demo-bar,html.embed #back-dash{display:none!important}
 html.embed body>.page{padding-top:10px}
 #to-detail{display:none!important}   /* 詳細數據移到逐局比分紀錄的「賽後統計分析」 */
-.det-team{margin-left:auto;display:flex}.det-team button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.det-team{margin-left:auto;display:flex}.det-team button{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
 .det-team button:first-child{border-radius:8px 0 0 8px}.det-team button:last-child{border-radius:0 8px 8px 0;border-left:0}
 .det-team button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 /* 本場成績欄寬：數字欄固定窄欄置中，結果欄放寬 */
@@ -521,24 +521,24 @@ table.box tfoot td:nth-child(2){white-space:normal;line-height:1.3}
 .tabs.grouped{display:flex;gap:0;align-items:stretch}
 .tabs.grouped .tgrp{display:flex;align-items:stretch;flex:1 1 auto;position:relative;padding-top:18px;border-left:1px solid var(--rule)}
 .tabs.grouped .tgrp:first-child{border-left:0}
-.tabs.grouped .tgl{position:absolute;top:4px;left:12px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.tabs.grouped .tgl{position:absolute;top:4px;left:12px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.08em}
 .tabs.grouped .tab{flex:1 1 auto;padding:8px 12px 10px}
 /* 本場 vs 歷史：圖表優先 */
 .cmp2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:900px){.cmp2{grid-template-columns:1fr}}
 .cmp-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cf{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--surface)}
-.cf-h{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}.cf-h b{font-size:15px}.cf-h span{font-size:12px;color:var(--muted)}
+.cf-h{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}.cf-h b{font-size:15px}.cf-h span{font-size:13px;color:var(--muted)}
 .cf .mini-field{width:100%;height:auto;overflow:visible}
 .cmp-bars{display:flex;flex-direction:column;gap:12px}
-.cl{display:flex;gap:14px;font-size:12px;color:var(--muted)}.cl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cl{display:flex;gap:14px;font-size:13px;color:var(--muted)}.cl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .cl i.n,.cb1 i.n{background:var(--accent)}.cl i.h,.cb1 i.h{background:color-mix(in srgb,var(--accent) 35%,var(--surface))}
-.cg{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--surface)}.cg>b{font-size:13px}
-.cp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.cg{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--surface)}.cg>b{font-size:14px}
+.cp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
 .cp-bars{display:flex;flex-direction:column;gap:3px}
 .cb1{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px;align-items:center}
 .cb1 i{display:block;height:9px;border-radius:0 4px 4px 0}
-.cb1 em{font-style:normal;font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cb1 em{font-style:normal;font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 /* 賽後統計分析（嵌入）版面：表頭與分頁固定在上方，內容依性質限制寬度並置中 */
 html.embed body{background:var(--bg)}
 html.embed .analysis{width:100%;max-width:1240px;margin:0 auto;justify-self:center}
@@ -561,34 +561,34 @@ html.embed .cmp2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 /* 單一球員：左欄不再重複球員名稱，所有資訊一頁呈現不捲動 */
 body.fit.swap .left-col .sc-stats{gap:8px}
 .sc-stats .st-grp{gap:2px;padding:6px 10px}
-.sc-stats .cb{line-height:1.2;font-size:12.5px}
+.sc-stats .cb{line-height:1.2;font-size:14px}
 .sc-stats .st-bar{line-height:1.25}
 body.fit .sc-card{gap:6px}
 /* 紀錄表（紙本格式）重新排版 */
 .ps-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.ps-top .ghost{margin-left:auto}
-.ps-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);align-items:center}
+.ps-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);align-items:center}
 .ps-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid var(--rule)}
 .ps-lg .t{flex-basis:100%}
 table.ps{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 table.ps th,table.ps td{border-bottom:1px solid var(--rule);padding:0!important;height:46px;text-align:center;white-space:nowrap}
-table.ps thead th{height:28px;font-size:12px;color:var(--muted);font-weight:700;background:var(--sunk)}
-table.ps thead tr.g th{height:22px;font-size:12px;letter-spacing:.1em;background:var(--surface)}
+table.ps thead th{height:28px;font-size:13px;color:var(--muted);font-weight:700;background:var(--sunk)}
+table.ps thead tr.g th{height:22px;font-size:13px;letter-spacing:.1em;background:var(--surface)}
 table.ps th.grp,table.ps td.pa1{border-left:2px solid var(--line)}
 table.ps td.pa{border-left:1px solid var(--rule);padding:4px!important}
 table.ps td.pa.pa1{border-left:2px solid var(--line)}
 table.ps td.ord{font:700 15px var(--display);color:var(--muted)}
 table.ps td.no{font:700 17px var(--display)}
 table.ps td.nm,table.ps th.nm{text-align:left;padding-left:6px!important;overflow:hidden;text-overflow:ellipsis}
-table.ps td.nm small{display:block;font-size:12px;color:var(--muted)}
+table.ps td.nm small{display:block;font-size:13px;color:var(--muted)}
 table.ps tr.sub td{background:color-mix(in srgb,var(--sunk) 60%,transparent)}
-.subtag{font:700 12px var(--body);background:var(--accent);color:#fff;border-radius:4px;padding:1px 5px}
+.subtag{font:700 13px var(--body);background:var(--accent);color:#fff;border-radius:4px;padding:1px 5px}
 table.ps td.st{font:700 16px var(--display);font-variant-numeric:tabular-nums}
 table.ps tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sunk) 45%,transparent)}
 table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:2px solid var(--line)}
 .ps .cell{position:relative;height:100%;min-height:38px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .ps .cell b{font:700 17px var(--display);letter-spacing:.02em}
-.ps .cell span{font-size:12px;color:var(--muted);margin-top:2px}
-.ps .cell i.inn{position:absolute;left:4px;top:3px;font:700 10px var(--display);font-style:normal;color:var(--muted)}
+.ps .cell span{font-size:13px;color:var(--muted);margin-top:2px}
+.ps .cell i.inn{position:absolute;left:4px;top:3px;font:700 11px var(--display);font-style:normal;color:var(--muted)}
 .ps .cell.hit,.ps-lg i.hit{background:color-mix(in srgb,#dc2626 13%,var(--surface))}.ps .cell.hit b{color:#b91c1c}
 .ps .cell.hr,.ps-lg i.hr{background:color-mix(in srgb,#7c3aed 16%,var(--surface))}.ps .cell.hr b{color:#6d28d9}
 .ps .cell.on,.ps-lg i.on{background:color-mix(in srgb,#0d9488 13%,var(--surface))}.ps .cell.on b{color:#0f766e}
@@ -598,11 +598,11 @@ table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:
 /* 本場成績：依局數 */
 .inn-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .ib{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surface)}
-.ib header{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;background:var(--sunk);border-bottom:1px solid var(--rule)}.ib header span{font-size:12px;color:var(--muted)}
+.ib header{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;background:var(--sunk);border-bottom:1px solid var(--rule)}.ib header span{font-size:13px;color:var(--muted)}
 .ib-r{display:grid;grid-template-columns:24px minmax(0,1fr) 46px 52px auto;gap:8px;align-items:center;padding:5px 12px;border-bottom:1px solid var(--rule);font-size:13.5px}.ib-r:last-child{border-bottom:0}
-.ib-r .sl{font:700 13px var(--display);color:var(--muted);text-align:center}.ib-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.inn-view .cell{display:flex;align-items:center;justify-content:center;} .ib-r .cell{min-height:24px;border-radius:6px}.ib-r .cell b{font-size:15px}.ib-r .z{font-size:12px;color:var(--muted)}
-.ib-r .rr em{font-style:normal;font-size:11.5px;color:#b45309;margin-left:4px}
+.ib-r .sl{font:700 14px var(--display);color:var(--muted);text-align:center}.ib-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inn-view .cell{display:flex;align-items:center;justify-content:center;} .ib-r .cell{min-height:24px;border-radius:6px}.ib-r .cell b{font-size:15px}.ib-r .z{font-size:13px;color:var(--muted)}
+.ib-r .rr em{font-style:normal;font-size:13px;color:#b45309;margin-left:4px}
 #bx-mode{flex:none}
 .ps-top{flex-wrap:wrap}
 /* 本場成績：窄螢幕可左右滑，棒次、姓名固定在左邊 */
@@ -619,8 +619,8 @@ table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:
   table.ps{min-width:640px}
   table.ps thead tr:last-child th:nth-child(3),table.ps tbody td:nth-child(3){position:static;box-shadow:none}
   table.ps thead tr:last-child th:nth-child(2),table.ps tbody td:nth-child(2){left:34px;box-shadow:2px 0 0 var(--rule)}
-  table.ps td.nm .nno{display:block;font:700 13px var(--display);color:var(--muted)}
-  table.ps td.nm{font-size:13px}
+  table.ps td.nm .nno{display:block;font:700 14px var(--display);color:var(--muted)}
+  table.ps td.nm{font-size:14px}
   .ps .cell b{font-size:15px}
   .ps-top .ps-lg .t{display:none}
 }
@@ -628,16 +628,16 @@ table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:
 @media (max-width:600px){
   .mast-top{padding-block:8px 4px!important;gap:4px}
   .mast-top h1{font-size:17px!important}
-  .mast-top .title-row{gap:6px;flex-wrap:wrap}.mast-top .game-label{font-size:12px}
-  .who{gap:4px 10px!important;font-size:12px;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .mast-top .title-row{gap:6px;flex-wrap:wrap}.mast-top .game-label{font-size:13px}
+  .who{gap:4px 10px!important;font-size:13px;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .who::-webkit-scrollbar{display:none}
   #who-email,#sync-txt,#fs-btn,#to-detail{display:none!important}
-  .who button{padding:2px 8px;font-size:12px}
+  .who button{padding:2px 8px;font-size:13px}
   .mast-bar{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;padding-block:0 8px!important}
   .mast-bar .modebar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}
-  .mast-bar .modebar button{padding:7px 2px;font-size:13px}
-  .mast-bar>label{flex-direction:column!important;align-items:stretch!important;gap:2px!important;font-size:12px;min-width:0}
-  .mast-bar>label>select{width:100%!important;min-width:0;font-size:13px}
+  .mast-bar .modebar button{padding:7px 2px;font-size:14px}
+  .mast-bar>label{flex-direction:column!important;align-items:stretch!important;gap:2px!important;font-size:13px;min-width:0}
+  .mast-bar>label>select{width:100%!important;min-width:0;font-size:14px}
 }
 /* 固定欄要用不透明底色，左右滑時不會透出後面的格子 */
 @media (max-width:900px){
@@ -649,6 +649,31 @@ table.ps tfoot td{height:38px;font-weight:700;background:var(--sunk);border-top:
   table.ps thead tr.g th:first-child{background:var(--surface)}
   table.ps tfoot td:first-child{background:var(--sunk)!important}
 }
+/* 頁首精簡（平板・電腦）：標題與連結同一列、模式與選單同一列 */
+@media (min-width:601px){
+  .mast-top{display:flex!important;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+  .mast-top .title-row{flex:1 1 auto;align-items:center}
+  .mast-top .who{margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
+  #who-email{display:none!important}
+  .mast-bar{flex-wrap:wrap;gap:6px 12px!important;align-items:center}
+  .mast-bar>label{flex-direction:row!important;align-items:center!important;gap:6px!important}
+  #q-team{max-width:260px}#q-player{width:200px}
+}
+@media (min-width:601px) and (max-width:1366px){
+  .mast-top h1 .brand-eyebrow{display:none}
+  .mast-top .game-label{max-width:38vw}
+  .mast-bar .lb{font-size:0}.mast-bar .lb::first-letter{font-size:15px}
+  .mast-bar .modebar button{padding:7px 9px}
+}
+/* 寬螢幕（電腦・大賽現場）：用滿畫面寬度，左右資訊欄跟著加寬 */
+@media (min-width:1500px){
+  .in,body.fit .in,body.m-board .in{max-width:min(1840px,96vw)!important}
+  body.fit.swap .field-panel{grid-template-columns:clamp(360px,22vw,460px) minmax(0,1fr)!important}
+  body:not(.detail):not(.m-board) .layout.scorer{grid-template-columns:minmax(0,1fr) clamp(360px,22vw,460px)!important}
+}
+.cb .k{white-space:nowrap}
+/* 平板直立：球場至少佔六成畫面高，不被下方資料擠扁 */
+@media (orientation:portrait) and (min-width:601px) and (max-width:1100px){body.fit #app{grid-template-rows:minmax(58vh,auto) auto!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
@@ -673,6 +698,7 @@ if ('serviceWorker' in navigator) {
       <a href="#detail" id="to-detail" style="color:var(--mast-ink)">詳細數據</a>
       <a class="to-score" href="score.html" style="color:var(--mast-ink)">逐局比分紀錄</a>
       <a href="sheet.html" style="color:var(--mast-ink)">打擊落點紀錄</a>
+      <a href="overview.html" style="color:var(--mast-ink)">戰情總覽</a>
       <a href="admin.html" id="to-admin" hidden style="color:var(--mast-ink)">賽務管理後台</a>
       <button id="fs-btn" type="button" class="fs-btn" title="全螢幕顯示（再按一次或按 Esc 離開）">⛶ 全螢幕</button>
       <button id="logout" type="button">登出</button>
@@ -684,9 +710,9 @@ if ('serviceWorker' in navigator) {
       <label class="grow" for="sel-g">場次<select id="sel-g"></select></label>
     </div>
     <div class="modebar" id="modebar" role="tablist" aria-label="查詢模式"><button type="button" data-m="live">比賽中・防守準備</button><button type="button" data-m="pre">賽前・全隊情蒐</button><button type="button" data-m="player">單一球員</button></div>
-    <label>① 選學校<select id="q-team" aria-label="查詢球隊"></select></label>
-    <label>② 選球員<select id="q-player" aria-label="查球員（先選查詢球隊）"></select></label>
-    <label title="歷屆資料只取每位打者最近幾個打席；本場資料不受影響">③ 歷屆範圍<select id="q-hn" aria-label="歷屆資料範圍"><option value="all">全部</option><option value="20">最近 20 打席</option><option value="50">最近 50 打席</option><option value="80">最近 80 打席</option></select></label>
+    <label><span class="lb">① 選學校</span><select id="q-team" aria-label="查詢球隊"></select></label>
+    <label><span class="lb">② 選球員</span><select id="q-player" aria-label="查球員（先選查詢球隊）"></select></label>
+    <label title="歷屆資料只取每位打者最近幾個打席；本場資料不受影響"><span class="lb">③ 歷屆範圍</span><select id="q-hn" aria-label="歷屆資料範圍"><option value="all">全部</option><option value="20">最近 20 打席</option><option value="50">最近 50 打席</option><option value="80">最近 80 打席</option></select></label>
     <label hidden>攻擊方<div class="seg" id="bat-side"><button type="button" data-v="away">客隊（上）</button><button type="button" data-v="home">主隊（下）</button></div></label>
     <button class="swap-sides" type="button" id="swap-sides" title="現場決定先後攻後，按此對調" hidden>⇄ 交換先後攻</button>
     <div class="score" id="score" hidden>
@@ -695,7 +721,7 @@ if ('serviceWorker' in navigator) {
       <div class="col"><span class="tm" id="sc-home-n">主隊</span><span class="n" id="sc-home">0</span></div>
       <select id="sel-status" aria-label="比賽狀態"><option value="scheduled">未開賽</option><option value="live">比賽中</option><option value="final">已結束</option></select>
       <a id="audit-badge" class="audit-badge" href="#detail" hidden title="比分與打擊紀錄不一致，點此查看"></a>
-      <a id="to-board" class="to-score" href="score.html" style="color:var(--mast-ink);font-size:12px;white-space:nowrap">逐局比分紀錄 ›</a>
+      <a id="to-board" class="to-score" href="score.html" style="color:var(--mast-ink);font-size:13px;white-space:nowrap">逐局比分紀錄 ›</a>
     </div>
   </div>
 </header>
@@ -1404,7 +1430,7 @@ function renderScout() {
   const gl = Object.values(byG).sort((a, b) => (b.id === U.gid) - (a.id === U.gid) || b.t - a.t);
   const gName = x => { const gm = D.games.find(q => q.id === x.id); if (gm) { const opp = gm.awayId === tm ? gm.homeId : gm.awayId; return `#${esc(gm.gameNo || '')} vs ${esc(teamName(opp))}${x.id === U.gid ? '（本場）' : ''}`; } const sn = String(x.tname || '歷屆').replace(/^(\d{4}).*?(第\s*\d+\s*屆).*$/, '$1 $2'); return esc(sn) + (x.glabel ? '・' + esc(x.glabel) : ''); };
   $('sc-card').innerHTML = (U.solo ? `<div class="solo-bar">由打擊落點紀錄連結：只顯示這位打者<button class="ghost sm" type="button" id="solo-off">顯示全隊</button></div>` : '') + `<div class="sc-h"><b style="font-size:14px">逐場紀錄</b><span class="note">${gl.length} 場・最新在前</span></div>
-    ${gl.length ? gl.map((x, gi) => { const r = line(x.bs); return `<div class="sc-pa" data-gi="${gi}"><span class="lbl"><b style="color:var(--ink)">${gName(x)}</b>　${r.ab} 打數 ${r.h} 安${r.HR ? ` ${r.HR} 轟` : ''}${rbi(x.bs) ? ` ${rbi(x.bs)} 打點` : ''}</span>${[...x.bs].sort(byTime).map(chipB).join('')}</div>`; }).join('') + '<p class="note gm-more" hidden style="margin:0;font-size:12px"></p>' : `<div class="sc-pa"><span>${inG ? '本場尚無打席資料' : '尚無出賽紀錄'}</span></div>`}`;
+    ${gl.length ? gl.map((x, gi) => { const r = line(x.bs); return `<div class="sc-pa" data-gi="${gi}"><span class="lbl"><b style="color:var(--ink)">${gName(x)}</b>　${r.ab} 打數 ${r.h} 安${r.HR ? ` ${r.HR} 轟` : ''}${rbi(x.bs) ? ` ${rbi(x.bs)} 打點` : ''}</span>${[...x.bs].sort(byTime).map(chipB).join('')}</div>`; }).join('') + '<p class="note gm-more" hidden style="margin:0;font-size:13px"></p>' : `<div class="sc-pa"><span>${inG ? '本場尚無打席資料' : '尚無出賽紀錄'}</span></div>`}`;
   requestAnimationFrame(fitGames);
 }
 /* 防守（模擬）：這位球員守備時的失誤、擔任投手時的對戰數據；資料來自對手打擊的紀錄表（有填守備名單） */
@@ -1425,10 +1451,10 @@ function defHTML(p, tm) {
   const eg = E.filter(cur).length;
   const reN = (D.histAll || []).filter(b => b.gameId !== U.gid).concat(D.gameBalls).filter(b => b.reOut && isMine(p, b)).length;
   let h = (reN ? `<div class="st-grp"><b>跑壘出局</b><small>合計 ${reN} 次（上壘後在壘間出局，RE）</small></div>` : '') + `<div class="st-grp"><b>防守失誤</b><small>${seen ? `合計 ${E.length} 次（本場 ${eg}・歷屆 ${E.length - eg}）` : '還沒有守備紀錄'}</small>`;
-  if (!seen) h += `<p class="note" style="margin:4px 0 0;font-size:12px">對手打擊的紀錄表填了「🧤 守備」名單並上傳匯入後，這裡會出現個人失誤與投手數據</p>`;
-  else if (!E.length) h += `<p class="note" style="margin:4px 0 0;font-size:12px">沒有失誤紀錄 👍</p>`;
+  if (!seen) h += `<p class="note" style="margin:4px 0 0;font-size:13px">對手打擊的紀錄表填了「🧤 守備」名單並上傳匯入後，這裡會出現個人失誤與投手數據</p>`;
+  else if (!E.length) h += `<p class="note" style="margin:4px 0 0;font-size:13px">沒有失誤紀錄 👍</p>`;
   else h += `<button type="button" class="ghost sm" id="err-map" style="margin:4px 0">${U.scope === 'batterErr' ? '✓ 球場圖顯示失誤落點中（切回打擊）' : '在球場圖看失誤落點'}</button><div class="lg" style="flex-wrap:wrap">${Object.entries(byPos).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span>${DPOSL[k] || '未指定'} ${n}</span>`).join('')}</div>
-    <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:12px">${E.slice(0, 6).map(b => `<span>${cur(b) ? '<b>本場</b>' : esc(b.glabel || b.tname || '')}　${b.inning || ''} 局　${DPOSL[posOf(b)] || ''}${b.result !== 'E' ? `（${esc(b.paper && b.paper.res || b.result)}加記）` : ''}${b.zone ? '・落點 ' + esc(b.zone) : ''}　打者 #${esc(b.batterNo || '')}</span>`).join('')}${E.length > 6 ? `<span class="note">另有 ${E.length - 6} 次</span>` : ''}</div>`;
+    <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:13px">${E.slice(0, 6).map(b => `<span>${cur(b) ? '<b>本場</b>' : esc(b.glabel || b.tname || '')}　${b.inning || ''} 局　${DPOSL[posOf(b)] || ''}${b.result !== 'E' ? `（${esc(b.paper && b.paper.res || b.result)}加記）` : ''}${b.zone ? '・落點 ' + esc(b.zone) : ''}　打者 #${esc(b.batterNo || '')}</span>`).join('')}${E.length > 6 ? `<span class="note">另有 ${E.length - 6} 次</span>` : ''}</div>`;
   h += '</div>';
   if (Pb.length) {
     const c = k => Pb.filter(b => b.result === k).length, hit = Pb.filter(b => ['1B', '2B', '3B', 'HR'].includes(b.result)).length, g = Pb.filter(cur).length;

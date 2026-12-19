@@ -292,3 +292,9 @@ td.num,th.num{text-align:right}
 .fs-btn:hover{background:var(--mast-2,#2a3a5c)}
 .fs-btn.fs-again{border-color:var(--gold);color:var(--gold-2);animation:fsPulse 1.2s ease-in-out 3}
 @keyframes fsPulse{50%{box-shadow:0 0 0 4px rgba(212,174,74,.35)}}
+
+/* 字級切換 A− / A+ */
+.fz{display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,var(--mast-ink,#fff) 35%,transparent);border-radius:6px;overflow:hidden;white-space:nowrap;flex:none}
+.fz button{border:0;background:transparent;color:var(--mast-ink,#fff);font:700 13px/1 var(--body,system-ui);padding:6px 9px;cursor:pointer;min-height:30px}
+.fz button:hover{background:color-mix(in srgb,var(--mast-ink,#fff) 15%,transparent)}
+.fz .fz-now{font-size:12px;color:var(--mast-ink,#fff);opacity:.85;padding:0 4px;min-width:2.4em;text-align:center}

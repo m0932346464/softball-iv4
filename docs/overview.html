@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
+<meta name="theme-color" content="#0e1d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="慢壘紀錄">
+<title>大賽戰情總覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="common.css">
+<style>
+/* 大賽戰情總覽：電腦或投影一眼看完所有場次（字大、資訊精簡） */
+.page{max-width:min(1840px,96vw);padding-block:14px 40px;display:flex;flex-direction:column;gap:16px;font-size:16px}
+.ov{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:1100px){.ov{grid-template-columns:minmax(0,1.7fr) minmax(360px,1fr)}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.box>h2{margin:0;display:flex;align-items:center;gap:10px;font-size:18px;padding:10px 16px;background:var(--sunk);border-bottom:1px solid var(--rule)}
+.box>h2 small{font-size:14px;font-weight:500;color:var(--muted)}
+.box>h2 .n{margin-left:auto;font:700 15px var(--display);color:var(--muted)}
+.empty{padding:16px;color:var(--muted);font-size:15px}
+/* 進行中 */
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;padding:12px}
+.lc{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.lc:hover{border-color:var(--accent)}
+.lc.ours{border:2px solid #d4ae4a;background:color-mix(in srgb,#f3dd8c 16%,var(--surface))}
+.lc .meta{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.lc .meta b{color:var(--ink);font-size:15px}
+.lc .half{margin-left:auto;font-weight:800;color:#b42318;font-size:16px;white-space:nowrap}
+.lc .half::before{content:"● ";font-size:12px}
+.lc .tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.lc .tr .nm{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .tr .nm small{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+.lc .tr .sc{font:700 40px/1 var(--display);font-variant-numeric:tabular-nums;min-width:1.4em;text-align:right}
+.lc .tr.bat .nm::after{content:" ⚾";font-size:15px}
+.lc .tr.lead .sc{color:var(--accent)}
+.lc .line{display:flex;gap:3px;font:600 14px var(--display);color:var(--muted);flex-wrap:wrap}
+.lc .line span{min-width:22px;text-align:center;border-radius:4px;background:var(--sunk);padding:1px 2px}
+/* 北科 */
+.ours-box{border:2px solid #d4ae4a}
+.ours-box>h2{background:linear-gradient(105deg,#0f4689,#0b2f63);color:#fff;border-bottom:3px solid #d4ae4a}
+.ours-box>h2 small{color:#e8cf7a}
+.ob{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.ob .rank{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:16px}
+.ob .rank b.big{font:700 34px/1 var(--display);color:#0b2f63}
+:root[data-theme="dark"] .ob .rank b.big{color:#e8cf7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ob .rank b.big{color:#e8cf7a}}
+.og{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:16px;padding:8px 0;border-top:1px dashed var(--rule)}
+.og .t{font:700 16px var(--display);color:var(--muted);white-space:nowrap}
+.og .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og .r{font-weight:800;white-space:nowrap}
+.og .r.w{color:#15803d}.og .r.l{color:#b42318}.og .r.live{color:#b42318}.og .r.next{color:var(--accent)}
+.og a.scout{grid-column:2/-1;justify-self:start;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:4px 10px}
+/* 即將開賽、已結束 */
+table.gl{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+table.gl td{padding:9px 10px;border-top:1px solid var(--rule);white-space:nowrap}
+table.gl td.t{font:700 17px var(--display);width:1%}
+table.gl td.f{color:var(--muted);font-size:14px;width:1%}
+table.gl td.m{white-space:normal}
+table.gl td.s{text-align:right;font:700 20px var(--display);width:1%}
+table.gl tr.ours td{background:color-mix(in srgb,#f3dd8c 22%,var(--surface))}
+table.gl b.win{color:var(--ink)}table.gl .lose{color:var(--muted)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{border:1px solid color-mix(in srgb,var(--mast-ink,#fff) 35%,transparent);background:transparent;color:var(--mast-ink,#fff);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.days button[aria-pressed="true"]{background:linear-gradient(180deg,#f3dd8c,#d4ae4a);color:#0b2f63;border-color:#c9982e}
+.clock{font:700 20px var(--display);color:var(--mast-ink);font-variant-numeric:tabular-nums;margin-left:auto;align-self:center}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</head>
+<body>
+<header class="mast lr">
+  <div class="in mast-top">
+    <h1>大賽戰情總覽<span class="brand-eyebrow">TAIPEI TECH EMBA · 台北科大壘球隊</span></h1>
+    <div class="who">
+      <span class="sync" id="sync"><i></i><span id="sync-txt">即時同步</span></span>
+      <a href="score.html" style="color:var(--mast-ink)">逐局比分紀錄</a>
+      <a href="standings.html" style="color:var(--mast-ink)">預賽排名看板</a>
+      <a href="index.html" style="color:var(--mast-ink)">後台資訊中控</a>
+      <button id="fs-btn" type="button" class="fs-btn" title="全螢幕顯示（再按一次或按 Esc 離開）">⛶ 全螢幕</button>
+    </div>
+  </div>
+  <div class="in mast-bar">
+    <label for="sel-t" class="w-t">賽事<select id="sel-t"></select></label>
+    <div class="days" id="days" role="tablist" aria-label="比賽日"></div>
+    <span class="clock" id="clock"></span>
+  </div>
+</header>
+
+<div class="in page">
+  <div id="setup" class="readonly-note" hidden>尚未連接資料庫：請在 config.js 貼上 Firebase 專案設定。</div>
+  <div class="ov">
+    <div class="col">
+      <section class="box"><h2>● 進行中<small>比分隨逐局比分紀錄即時更新；點卡片開後台資訊中控</small><span class="n" id="live-n"></span></h2><div id="live"></div></section>
+      <section class="box"><h2>已結束<span class="n" id="fin-n"></span></h2><div id="fin"></div></section>
+    </div>
+    <div class="col">
+      <section class="box ours-box"><h2>北科戰況<small id="ours-sub"></small></h2><div class="ob" id="ours"></div></section>
+      <section class="box"><h2>即將開賽<span class="n" id="next-n"></span></h2><div id="next"></div></section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+'use strict';
+const LS = 'sb-ov-v1', U = { tid: '', day: '' };
+try { Object.assign(U, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (_) {}
+const saveU = () => { try { localStorage.setItem(LS, JSON.stringify(U)); } catch (_) {} };
+{ const q = new URLSearchParams(location.search); if (q.get('t')) { U.tid = q.get('t'); history.replaceState(null, '', location.pathname); } }
+const D = { tournaments: [], teams: [], games: [] };
+let unsub = [];
+const teamName = id => (D.teams.find(t => t.id === id) || {}).name || '—';
+const short = n => { const s = String(n || ''), m = s.match(/[（(](.+?)[）)]/); return m ? m[1] : s.replace(/^國立/, ''); };   // 有隊名暱稱（北科狼）就用暱稱，否則去掉「國立」
+const dayOf = g => { const t = tpe(g.scheduledAt); return t ? `${t.m}/${t.d}` : ''; };
+const hm = g => { const t = tpe(g.scheduledAt); return t ? `${t.hh}:${t.mm}` : ''; };
+const ours = g => isOurs(teamName(g.awayId)) || isOurs(teamName(g.homeId));
+const link = g => `index.html?t=${encodeURIComponent(U.tid)}&g=${encodeURIComponent(g.id)}`;
+
+if (!FB.ready) $('setup').hidden = false; else loadTournaments();
+async function loadTournaments() {
+  const s = await FB.db.collection('tournaments').get();
+  D.tournaments = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')));
+  if (!D.tournaments.some(t => t.id === U.tid)) U.tid = D.tournaments[0]?.id || '';
+  $('sel-t').innerHTML = D.tournaments.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('') || '<option value="">尚無賽事</option>';
+  $('sel-t').value = U.tid; open_();
+}
+$('sel-t').onchange = e => { U.tid = e.target.value; U.day = ''; open_(); };
+function open_() {
+  unsub.forEach(f => f()); unsub = []; saveU();
+  if (!U.tid) return render();
+  unsub.push(col(U.tid, 'teams').onSnapshot(s => { D.teams = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }));
+  unsub.push(col(U.tid, 'games').onSnapshot({ includeMetadataChanges: true }, s => {
+    D.games = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.scheduledAt?.seconds || 0) - (b.scheduledAt?.seconds || 0) || String(a.field || '').localeCompare(String(b.field || '')));
+    $('sync').className = 'sync' + (!navigator.onLine ? ' off' : s.metadata.hasPendingWrites ? ' pending' : '');
+    $('sync-txt').textContent = !navigator.onLine ? '離線' : '即時同步';
+    render();
+  }, e => toast(friendlyError(e))));
+}
+$('days').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) { U.day = b.dataset.day; saveU(); render(); } });
+function tick() { const t = tpe(new Date()); $('clock').textContent = t ? `${t.m}/${t.d} ${t.hh}:${t.mm}` : ''; }
+tick(); setInterval(tick, 20e3);
+
+function render() {
+  const days = [...new Set(D.games.map(dayOf).filter(Boolean))], t = tpe(new Date()), today = t ? `${t.m}/${t.d}` : '';
+  if (!days.includes(U.day)) U.day = days.includes(today) ? today : (days.find(d => D.games.some(g => dayOf(g) === d && g.status !== 'final')) || days[days.length - 1] || '');
+  $('days').innerHTML = days.map(d => `<button type="button" data-day="${d}" aria-pressed="${d === U.day}">${d}${d === today ? '（今天）' : ''}</button>`).join('');
+  const dayG = D.games.filter(g => dayOf(g) === U.day);
+  const live = D.games.filter(g => g.status === 'live'), fin = dayG.filter(g => g.status === 'final').reverse(), next = dayG.filter(g => (g.status || 'scheduled') === 'scheduled');
+  $('live-n').textContent = live.length ? `${live.length} 場` : ''; $('fin-n').textContent = fin.length ? `${fin.length} 場` : ''; $('next-n').textContent = next.length ? `${next.length} 場` : '';
+  $('live').innerHTML = live.length ? `<div class="live-grid">${live.map(liveCard).join('')}</div>` : '<p class="empty">目前沒有進行中的比賽</p>';
+  const NX = 12, nextShow = next.slice(0, NX);
+  $('next').innerHTML = next.length ? `<table class="gl"><tbody>${nextShow.map(g => `<tr${ours(g) ? ' class="ours"' : ''}><td class="t">${hm(g)}</td><td class="f">${esc(g.field || '')}</td><td class="m">${esc(short(teamName(g.awayId)))} <span class="note">vs</span> ${esc(short(teamName(g.homeId)))}</td></tr>`).join('')}</tbody></table>${next.length > NX ? `<p class="empty" style="padding:8px 16px">另有 ${next.length - NX} 場，請到逐局比分紀錄查看</p>` : ''}` : '<p class="empty">這天沒有未開賽的場次</p>';
+  $('fin').innerHTML = fin.length ? `<table class="gl"><tbody>${fin.map(g => { const aw = (g.awayScore ?? 0) > (g.homeScore ?? 0), hw = (g.homeScore ?? 0) > (g.awayScore ?? 0);
+    return `<tr${ours(g) ? ' class="ours"' : ''}><td class="t">${hm(g)}</td><td class="f">${esc(g.field || '')}</td><td class="m"><span class="${aw ? '' : 'lose'}">${aw ? '<b class="win">' : ''}${esc(short(teamName(g.awayId)))}${aw ? '</b>' : ''}</span> <span class="note">vs</span> <span class="${hw ? '' : 'lose'}">${hw ? '<b class="win">' : ''}${esc(short(teamName(g.homeId)))}${hw ? '</b>' : ''}</span></td><td class="s">${g.awayScore ?? 0} : ${g.homeScore ?? 0}</td></tr>`; }).join('')}</tbody></table>` : '<p class="empty">這天還沒有結束的比賽</p>';
+  renderOurs();
+}
+function liveCard(g) {
+  const nh = nextHalf(g), h = halfOf(nh), inn = g.innings || {}, a = g.awayScore ?? 0, b = g.homeScore ?? 0;
+  const tr = (side, id, sc, lead) => `<div class="tr${h.side === side ? ' bat' : ''}${lead ? ' lead' : ''}"><span class="nm">${esc(short(teamName(id)))}<small>${side === 'away' ? '先攻' : '後攻'}</small></span><span class="sc">${sc}</span></div>`;
+  const n = Math.max((inn.away || []).length, (inn.home || []).length, h.inn);
+  const line = side => `<div class="line">${Array.from({ length: n }, (_, i) => `<span>${(inn[side] || [])[i] ?? '·'}</span>`).join('')}</div>`;
+  return `<a class="lc${ours(g) ? ' ours' : ''}" href="${link(g)}"><div class="meta"><b>${esc(g.field || '')}</b><span>${g.gameNo ? '#' + esc(g.gameNo) : ''} ${hm(g)}</span><span class="half">${halfName(nh)}</span></div>
+    ${tr('away', g.awayId, a, a > b)}${line('away')}${tr('home', g.homeId, b, b > a)}${line('home')}</a>`;
+}
+function renderOurs() {
+  const me = D.teams.filter(t => isOurs(t.name));
+  if (!me.length) { $('ours').innerHTML = '<p class="empty" style="padding:0">這屆賽事沒有北科的隊伍</p>'; $('ours-sub').textContent = ''; return; }
+  const rows = standings(D.teams, D.games, { live: true });
+  $('ours-sub').textContent = me.length > 1 ? `${me.length} 隊` : '';
+  $('ours').innerHTML = me.map(t => {
+    const r = rows.find(x => x.id === t.id) || {}, grp = rows.filter(x => x.group === r.group), gs = D.games.filter(g => g.awayId === t.id || g.homeId === t.id);
+    const nx = gs.find(g => g.status === 'live') || gs.find(g => (g.status || 'scheduled') === 'scheduled');
+    return `<div><div class="rank"><b>${esc(short(t.name))}</b>${r.group ? `<span>${esc(r.group)} 組</span><span>第 <b class="big">${r.rank ?? '–'}</b> 名／${grp.length} 隊</span><span>${r.w || 0} 勝 ${r.d || 0} 和 ${r.l || 0} 敗・積分 <b>${r.pts || 0}</b></span>` : ''}</div>
+      ${gs.map(g => { const home = g.homeId === t.id, opp = teamName(home ? g.awayId : g.homeId), my = home ? g.homeScore : g.awayScore, op = home ? g.awayScore : g.homeScore;
+        const st = g.status === 'final' ? (my > op ? ['w', `勝 ${my}:${op}`] : my < op ? ['l', `敗 ${my}:${op}`] : ['', `和 ${my}:${op}`]) : g.status === 'live' ? ['live', `${halfName(nextHalf(g))} ${my ?? 0}:${op ?? 0}`] : ['next', g === nx ? '下一場' : '未開賽'];
+        return `<div class="og"><span class="t">${dayOf(g)} ${hm(g)}</span><span class="v">vs ${esc(short(opp))}<span class="note"> ${esc(g.field || '')}</span></span><span class="r ${st[0]}">${st[1]}</span>${g === nx ? `<a class="scout" href="${link(g)}">🎯 情蒐 ${esc(short(opp))} ›</a>` : ''}</div>`; }).join('') || '<p class="note">尚無賽程</p>'}</div>`; }).join('');
+}
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ select.btn{padding-right:6px;max-width:260px}
 .head label{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;min-width:0}
 .head input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:2px 4px;font-weight:500}
 /* main */
-.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}   /* 左側球場放大（主要點選區），右側表格只是呈現結果 */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px}   /* 左側球場放大（主要點選區），右側表格只是呈現結果 */
 .left{display:flex;flex-direction:column;gap:8px;min-height:0}
 .fieldbox{background:var(--surface);border:1px solid var(--rule);border-radius:8px;position:relative;flex:1;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
 .fieldbox svg{width:100%;flex:1;min-height:0;height:auto;display:block;touch-action:manipulation}
@@ -226,29 +226,41 @@ html,body{overflow:hidden}
   .cell-z path{fill:transparent!important}
   #mark{display:none}
 }
-.sheet td.c{font-size:clamp(12px,1.15vw,17px);letter-spacing:0}
-.sheet td.c.note,.sheet td.rem{font-size:11px}
-.sheet td.c.loc{overflow:hidden;white-space:nowrap;padding-top:7px}
-.sheet td.c.loc.long{font-size:clamp(10px,.85vw,14px)}
-.sheet td.c.loc sub.inn{font-size:9px;padding:0 2px}
+/* 易讀：畫布依螢幕比例填滿（fit），字級以畫布單位固定，不再隨視窗寬度縮小 */
+.sheet td.c{font-size:18px;letter-spacing:0}
+.sheet td.c.note,.sheet td.rem{font-size:13px}
+.sheet td.c.loc{overflow:hidden;white-space:nowrap;padding-top:9px}
+.sheet td.c.loc.long{font-size:15px}
+.sheet td.c.loc sub.inn{font-size:11px;padding:0 2px;opacity:.85}
+.sheet td.c.res sup{font-size:12px}
+.sheet td.c.res sub.fe{font-size:12px}
+/* 字級 A−／A+（⋯ 更多）：紀錄表與球場格位字跟著放大，版面不變 */
+.sheet th,.sheet td{font-size:calc(14px*var(--fz,1))}
+.sheet td.nm{font-size:calc(14px*var(--fz,1))}
+.sheet td.c{font-size:calc(18px*var(--fz,1))}
+.sheet td.c.note,.sheet td.rem{font-size:calc(13px*var(--fz,1))}
+.sheet td.c.loc.long{font-size:calc(15px*var(--fz,1))}
+.sheet td.c.loc sub.inn{font-size:calc(11px*var(--fz,1))}
+.sheet td.c.res sup,.sheet td.c.res sub.fe{font-size:calc(12px*var(--fz,1))}
+.fzrow{display:flex;align-items:center;gap:4px;padding:2px 0}.fzrow .btn{flex:1;justify-content:center;font-weight:800}.fzrow span{min-width:3em;text-align:center;font-size:13px;color:var(--muted);font-weight:700}
 /* 球場：提示列在上方、不壓到球場；格位字放大、線條加粗 */
 .fieldbox{justify-content:flex-start;padding:4px 6px 6px}
-.hint{position:static;align-self:stretch;flex:none;font-size:13px;padding:2px 4px;background:none}
+.hint{position:static;align-self:stretch;flex:none;font-size:15px;padding:2px 4px;background:none}
 .fieldbox svg{flex:1 1 0;min-height:0;height:100%;width:100%}
-.zlab{font-size:21px;font-weight:700}
-.zlab.s{font-size:17px}
-.flab{font-size:15px;font-weight:700}
-.mlab{font-size:13px}
+.zlab{font-size:calc(24px*var(--fz,1));font-weight:700}
+.zlab.s{font-size:calc(19px*var(--fz,1))}
+.flab{font-size:20px;font-weight:700;fill:#64748b}
+.mlab{font-size:18px;font-weight:700;fill:#64748b}
 .cell-z path{stroke-width:1.5px!important}
 .pq{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-weight:700;font-size:14px;color:var(--cur,#1d4ed8);text-decoration:none;border:1px solid var(--rule);border-radius:10px;padding:6px 12px;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .pq small{font-weight:500;font-size:11.5px;color:var(--muted)}
 .pq[hidden]{display:none}
 /* 下方結果面板壓縮：組名放左邊、按鈕變矮，讓出空間給球場 */
 .pad{grid-template-columns:42px repeat(7,minmax(0,1fr));gap:4px;padding:5px}
-.pad .grp{grid-column:auto;margin:0;font-size:11px;line-height:1.2;justify-content:center;text-align:center;writing-mode:horizontal-tb}
+.pad .grp{grid-column:auto;margin:0;font-size:13px;line-height:1.2;justify-content:center;text-align:center;writing-mode:horizontal-tb}
 .pad .grp::after{display:none}
 .code{min-height:34px;padding:2px;line-height:1.05}
-.code b{font-size:16px}.code span{font-size:10px}
+.code b{font-size:18px}.code span{font-size:11px}
 .rowtools{grid-column:2/-1}
 .rowtools .code{min-height:34px}
 /* 查此打者視窗 */
@@ -313,9 +325,10 @@ dialog.lk{padding:18px 20px 14px}
 /* 直放（平板直立）：上下排列，球場與結果按鈕在上、紀錄表在下 */
 .app.portrait{width:820px;height:1180px}
 .app.portrait .head{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);row-gap:4px}
-.app.portrait .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr)}
+.app.portrait .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .app.portrait .fieldbox{min-height:0}
 .app.portrait .legend{display:none}
+.app.portrait .zlab{font-size:calc(29px*var(--fz,1))}.app.portrait .zlab.s{font-size:calc(22px*var(--fz,1))}.app.portrait .mlab{display:none}.app.portrait .flab{font-size:24px}
 .phone-note{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:20px}
 .phone-note[hidden]{display:none}
 .phone-note>div{background:var(--surface);color:var(--ink);border-radius:16px;padding:22px 20px;max-width:360px;font-size:16px;line-height:1.6}
@@ -362,11 +375,14 @@ if ('serviceWorker' in navigator) {
     <button class="btn" id="exp-json" title="把紀錄表存成檔案備份">備份</button>
     <button class="btn" id="imp" title="讀回備份檔">還原</button>
     <button class="btn" id="print">列印</button>
+    <div class="menu-h">字級（這台裝置）</div>
+    <div class="fzrow"><button class="btn" type="button" data-fz="-1" aria-label="字小一點">A−</button><span class="fz-now">標準</span><button class="btn" type="button" data-fz="1" aria-label="字大一點">A+</button></div>
     <div class="menu-h">前往其他頁面</div>
     <a class="btn" href="score.html">📋 逐局比分紀錄</a>
     <a class="btn" href="index.html">🎯 後台資訊中控</a>
     <a class="btn" href="admin.html" id="go-admin" hidden>🗂 賽務管理後台</a>
-    <a class="btn" href="standings.html">🏆 預賽排名看板</a></div></details>
+    <a class="btn" href="standings.html">🏆 預賽排名看板</a>
+    <a class="btn" href="overview.html">📺 大賽戰情總覽</a></div></details>
     <button class="btn" id="fs">⛶</button>
     <input type="file" id="imp-file" accept=".json,application/json" hidden>
   </div>
@@ -1714,7 +1730,7 @@ $('ck-go').onclick = () => {
 };
 $('ck-reset').onclick = () => { setClock(null); $('dlg-clock').close(); tickClock(); toast('已取消比賽計時'); };
 
-document.addEventListener('click', e => { const d = document.querySelector('details.more'); if (d && d.open && (!d.contains(e.target) || e.target.closest('.menu .btn'))) setTimeout(() => d.open = false, 0); });
+document.addEventListener('click', e => { const d = document.querySelector('details.more'); if (d && d.open && (!d.contains(e.target) || (e.target.closest('.menu .btn') && !e.target.closest('.fzrow')))) setTimeout(() => d.open = false, 0); });
 /* 工具列 */
 $('undo').onclick = () => { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); if (o.id && o.s) { DB.sheets[o.id] = o.s; DB.cur = o.id; } else DB.sheets[DB.cur] = o; save(); render(); toast('已復原'); $('undo').disabled = !undo.length; };
 const nickOf = tn => { tn = String(tn || ''); return (tn.match(/[（(]([^）)]+)[）)]/) || [])[1] || tn.replace(/^國立/, ''); };   // 隊名簡稱：有括號暱稱用暱稱
@@ -1777,14 +1793,21 @@ $('fs').onclick = async () => { try { if (document.fullscreenElement) await docu
   let again = false; try { again = sessionStorage.getItem(K) === '1'; } catch (_) {}
   if (again && !document.fullscreenElement && document.documentElement.requestFullscreen) { const once = () => { document.removeEventListener('pointerdown', once, true); if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); }; document.addEventListener('pointerdown', once, true); } })();
 $('undo').disabled = true;
+/* 字級（每台裝置各自記住，與其他頁共用設定）：紀錄表只放大表格與球場格位字，畫布版面不變 */
+{ const LV = [0.9, 1, 1.15, 1.3], NM = ['小', '標準', '大', '特大'];
+  const get = () => { try { const v = +localStorage.getItem('sb-fz'); return LV.includes(v) ? v : 1; } catch (_) { return 1; } };
+  const apply = v => { document.documentElement.style.setProperty('--fz', v); document.querySelectorAll('.fz-now').forEach(e => e.textContent = NM[LV.indexOf(v)]); };
+  document.querySelector('.fzrow').addEventListener('click', e => { const b = e.target.closest('[data-fz]'); if (!b) return; e.preventDefault(); const i = Math.max(0, Math.min(LV.length - 1, LV.indexOf(get()) + +b.dataset.fz)); try { localStorage.setItem('sb-fz', LV[i]); } catch (_) {} apply(LV[i]); });
+  apply(get()); }
 
 function fit() {   // 上方若有其他橫條（例如示範版提示列），扣掉它的高度；直放（高大於寬）改用上下排列的版面
   const a = document.querySelector('.app'), f = document.body.firstElementChild, top = f && f !== a && f.offsetHeight < 200 ? f.offsetHeight : 0;
-  const H = innerHeight - top, por = innerHeight > innerWidth * 1.05, W0 = por ? 820 : 1340, H0 = por ? 1180 : 800;
+  const H = innerHeight - top, por = innerHeight > innerWidth * 1.05, MW = por ? 820 : 1340, MH = por ? 1180 : 800;   // 版面最小設計尺寸；畫布依螢幕比例填滿，不留上下空白
   a.classList.toggle('portrait', por); document.body.classList.toggle('portrait', por);
-  const k = Math.min(innerWidth / W0, H / H0);
+  const k = Math.min(innerWidth / MW, H / MH), W0 = innerWidth / k, H0 = H / k;
+  a.style.width = W0.toFixed(1) + 'px'; a.style.height = H0.toFixed(1) + 'px';
   document.documentElement.style.setProperty('--k', k.toFixed(3));
-  a.style.transform = `translate(${Math.max(0, (innerWidth - W0 * k) / 2)}px,${top + Math.max(0, (H - H0 * k) / 2)}px) scale(${k})`;
+  a.style.transform = `translate(0px,${top}px) scale(${k})`;
   const small = Math.min(innerWidth, innerHeight, screen.width || 9999, screen.height || 9999) < 600, pn = $('phone-note'); if (pn) pn.hidden = !small || sessionStorage.getItem('sb-phone-ok') === '1'; }
 $('pn-ok') && ($('pn-ok').onclick = () => { try { sessionStorage.setItem('sb-phone-ok', '1'); } catch (_) {} $('phone-note').hidden = true; });
 addEventListener('resize', fit); addEventListener('DOMContentLoaded', () => setTimeout(fit, 0)); fit();

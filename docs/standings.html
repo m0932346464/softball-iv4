@@ -80,6 +80,15 @@ tr.ours td.tm{box-shadow:inset 6px 0 0 var(--gold)}
 .gm{border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px rgba(11,47,99,.07)}
 .gm .t{font:700 15px var(--display);color:var(--accent)}
 .gm.ours{border-color:var(--gold);box-shadow:inset 5px 0 0 var(--gold),0 2px 10px rgba(11,47,99,.07)}
+
+/* 寬螢幕（電腦・大賽現場投影）：版面加寬；「全部」時各組並排 */
+@media (min-width:1500px){
+  .page{max-width:1240px}
+  .page:has(#groups.all){max-width:min(1840px,96vw)}
+  #groups.all{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:20px!important;align-items:start}
+  #groups.all .hide-sm,#groups.all .std-tip{display:none}
+  #groups.all table.std td,#groups.all table.std th{padding-inline:4px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
@@ -101,6 +110,7 @@ if ('serviceWorker' in navigator) {
       <a href="score.html" style="color:var(--mast-ink)">逐局比分紀錄</a>
       <a href="sheet.html" data-scorer hidden style="color:var(--mast-ink)">打擊落點紀錄</a>
       <a href="index.html" style="color:var(--mast-ink)">後台資訊中控</a>
+      <a href="overview.html" style="color:var(--mast-ink)">戰情總覽</a>
       <button id="fs-btn" type="button" class="fs-btn" title="全螢幕顯示（再按一次或按 Esc 離開）">⛶ 全螢幕</button>
     </div>
   </div>
@@ -182,6 +192,7 @@ function render() {
   $('grp-tabs').innerHTML = groups.map(g => `<button type="button" role="tab" data-g="${esc(g)}" aria-pressed="${U.grp === g}">${esc(g)} 組</button>`).join('')
     + (groups.length > 1 ? `<button type="button" data-g="all" aria-pressed="${U.grp === 'all'}">全部</button>` : '');
   const show = U.grp === 'all' ? groups : [U.grp];
+  $('groups').classList.toggle('all', U.grp === 'all');
   $('groups').innerHTML = show.map(g => {
     const list = rows.filter(r => r.group === g), ids = new Set(list.map(r => r.id));
     const gGames = D.games.filter(x => /預賽/.test(x.round || '預賽') && ids.has(x.homeId) && ids.has(x.awayId));

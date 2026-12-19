@@ -624,3 +624,22 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* 字級：A− / A+，每台裝置各自記住（平板可放大、電腦維持標準）；整頁等比放大，版面跟著縮放 */
+const FZ_LV = [0.9, 1, 1.15, 1.3], FZ_NM = ['小', '標準', '大', '特大'];
+function fzGet() { try { const v = +localStorage.getItem('sb-fz'); return FZ_LV.includes(v) ? v : 1; } catch (_) { return 1; } }
+function fzApply(v) { document.documentElement.style.zoom = v === 1 ? '' : v; document.documentElement.dataset.fz = v; document.querySelectorAll('.fz-now').forEach(e => e.textContent = FZ_NM[FZ_LV.indexOf(v)]); setTimeout(() => dispatchEvent(new Event('resize')), 50); }
+(() => {
+  if (typeof document === 'undefined') return;
+  const init = () => {
+    const ref = document.getElementById('fs-btn') || document.querySelector('.mast .mast-links,.mast nav');
+    if (ref && !document.querySelector('.fz')) {
+      const w = document.createElement('span'); w.className = 'fz'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', '字級');
+      w.innerHTML = '<button type="button" data-fz="-1" title="字小一點" aria-label="字小一點">A−</button><span class="fz-now" aria-live="polite"></span><button type="button" data-fz="1" title="字大一點" aria-label="字大一點">A+</button>';
+      if (ref.id === 'fs-btn') ref.before(w); else ref.append(w);
+      w.addEventListener('click', e => { const d = +(e.target.closest('[data-fz]') || {}).dataset?.fz; if (!d) return; const i = Math.max(0, Math.min(FZ_LV.length - 1, FZ_LV.indexOf(fzGet()) + d)); try { localStorage.setItem('sb-fz', FZ_LV[i]); } catch (_) {} fzApply(FZ_LV[i]); });
+    }
+    fzApply(fzGet());
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

@@ -118,6 +118,19 @@ table.ls td.r{font-size:28px;color:var(--accent)}
 tr.ours td.tm{box-shadow:inset 6px 0 0 var(--gold);background:#fff7dc}
 :root[data-theme="dark"] tr.ours td.tm{background:#2a2410}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) tr.ours td.tm{background:#2a2410}}
+
+/* 手機：逐局得分用下方大按鈕輸入 */
+.ip-next{display:none}
+@media (max-width:600px){
+  .ip-next{display:flex;flex-direction:column;align-items:center;gap:2px;width:calc(100% - 20px);margin:8px 10px 2px;border:2px solid var(--navy);background:color-mix(in srgb,var(--navy) 8%,var(--surface));color:var(--navy);border-radius:12px;padding:12px 10px;font:800 18px var(--body);cursor:pointer}
+  .ip-next small{font-size:14px;font-weight:600;color:var(--muted)}
+  .ipop{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.25);z-index:60}
+  .ip-h{font-size:16px;font-weight:700;color:var(--ink);text-align:center}
+  .ip-s button{width:84px;height:64px;font-size:34px;border-radius:14px}
+  .ip-s b{font-size:52px}
+  .ip-q{gap:6px}.ip-q button{height:52px;font-size:22px;border-radius:10px}
+  .ip-f button{flex:1;min-height:50px;font-size:17px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
@@ -140,6 +153,7 @@ if ('serviceWorker' in navigator) {
       <span class="sync" id="sync"><i></i><span id="sync-txt">已同步</span></span>
       <span id="who-email"></span>
       <a href="standings.html" style="color:var(--mast-ink)">預賽排名看板</a>
+      <a href="overview.html" style="color:var(--mast-ink)">戰情總覽</a>
       <a href="sheet.html" data-scorer hidden style="color:var(--mast-ink)">打擊落點紀錄</a>
       <a href="index.html" style="color:var(--mast-ink)">後台資訊中控</a>
       <a href="admin.html" id="to-admin" hidden style="color:var(--mast-ink)">賽務管理後台</a>
@@ -294,6 +308,7 @@ function card(g) {
       ${g.id === U.cur && g.status !== 'final' ? '<span class="mine-tag">● 本機紀錄中</span>' : ''}<span class="badge ${g.status === 'live' ? 'live' : g.status === 'final' ? 'final' : ''}">${STATUS[g.status || 'scheduled']}</span>${g.status === 'final' && g.endReason ? `<span class="note" style="font-size:12px">${esc(g.endReason)}</span>` : ''}</div>
     <div class="ls-wrap"><table class="ls"><colgroup><col class="c-tm">${'<col>'.repeat(INN)}<col class="c-r"><col class="c-w"></colgroup><thead><tr><th style="text-align:left;padding-left:14px">隊名</th>${Array.from({ length: INN }, (_, i) => `<th class="${i >= REG ? 'ext' : ''}">${i + 1}</th>`).join('')}<th>合計</th><th>勝隊</th></tr></thead>
       <tbody>${row('away', g.awayId, aS)}${row('home', g.homeId, hS)}</tbody></table></div>
+    ${canEd() && g.status !== 'final' && nextHalf(g) < INN * 2 ? `<button type="button" class="ip-next" data-ipn="${g.id}">✎ 登錄${halfName(nextHalf(g))}得分<small>${esc(teamName(g[halfOf(nextHalf(g)).side + 'Id']))}</small></button>` : ''}
     <div class="gfoot">
       <span class="recorder">記錄員：<b>${g.recorder ? esc(g.recorder) : g.status === 'final' ? '—' : '<span class="note">（開始紀錄後自動帶入）</span>'}</b>${g.updatedAt && g.updatedAt.seconds ? `<span class="mod">最後修改 ${fmtDT(g.updatedAt)}</span>` : ''}</span>
       <span class="spacer"></span>
@@ -421,6 +436,9 @@ $('ipop').addEventListener('click', e => {
   else if (b.dataset.ok) ipCommit(true);
 });
 $('board').addEventListener('click', e => { const el = e.target.closest('table.ls input[data-i]'); if (el && !el.disabled && canEd()) ipShow(el); });
+/* 手機：不用點小格子，按「✎ 登錄第 N 局上得分」直接開下方的大按鈕輸入（登錄後自動換到下一個半局） */
+$('board').addEventListener('click', e => { const b = e.target.closest('[data-ipn]'); if (!b || !canEd()) return; const c = b.closest('.gcard'), g = D.games.find(x => x.id === b.dataset.ipn); if (!g) return;
+  const nh = nextHalf(g), el = [...c.querySelectorAll('table.ls input[data-i]')].find(x => halfOrd(+x.dataset.i + 1, x.dataset.k) === nh); if (el && !el.disabled) { e.stopPropagation(); ipShow(el); } });
 $('board').addEventListener('focusin', e => { const el = e.target.closest('table.ls input[data-i]'); if (el && !el.disabled && canEd() && el !== ipEl) ipShow(el); });
 document.addEventListener('pointerdown', e => { if (ipEl && !e.target.closest('#ipop') && e.target !== ipEl) ipCommit(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ipEl) ipCommit(false); });
