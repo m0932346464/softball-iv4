@@ -24,6 +24,14 @@
 .card p{margin:0}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}
 .fld input{width:100%;padding:11px 12px;font-size:16px;font-weight:400}
+.want{border:0;padding:0;margin:0}.want legend{padding:0;margin-bottom:6px}
+.want-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.want-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--surface)}
+.want-opt input{width:auto;padding:0;margin:3px 0 0;accent-color:var(--accent);flex:none}
+.want-opt span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.want-opt b{font-size:15px}.want-opt small{font-weight:400;color:var(--muted);font-size:12px;line-height:1.45}
+.want-opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 20%,transparent)}
+@media (max-width:380px){.want-opts{grid-template-columns:1fr}}
 .fld small{font-weight:400;color:var(--muted)}
 .card .primary{padding:12px;font-size:15px}
 .err{color:var(--r1);font-size:13px;min-height:1.2em;margin:0}
@@ -66,9 +74,11 @@ if ('serviceWorker' in navigator) {
     <h2>建立帳號</h2>
     <p class="note">註冊後由管理員開通。紀錄員可記錄、上傳、回報比分；教練組可查看後台資訊中控。</p>
     <label class="fld">姓名<input id="su-name" autocomplete="name" required><small>會顯示在逐局比分紀錄的「記錄員」欄</small></label>
-    <fieldset class="fld" style="border:0;padding:0;margin:0"><legend style="padding:0;margin-bottom:4px">申請身分</legend>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="su-want" value="scorer" checked> 紀錄員<small style="color:var(--muted)">場邊記錄、上傳、回報比分</small></label>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="su-want" value="coach"> 教練組<small style="color:var(--muted)">只看後台資訊中控的情蒐與成績，不能記錄</small></label>
+    <fieldset class="fld want"><legend>申請身分</legend>
+      <div class="want-opts">
+        <label class="want-opt"><input type="radio" name="su-want" value="scorer" checked><span><b>紀錄員</b><small>場邊記錄、上傳、回報比分</small></span></label>
+        <label class="want-opt"><input type="radio" name="su-want" value="coach"><span><b>教練組</b><small>只看資訊中控的情蒐與成績，不能記錄</small></span></label>
+      </div>
     </fieldset>
     <label class="fld">Email<input id="su-email" type="email" autocomplete="username" required></label>
     <label class="fld">密碼<input id="su-pass" type="password" autocomplete="new-password" minlength="6" required><small>至少 6 個字元</small></label>
