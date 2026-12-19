@@ -1732,7 +1732,7 @@ $('pick-list').onclick = e => {
 $('pick-close').onclick = () => $('dlg-pick').close();
 $('new').onclick = () => {
   const list = Object.values(DB.sheets).filter(x => x.rows.some(r => r.no)).sort((a, b) => b.updated - a.updated).slice(0, 8);
-  $('copy-list').innerHTML = list.length ? list.map(x => `<button type="button" data-copy="${x.id}"><span>複製背號：${x.team || '（未填隊伍）'}</span><small>${x.date} ${x.field || ''}</small></button>`).join('') : '<small style="color:var(--muted)">還沒有可複製的紀錄表</small>';
+  $('copy-list').innerHTML = list.length ? list.map(x => `<button type="button" data-copy="${x.id}"><span>複製背號：${esc(x.team || '（未填隊伍）')}</span><small>${esc(x.date || '')} ${esc(x.field || '')}</small></button>`).join('') : '<small style="color:var(--muted)">還沒有可複製的紀錄表</small>';
   $('ng-away').value = ''; $('ng-home').value = ''; NG.first = ''; ngWho(); $('dlg-new').showModal(); ngLoadTours(); ngLoadGames();
 };
 $('dlg-cancel').onclick = () => $('dlg-new').close();

@@ -822,7 +822,21 @@ $('csv-team').onclick = () => copyText(toCSV([TEAM_COLS.map(c => c[1]), ...teamR
 /* ---------- 紀錄表待匯入（打擊落點紀錄上傳 → 系統打席） ---------- */
 const IM = { sel: '', map: {} };
 const UPS = { pending: ['待匯入', 'pending'], imported: ['已匯入', 'final'], rejected: ['已退回', ''] };
-function upPayload(u) { try { return JSON.parse(u.payload || '{}'); } catch (_) { return {}; } }
+function upPayload(u) { let P; try { P = JSON.parse(u.payload || '{}'); } catch (_) { return {}; } return cleanPayload(P); }
+/* 上傳內容來自紀錄員的裝置：數字欄位強制轉成數字、文字欄位轉成字串，避免奇怪的資料（或有人故意塞 HTML）進到後台畫面與資料庫 */
+function cleanPayload(P) {
+  if (!P || typeof P !== 'object') return {};
+  const N = (v, d = 0) => { const x = parseInt(v, 10); return Number.isFinite(x) ? x : d; }, S = v => v == null ? '' : String(v).slice(0, 60);
+  P.innings = Array.isArray(P.innings) ? P.innings.slice(0, 15).map(v => Math.max(0, N(v))) : [];
+  P.head = P.head && typeof P.head === 'object' ? Object.fromEntries(['team', 'field', 'weather', 'wind', 'date', 'time'].map(k => [k, S(P.head[k])])) : {};
+  P.lineup = Array.isArray(P.lineup) ? P.lineup.slice(0, 80).map(l => ({ slot: N(l.slot), sub: N(l.sub), no: S(l.no), from: N(l.from), pid: S(l.pid), name: S(l.name) })) : [];
+  P.teamId = S(P.teamId);
+  if (P.def && typeof P.def === 'object') { const pos = {}; Object.entries(P.def.pos || {}).forEach(([k, v]) => { if (/^[A-Z0-9]{1,4}$/.test(k)) pos[k] = S(v); }); P.def = { teamId: S(P.def.teamId), pos, pits: Array.isArray(P.def.pits) ? P.def.pits.slice(0, 40).map(x => x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typeof v === 'number' ? v : S(v)])) : S(x)) : [] }; } else P.def = null;
+  P.pas = Array.isArray(P.pas) ? P.pas.slice(0, 600).map(pa => ({ slot: N(pa.slot), sub: N(pa.sub), no: S(pa.no), pid: S(pa.pid), round: N(pa.round, 1), inn: Math.max(1, N(pa.inn, 1)), zone: S(pa.zone), res: S(pa.res), rbi: Math.max(0, N(pa.rbi)),
+    pr: pa.pr && typeof pa.pr === 'object' ? { no: S(pa.pr.no), swap: !!pa.pr.swap } : null, scorers: Array.isArray(pa.scorers) ? pa.scorers.slice(0, 5).map(S) : [], runOuts: Array.isArray(pa.runOuts) ? pa.runOuts.slice(0, 4).map(S) : [], reOut: !!pa.reOut,
+    fe: S(pa.fe), feNo: S(pa.feNo), xe: S(pa.xe), xeNo: S(pa.xeNo), pitNo: S(pa.pitNo) })) : [];
+  return P;
+}
 function renderImports() {
   const list = [...(D.uploads || [])].sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1) || (b.at || 0) - (a.at || 0));
   const np = list.filter(u => u.status === 'pending').length; $('shi-badge').hidden = !np; $('shi-badge').textContent = np;
