@@ -137,7 +137,7 @@ td.res sub.fe{font-size:10px;color:#b91c1c;font-weight:900;margin-left:1px;verti
 .sheet .sep td{border-top:2px solid var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}
 .legend span b{font-family:var(--display);color:var(--ink);margin-left:2px}
-.toast{zoom:var(--k,1);position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:42%}
+.toast{zoom:var(--k,1);position:fixed;left:50%;top:var(--toast-top,64px);transform:translateX(-50%);box-shadow:0 6px 18px rgba(0,0,0,.25);font-weight:700;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:min(760px,calc(100% - 32px))}
 .toast.on{opacity:1}
 .toast.mid{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);background:#b42318;color:#fff;font-size:20px;font-weight:700;padding:18px 28px;border-radius:14px;max-width:560px;text-align:center;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 dialog{border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);padding:22px 24px;width:560px;max-width:calc(100vw / var(--k,1) - 32px);font-size:16px;zoom:var(--k,1)}
@@ -562,6 +562,7 @@ function save() { sh().updated = Date.now(); recalc(sh()); try { localStorage.se
 function snap() { undo.push(JSON.stringify({ id: DB.cur, s: sh() })); if (undo.length > 80) undo.shift(); $('undo').disabled = false; }
 let tt; function toast(m) {
   const t = $('toast'), warn = /^[①②③]|不可|不能|請先|請填|請點選|失敗|沒有權限/.test(m);   // 提醒類訊息放畫面正中間
+  { const h = $('head'); if (h) { const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1, r = h.getBoundingClientRect(); t.style.setProperty('--toast-top', ((r.top + 2) / k) + 'px'); } }   // 一般提示蓋在「隊伍／球場」那一列上，不遮球場、按鈕與下一棒
   t.textContent = m; t.classList.toggle('mid', warn); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), warn ? Math.max(2600, m.length * 70) : 1800);
 }
 
