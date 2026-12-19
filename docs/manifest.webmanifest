@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "慢壘賽事紀錄系統",
-  "short_name": "慢壘紀錄",
+  "name": "北科壘球社 賽事紀錄系統",
+  "short_name": "北科壘球社",
   "lang": "zh-Hant",
   "start_url": "score.html",
   "scope": "./",
