@@ -110,6 +110,8 @@ button.to-spray{border:0;cursor:pointer;font-family:inherit}
 .gcard.mine .ghead{background:linear-gradient(100deg,#0f4689,var(--mast))}
 .gcard.focus{box-shadow:0 0 0 3px var(--gold),0 10px 28px rgba(11,47,99,.22)}
 .focus-tag{background:var(--gold);color:var(--mast)}
+.pick-g{border:1px solid rgba(243,221,140,.6);background:transparent;color:var(--gold-2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pick-g:hover{background:rgba(243,221,140,.15)}
 .mine-tag{color:var(--gold-2)}
 table.ls td.tm{font-size:15px}
 table.ls td.r{font-size:28px;color:var(--accent)}
@@ -194,6 +196,7 @@ let focusG = '', keepG = '';   // keepG：從其他頁帶過來的場次，持�
   try { nav = JSON.parse(localStorage.getItem('sb-nav-back') || 'null'); localStorage.removeItem('sb-nav-back'); } catch (_) {}
   if (q.get('t')) { U.tid = q.get('t'); focusG = q.get('g') || ''; history.replaceState(null, '', location.pathname); }
   else if (nav && Date.now() - nav.at < 60000 && nav.g) { U.tid = nav.t; focusG = nav.g; } }
+{ const f = typeof focusGame === 'function' && focusGame(); if (!focusG && f && (!U.tid || f.t === U.tid)) keepG = f.g; }   // 重新整理後保留「目前查看的場次」
 const D = { tournaments: [], teams: new Map(), games: [], canEdit: false, photos: new Map(), email: '' };
 const canEd = () => { const t = D.tournaments.find(x => x.id === U.tid); return D.canEdit && !(t && t.archived); };   // 已封存的賽事只能查看
 let unsub = [];
@@ -251,6 +254,10 @@ function seg(el, items, cur, onPick) {
   el.innerHTML = items.map(v => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(v)}</button>`).join('');
   el.onclick = e => { const v = e.target.closest('button')?.dataset.v; if (v != null) onPick(v); };
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return;   // 切換「目前查看的場次」
+  const g = D.games.find(x => x.id === b.dataset.pick); if (!g) return; keepG = g.id;
+  try { localStorage.setItem('sb-focus', JSON.stringify({ t: U.tid, g: g.id, no: g.gameNo || '', at: Date.now() })); } catch (_) {}
+  renderBoard(); toast(`已切換到第 ${g.gameNo || ''} 場：其他頁面的連結會開這一場`); });
 function renderBoard() {
   const fg = focusG && D.games.find(g => g.id === focusG);
   if (fg) keepG = fg.id;
@@ -282,7 +289,7 @@ function card(g) {
   }).join('');
   const row = (side, id, score) => `<tr${isOurs(teamName(id)) ? ' class="ours"' : ''}><td class="tm">${esc(teamName(id))}<small>${side === 'away' ? '先攻' : '後攻'}</small></td>${cells(side)}<td class="r">${score ?? ''}</td><td class="win">${win === side ? '勝' : win === 'tie' ? '和' : ''}</td></tr>`;
   return `<section class="gcard ${g.status || ''} ${g.id === U.cur && g.status !== 'final' ? 'mine' : ''} ${g.id === keepG ? 'focus' : ''}" data-id="${g.id}">
-    <div class="ghead"><span class="time">${hhmm(g)}</span>${g.id === keepG ? '<span class="focus-tag">目前查看的場次</span>' : ''}<span><b>${esc(teamName(g.awayId))}</b> vs <b>${esc(teamName(g.homeId))}</b></span>${canEd() && canSwapSides(g) ? `<button class="swap" type="button" data-act="swap" data-g="${g.id}" title="現場決定先後攻後，按此對調">⇄ 交換先後攻</button>` : ''}
+    <div class="ghead"><span class="time">${hhmm(g)}</span>${g.id === keepG ? '<span class="focus-tag">目前查看的場次</span>' : `<button type="button" class="pick-g" data-pick="${g.id}" title="把這一場設為目前查看的場次（後台資訊中控、紀錄表的連結會跟著開這一場）">👁 查看這場</button>`}<span><b>${esc(teamName(g.awayId))}</b> vs <b>${esc(teamName(g.homeId))}</b></span>${canEd() && canSwapSides(g) ? `<button class="swap" type="button" data-act="swap" data-g="${g.id}" title="現場決定先後攻後，按此對調">⇄ 交換先後攻</button>` : ''}
       <span class="round">${g.gameNo ? '#' + esc(g.gameNo) + '・' : ''}${esc(g.round || '')}</span><span class="spacer"></span>
       ${g.id === U.cur && g.status !== 'final' ? '<span class="mine-tag">● 本機紀錄中</span>' : ''}<span class="badge ${g.status === 'live' ? 'live' : g.status === 'final' ? 'final' : ''}">${STATUS[g.status || 'scheduled']}</span>${g.status === 'final' && g.endReason ? `<span class="note" style="font-size:12px">${esc(g.endReason)}</span>` : ''}</div>
     <div class="ls-wrap"><table class="ls"><colgroup><col class="c-tm">${'<col>'.repeat(INN)}<col class="c-r"><col class="c-w"></colgroup><thead><tr><th style="text-align:left;padding-left:14px">隊名</th>${Array.from({ length: INN }, (_, i) => `<th class="${i >= REG ? 'ext' : ''}">${i + 1}</th>`).join('')}<th>合計</th><th>勝隊</th></tr></thead>
