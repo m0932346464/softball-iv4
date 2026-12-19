@@ -1261,6 +1261,15 @@ function batterBalls() {
 function renderTend() {
   const bid = curBatter(), p = pById(bid), FD = FV.field, el = $('tend');
   if (!p) { el.innerHTML = '<div class="t1"><b>此隊尚無球員名單</b><span class="note">請先到賽務管理後台匯入名單</span></div>'; return; }
+  if (U.scope === 'batterErr') {   // 守備失誤模式：只講失誤落點，不放打擊傾向
+    const E = errBalls(p, batTeamId()), loc = E.filter(hasLoc), posOf = b => b.result === 'E' ? b.errPos : (xErrOf(p, b) || {}).pos;
+    const byPos = {}; E.forEach(b => byPos[posOf(b)] = (byPos[posOf(b)] || 0) + 1);
+    const top = Object.entries(byPos).sort((a, b) => b[1] - a[1]);
+    el.innerHTML = `<div class="t1"><b>${pLab(p)}</b><span class="note">守備失誤 ${E.length} 次${loc.length < E.length ? `（${loc.length} 次有落點）` : ''}</span></div>
+      ${E.length ? `<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${top.map(([k, n]) => `<span class="chip">${DPOSL[k] || k || '守位未填'} <b>${n}</b></span>`).join('')}</div>
+      <p class="note" style="margin:6px 0 0">球場圖上的點＝失誤時球的落點；${top[0] && top[0][1] >= 2 ? `${DPOSL[top[0][0]] || ''}失誤最多，可加強這個位置的練習` : '次數還少，僅供參考'}</p>` : '<p class="note" style="margin:6px 0 0">沒有失誤紀錄 👍</p>'}`;
+    return;
+  }
   const all = batterBalls(), loc = all.filter(hasLoc), fair = loc.filter(b => FD.side(b) !== 'foul');
   const hist = all.filter(b => b.gameId !== U.gid), seasons = new Set(hist.map(b => b.tid)).size, games = new Set(hist.map(b => b.gameId)).size;
   const pct = (a, n) => n ? Math.round(a / n * 100) : 0;
@@ -1380,6 +1389,16 @@ function renderScout() {
   const rmax = Math.max(1, ...rates.flatMap(([, f, ok]) => [Lg, Lh, La].filter(ok).map(f)));
   const rBar = ([k, f, ok]) => `<div class="rb"><span class="k">${k}</span><div class="rr">${[['本場', Lg, 'g'], ['歷屆', Lh, 'h'], ['合計', La, 'a']].map(([n, r, c]) => `<div class="rl" title="${k}・${n}：${ok(r) ? f3(f(r)) : '無資料'}"><em>${n}</em><span class="tr">${ok(r) ? `<i class="${c}" style="width:${Math.max(1.5, f(r) / rmax * 100)}%"></i>` : ''}</span><span class="v">${ok(r) ? f3(f(r)) : '—'}</span></div>`).join('')}</div></div>`;
   const tile = (k, v) => `<div class="tl"><span>${k}</span><b>${v}</b></div>`;
+  if (U.scope === 'batterErr') {   // 守備失誤模式：左欄只放防守與投手，右欄逐場改列失誤
+    const E = errBalls(p, tm).sort((a, b) => (b.gsort || tsv(b)) - (a.gsort || tsv(a))), eg = E.filter(b => b.gameId === U.gid).length;
+    const posOf = b => b.result === 'E' ? b.errPos : (xErrOf(p, b) || {}).pos, gset = new Set(E.map(b => b.gameId));
+    $('sc-stats').innerHTML = `<div class="tiles">${tile('失誤', E.length)}${tile('本場', eg)}${tile('歷屆', E.length - eg)}${tile('場數', gset.size)}</div>${defHTML(p, tm)}`;
+    const byG = {}; E.forEach(b => { (byG[b.gameId] = byG[b.gameId] || { id: b.gameId, bs: [], label: b.gameId === U.gid ? '本場' : (b.glabel || b.tname || '') }).bs.push(b); });
+    const gl = Object.values(byG).sort((a, b) => (b.id === U.gid) - (a.id === U.gid));
+    $('sc-card').innerHTML = `<div class="sc-h"><b style="font-size:14px">逐場失誤</b><span class="note">${gl.length} 場・最新在前</span></div>
+      ${gl.length ? gl.map(x => `<div class="sc-pa"><span class="lbl"><b style="color:var(--ink)">${esc(x.label)}</b>　${x.bs.length} 次失誤</span>${x.bs.map(b => `<span><i style="background:var(--err)"></i>${b.inning ? b.inning + '局 ' : ''}${DPOSL[posOf(b)] || ''}${b.result !== 'E' ? '（加記）' : ''}${hasLoc(b) ? '・' + esc(FD.zoneCode(b)) : ''}${b.batterNo ? '・打者 #' + esc(b.batterNo) : ''}</span>`).join('')}</div>`).join('') : '<div class="sc-pa"><span class="lbl">沒有失誤紀錄 👍</span></div>'}`;
+    requestAnimationFrame(fitGames); return;
+  }
   $('sc-stats').innerHTML = `<div class="tiles">${tile('打席', La.pa)}${tile('打擊率', La.ab ? f3(La.avg) : '—')}${tile('OPS', La.ab ? f3(La.ops) : '—')}${tile('打點', rbi(al))}</div>
     <div class="st-grp"><b>打席結果（合計 ${La.pa} 席）</b><div class="lg"><span><i class="h"></i>歷屆 ${Lh.pa}</span><span><i class="g"></i>本場 ${Lg.pa}${inG ? '' : '（未出賽）'}${le ? '・即時回報' : ''}</span></div>${cnt.map(cBar).join('')}</div>
     <div class="st-grp"><b>擊球型態</b><small>有落點 ${locd.length} 球（合計）</small>${bar('滾地', tc('G'), locd.length)}${bar('平飛', tc('L'), locd.length)}${bar('高飛', tc('F') + tc('P'), locd.length)}</div>${defHTML(p, tm)}`;
