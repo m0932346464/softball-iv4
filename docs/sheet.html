@@ -365,7 +365,7 @@ if ('serviceWorker' in navigator) {
     <div class="menu-h">前往其他頁面</div>
     <a class="btn" href="score.html">📋 逐局比分紀錄</a>
     <a class="btn" href="index.html">🎯 後台資訊中控</a>
-    <a class="btn" href="admin.html">🗂 賽務管理後台</a>
+    <a class="btn" href="admin.html" id="go-admin" hidden>🗂 賽務管理後台</a>
     <a class="btn" href="standings.html">🏆 預賽排名看板</a></div></details>
     <button class="btn" id="fs">⛶</button>
     <input type="file" id="imp-file" accept=".json,application/json" hidden>
@@ -1074,7 +1074,7 @@ const UPFB = (() => {
   } catch (_) { return null; }
 })();
 let UP = { user: null, role: '', tid: '', games: [], teams: {}, players: [], gid: '', side: '' };
-if (UPFB) UPFB.auth.onAuthStateChanged(async u => { UP.user = u; UP.role = ''; if (u) { try { const d = await UPFB.db.collection('users').doc(u.uid).get(); UP.role = d.exists ? (d.data().role || '') : 'pending'; UP.name = d.exists ? (d.data().name || u.email) : u.email; } catch (_) { UP.role = '?'; } } if ($('dlg-up').open) upRender(); renderLoginWarn(); });
+if (UPFB) UPFB.auth.onAuthStateChanged(async u => { UP.user = u; UP.role = ''; if (u) { try { const d = await UPFB.db.collection('users').doc(u.uid).get(); UP.role = d.exists ? (d.data().role || '') : 'pending'; UP.name = d.exists ? (d.data().name || u.email) : u.email; } catch (_) { UP.role = '?'; } } if ($('dlg-up').open) upRender(); renderLoginWarn(); if ($('go-admin')) $('go-admin').hidden = UP.role !== 'admin'; });   // 管理後台的入口只給管理員看
 function renderLoginWarn() {   // 沒登入、或帳號還沒開通成紀錄員：頂端提示
   const w = $('login-warn'); if (!w) return; const ok = UP.user && ['admin', 'scorer'].includes(UP.role);
   w.hidden = !UPFB || !!ok; if (!UPFB) return;
@@ -1154,7 +1154,7 @@ function openLinkMenu() {   // 已連結：只顯示同步狀態與跳到其他�
   $('lk-state').className = 'lk-state ' + (n ? 'wait' : 'ok');
   $('lk-state').innerHTML = n ? `<b>⏳ 還有 ${n} 個半局等待回報</b><span>${esc(repErr || (!UPFB ? '沒有網路，連線後自動補送' : !UP.user ? '尚未登入紀錄員帳號' : '回報中…'))}</span>` : '<b>✓ 比分已同步</b><span>打序與落點也即時回報給後台資訊中控</span>';
   const lk = (h, ic, t, d) => `<a href="${h}${q}"><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`;
-  $('lk-links').innerHTML = lk('score.html', '📋', '逐局比分紀錄', '本場比分與結束') + lk('index.html', '🎯', '後台資訊中控', '打者落點、防守準備') + lk('admin.html', '🗂', '賽務管理後台', '賽程、待匯入') + lk('standings.html', '🏆', '預賽排名看板', '分組積分與名次');
+  $('lk-links').innerHTML = lk('score.html', '📋', '逐局比分紀錄', '本場比分與結束') + lk('index.html', '🎯', '後台資訊中控', '打者落點、防守準備') + (UP.role === 'admin' ? lk('admin.html', '🗂', '賽務管理後台', '賽程、待匯入') : '') + lk('standings.html', '🏆', '預賽排名看板', '分組積分與名次');
   $('dlg-lk').showModal();
 }
 $('lk-close').onclick = () => $('dlg-lk').close();
