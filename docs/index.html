@@ -2282,12 +2282,13 @@ $('undo').onclick = () => {
 };
 if ($('rows')) $('rows').addEventListener('click', e => {
   const id = e.target.closest('.del')?.dataset.id; if (!id) return;
+  if (FB.me && FB.me.role === 'coach') { toast('教練組帳號只能查看，不能記錄或修改'); return; } 
   if (isFinal()) { toast('比賽已結束，紀錄已鎖定'); return false; }
   col(U.tid, 'balls').doc(id).delete().then(() => toast('已刪除'), err => toast(friendlyError(err)));
 });
 $('sel-status').onchange = e => updateGame({ status: e.target.value });
 $('swap-sides').onclick = () => {
-  const g = game(); if (!g) return;
+  if (FB.me && FB.me.role === 'coach') { toast('教練組帳號只能查看，不能記錄或修改'); return; } const g = game(); if (!g) return;
   if (D.gameBalls.length || !canSwapSides(g)) { toast('本場已有紀錄，無法交換先後攻'); return; }
   const p = swapPatch(g); Object.assign(g, p); updateGame(p);
   U.side = 'away'; U.inn = 1; Object.keys(U.ptr).filter(k => k.startsWith(U.gid)).forEach(k => delete U.ptr[k]); histKey = ''; saveU(); renderAll(); subscribeScope();
