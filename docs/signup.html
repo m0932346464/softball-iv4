@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="common.css">
 <style>
 /* 版面：頁首 → 置中卡片（註冊表單／註冊完成／已登入狀態三選一）→ 開通流程說明 */
-.wrap{max-width:440px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:16px}
+.wrap{max-width:780px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:16px}
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .card h2{margin:0;font-size:20px}
 .card p{margin:0}
@@ -26,6 +26,8 @@
 .fld input{width:100%;padding:11px 12px;font-size:16px;font-weight:400}
 .want{border:0;padding:0;margin:0}.want legend{padding:0;margin-bottom:6px}
 .want-opts{display:grid;grid-template-columns:1fr;gap:8px}
+.row2{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media (min-width:640px){.want-opts{grid-template-columns:repeat(3,minmax(0,1fr))}.row2{grid-template-columns:1fr 1fr}}
 .want-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--surface)}
 .want-opt input{width:auto;padding:0;margin:3px 0 0;accent-color:var(--accent);flex:none}
 .want-opt span{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -73,7 +75,8 @@ if ('serviceWorker' in navigator) {
   <form class="card" id="form" hidden novalidate>
     <h2>建立帳號</h2>
     <p class="note">註冊後由管理員開通。紀錄員可記錄、上傳、回報比分；教練組可查看後台資訊中控；賽務人員（管理員）需現任管理員核准。</p>
-    <label class="fld">姓名<input id="su-name" autocomplete="name" required><small>會顯示在逐局比分紀錄的「記錄員」欄</small></label>
+    <div class="row2"><label class="fld">姓名<input id="su-name" autocomplete="name" required><small>會顯示在逐局比分紀錄的「記錄員」欄</small></label>
+    <label class="fld">Email<input id="su-email" type="email" autocomplete="username" required></label></div>
     <fieldset class="fld want"><legend>申請身分</legend>
       <div class="want-opts">
         <label class="want-opt"><input type="radio" name="su-want" value="scorer" checked><span><b>紀錄員</b><small>場邊記錄、上傳、回報比分</small></span></label>
@@ -81,9 +84,8 @@ if ('serviceWorker' in navigator) {
         <label class="want-opt"><input type="radio" name="su-want" value="admin"><span><b>賽務人員</b><small>申請管理員：名單、賽程、匯入、開通帳號（需現任管理員核准）</small></span></label>
       </div>
     </fieldset>
-    <label class="fld">Email<input id="su-email" type="email" autocomplete="username" required></label>
-    <label class="fld">密碼<input id="su-pass" type="password" autocomplete="new-password" minlength="6" required><small>至少 6 個字元</small></label>
-    <label class="fld">再輸入一次密碼<input id="su-pass2" type="password" autocomplete="new-password" required></label>
+    <div class="row2"><label class="fld">密碼<input id="su-pass" type="password" autocomplete="new-password" minlength="6" required><small>至少 6 個字元</small></label>
+    <label class="fld">再輸入一次密碼<input id="su-pass2" type="password" autocomplete="new-password" required></label></div>
     <button class="primary" type="submit" id="su-btn">註冊</button>
     <p class="err" id="su-err" role="alert"></p>
     <p class="note" style="text-align:center">已經有帳號？<a href="score.html">回逐局比分紀錄登入</a></p>
