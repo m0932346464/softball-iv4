@@ -3,12 +3,12 @@
    - CSS / JS / 圖示 / Firebase 程式庫 / 字型：先用手機上的，背景再更新
    - Firestore、登入等資料請求不經過這裡，由 Firebase 自己的離線暫存處理
    改版時把 VERSION 加一，舊快取會自動清掉。 */
-const VERSION = 'v45';
+const VERSION = 'v46';
 const CACHE = 'softball-' + VERSION;
 const BASE = new URL('./', self.location).href;
 const abs = (p) => new URL(p, BASE).href;
 
-const PAGES = ['index.html', 'score.html', 'sheet.html', 'admin.html', 'signup.html', 'standings.html', 'overview.html'];
+const PAGES = ['index.html', 'score.html', 'sheet.html', 'admin.html', 'signup.html', 'standings.html', 'overview.html', 'shell.html'];
 const ASSETS = [
   'common.css', 'common.js', 'config.js', 'icon.svg', 'manifest.webmanifest',
   'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/maskable-512-v2.png', 'icons/apple-touch-icon-v2.png', 'icons/emblem.png'

@@ -602,25 +602,25 @@ function focusHref(h) { const f = focusGame(); if (!f || !/^(admin|score|scorer|
   const [p, hash] = h.split('#'); return p.split('?')[0] + '?t=' + encodeURIComponent(f.t) + '&g=' + encodeURIComponent(f.g) + (hash ? '#' + hash : ''); }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'), n = focusHref(h); if (n !== h) a.setAttribute('href', n); }, true);
 
-/* 全螢幕：各頁共用的「⛶ 全螢幕」按鈕；換頁時瀏覽器一定會離開全螢幕，所以記住狀態，到新頁面第一次點畫面就自動恢復 */
+/* 全螢幕：各頁共用的「⛶ 全螢幕」按鈕。
+   瀏覽器規定換頁一定會離開全螢幕，所以改用「全螢幕外框」shell.html：外框進入全螢幕，各頁在外框裡切換，換頁不會跳出。 */
+function fsInShell() { try { return window.top !== window && /shell\.html$/.test(window.top.location.pathname); } catch (_) { return false; } }
+function fsTop() { const d = window.top.document; return d.fullscreenElement || d.webkitFullscreenElement; }
+function fsHere() { return location.pathname.split('/').pop() + location.search + location.hash; }
+function fsToggle() {
+  if (fsInShell()) { const d = window.top.document; if (fsTop()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else window.top.location.replace(fsHere()); return; }
+  location.href = 'shell.html?u=' + encodeURIComponent(fsHere());
+}
 (() => {
   if (typeof document === 'undefined') return;
   const el = document.documentElement, can = el.requestFullscreen || el.webkitRequestFullscreen;
-  const on = () => document.fullscreenElement || document.webkitFullscreenElement;
   const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-  const KEY = 'sb-fs', want = v => { try { v == null ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, '1'); } catch (_) {} };
-  let leaving = false; addEventListener('pagehide', () => { leaving = true; });
-  const enter = () => can.call(el, { navigationUI: 'hide' });
   const init = () => {
-    const b = document.getElementById('fs-btn');
-    if (!can || standalone) { if (b) b.hidden = true; return; }
-    const sync = () => { if (b) b.textContent = on() ? '⛶ 離開全螢幕' : '⛶ 全螢幕'; if (on()) want(1); else if (!leaving) want(null); setTimeout(() => dispatchEvent(new Event('resize')), 150); };
-    if (b) b.onclick = async e => { e.stopPropagation(); try { if (on()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else await enter(); } catch (_) { (window.toast || alert)('這個瀏覽器不允許全螢幕，請按 F11 或用「加入主畫面」'); } };
-    document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
-    let again = false; try { again = sessionStorage.getItem(KEY) === '1'; } catch (_) {}
-    if (again && !on()) { if (b) b.classList.add('fs-again');
-      const once = () => { document.removeEventListener('pointerdown', once, true); if (b) b.classList.remove('fs-again'); if (!on()) enter().catch(() => {}); };
-      document.addEventListener('pointerdown', once, true); }
+    const b = document.getElementById('fs-btn'); if (!b) return;
+    if (!can || (standalone && !fsInShell())) { b.hidden = true; return; }
+    const sync = () => { b.textContent = fsInShell() && fsTop() ? '⛶ 離開全螢幕' : '⛶ 全螢幕'; };
+    b.onclick = e => { e.stopPropagation(); fsToggle(); };
+    sync(); if (fsInShell()) { window.top.document.addEventListener('fullscreenchange', sync); window.top.document.addEventListener('webkitfullscreenchange', sync); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

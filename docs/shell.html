@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2f63">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>慢壘紀錄・全螢幕</title>
+<style>
+/* 全螢幕外框：外框維持全螢幕，各頁在裡面切換，換頁不會跳出全螢幕 */
+html,body{margin:0;height:100%;background:#0b2f63;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f3f5f8}
+.go{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(11,47,99,.82);padding:24px}
+.go[hidden]{display:none}
+.go button{font:800 24px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#0b2f63;background:linear-gradient(180deg,#f3dd8c,#d4ae4a);border:0;border-radius:18px;padding:22px 34px;box-shadow:0 6px 0 #a8801f,0 18px 40px rgba(0,0,0,.35);cursor:pointer;max-width:520px}
+.go small{display:block;font-size:15px;font-weight:600;opacity:.8;margin-top:6px}
+</style>
+</head>
+<body>
+<iframe id="f" title="慢壘紀錄" allow="fullscreen"></iframe>
+<div class="go" id="go"><button type="button" id="go-b">⛶ 點一下進入全螢幕<small>之後切換頁面都會維持全螢幕；按 Esc 或「離開全螢幕」回到一般畫面</small></button></div>
+<script>
+'use strict';
+const f = document.getElementById('f'), go = document.getElementById('go');
+const ok = u => /^[a-z]+\.html([?#].*)?$/.test(u || '');
+let u = new URLSearchParams(location.search).get('u') || 'score.html'; if (!ok(u)) u = 'score.html';
+f.src = u;
+const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+const on = () => document.fullscreenElement || document.webkitFullscreenElement;
+const cur = () => { try { const l = f.contentWindow.location; return l.pathname.split('/').pop() + l.search + l.hash; } catch (_) { return u; } };
+f.addEventListener('load', () => { try { document.title = f.contentDocument.title + '・全螢幕'; } catch (_) {} });
+document.getElementById('go-b').onclick = async () => { try { await req.call(el, { navigationUI: 'hide' }); go.hidden = true; } catch (_) { location.replace(cur()); } };
+if (!req) location.replace(u);
+let entered = false;
+const ch = () => { if (on()) { entered = true; go.hidden = true; } else if (entered) location.replace(cur()); };   // 離開全螢幕：回到目前這一頁的一般畫面
+document.addEventListener('fullscreenchange', ch); document.addEventListener('webkitfullscreenchange', ch);
+</script>
+</body>
+</html>
