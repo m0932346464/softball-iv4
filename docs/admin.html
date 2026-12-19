@@ -953,7 +953,7 @@ function renderUsers() {
   $('user-rows').innerHTML = [...D.users].sort((a, b) => (order[a.role] ?? 0) - (order[b.role] ?? 0)).map(u => `<tr data-id="${u.id}">
     <td><input data-k="name" value="${esc(u.name || '')}" placeholder="填寫姓名" aria-label="姓名" style="width:100%;min-width:100px"></td><td>${esc(u.email || u.id)}${u.id === me ? ' <span class="badge">你</span>' : ''}</td><td>${fmtDT(u.createdAt)}</td>
     <td><select data-k="role" aria-label="權限" ${u.id === me ? 'disabled' : ''}>${[['pending', '待開通'], ['coach', '教練組'], ['scorer', '紀錄員'], ['admin', '管理員']].map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-    ${u.role === 'pending' ? `<span class="badge pending">待開通${u.want === 'coach' ? '・申請教練組' : u.want === 'scorer' ? '・申請紀錄員' : ''}</span>` : ''}</td>
+    ${u.role === 'pending' ? `<span class="badge pending">待開通${{ coach: '・申請教練組', scorer: '・申請紀錄員', admin: '・申請管理員' }[u.want] || ''}</span>` : ''}</td>
     <td>${u.id === me ? '' : `<button class="ghost sm" type="button" data-del-user="${u.id}">${u.role === 'pending' ? '剔除申請' : '移除帳號'}</button>`}</td></tr>`).join('');
 }
 $('user-rows').addEventListener('click', e => {   // 剔除申請／移除紀錄員：刪掉權限資料，對方就無法再進入紀錄與後台頁面

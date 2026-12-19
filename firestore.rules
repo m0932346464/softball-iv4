@@ -18,10 +18,10 @@ service cloud.firestore {
       allow create: if signedIn() && request.auth.uid == uid
                     && request.resource.data.role == 'pending'
                     && request.resource.data.keys().hasOnly(['email', 'name', 'role', 'createdAt']);
-      // 本人只能修改自己的姓名與申請身分（want：scorer／coach）；角色等其他欄位僅管理員可改
+      // 本人只能修改自己的姓名與申請身分（want：scorer／coach／admin，只是申請，仍待管理員核准）；角色等其他欄位僅管理員可改
       allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'want'])
-                    && request.resource.data.get('want', 'scorer') in ['scorer', 'coach']);
+                    && request.resource.data.get('want', 'scorer') in ['scorer', 'coach', 'admin']);
       allow delete: if isAdmin();
     }
 
