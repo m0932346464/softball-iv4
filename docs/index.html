@@ -740,11 +740,8 @@ if ('serviceWorker' in navigator) {
         <span class="count" id="field-count">0 球</span>
         <div class="seg lens" id="lens" role="tablist" aria-label="球場圖顯示"><button type="button" data-v="bat">⚾ 打擊落點</button><button type="button" data-v="err">🧤 守備失誤</button></div>
         <select id="scope" aria-label="落點顯示範圍">
-          <option value="batterHist">選定球員・歷屆＋本場</option>
-          <option value="batterGame">選定球員・本場</option>
-          <option value="teamHist">全隊・歷屆＋本場</option>
-          <option value="team">全隊・本屆</option>
-          <option value="game">全隊・本場</option>
+          <option value="batterHist">這位球員・歷屆＋本場</option>
+          <option value="batterGame">這位球員・只看本場</option>
         </select>
         <div class="seg" id="view-mode"><button type="button" data-v="pts">點位</button><button type="button" data-v="grid">分格</button><button type="button" data-v="heat">熱區</button></div>
       </div>
@@ -1459,6 +1456,7 @@ $('sc-list').addEventListener('click', e => { const b = e.target.closest('[data-
 
 /* ---------- 戰情看板 ---------- */
 U.mode = U.mode || 'live';
+if (!['batterHist', 'batterGame', 'batterErr'].includes(U.scope)) U.scope = 'batterHist';   // 單一球員頁只看這位球員；全隊落點改在「賽前・全隊情蒐」逐人卡片
 function setModeUI() {
   document.body.classList.toggle('m-board', U.mode !== 'player');
   [...$('modebar').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.m === U.mode));
