@@ -967,7 +967,7 @@ else {
     $('who').hidden = false; $('who-email').textContent = myName();
     if (!FB.me.name) askMyName();
     $('to-admin').hidden = role !== 'admin';
-    if (!['admin', 'scorer'].includes(role)) { $('pending').hidden = false; $('pend-email').textContent = user.email; return; }
+    if (!['admin', 'scorer', 'coach'].includes(role)) { $('pending').hidden = false; $('pend-email').textContent = user.email; return; }
     $('app').hidden = false; $('mast-bar').hidden = false; setTimeout(applyFit, 0);
     loadTournaments();
   });
@@ -1803,6 +1803,7 @@ function basesNow() { const hb = halfBalls(), last = hb[hb.length - 1]; return l
 function runsNow() { return halfBalls().reduce((s, b) => s + ((b.run && b.run.scored) || []).length, 0); }
 const hasRunData = () => halfBalls().some(b => b.run);
 function writeBall(extra, pick) {
+  if (FB.me && FB.me.role === 'coach') { toast('教練組帳號只能查看，不能記錄或修改'); return false; }
   if (!U.gid) { toast('請先選擇場次'); return false; }
   if (isFinal()) { toast('比賽已結束，紀錄已鎖定'); return false; }
   { const g = game(), nh = g ? nextHalf(g) : 0;
@@ -1903,6 +1904,8 @@ $('bases').addEventListener('click', e => {
 });
 $('bases-menu').addEventListener('click', e => {
   const t = e.target.closest('button')?.dataset.to; if (t == null) return;
+  if (FB.me && FB.me.role === 'coach') { toast('教練組帳號只能查看，不能記錄或修改'); return; }
+
   const m = $('bases-menu'), i = +m.dataset.from; m.hidden = true;
   if (isFinal()) { toast('比賽已結束，紀錄已鎖定'); return; }
   const hb = halfBalls(), last = hb[hb.length - 1]; if (!last || !last.run) { toast('這一半局還沒有可修正的打席'); return; }
@@ -1983,6 +1986,8 @@ function snack(msg) {
 $('snack-undo').onclick = () => { clearTimeout(snackT); $('snack').hidden = true; $('undo').click(); };
 function updateGame(patch) {
   if (!U.gid) return;
+  if (FB.me && FB.me.role === 'coach') { toast('教練組帳號只能查看，不能記錄或修改'); return; }
+
   if (myName()) patch.recorder = myName();
   col(U.tid, 'games').doc(U.gid).update(Object.assign(patch, { updatedAt: FB.TS() })).catch(e => toast(friendlyError(e)));
 }
@@ -2244,6 +2249,7 @@ $('out-minus').onclick = () => adjOuts(-1);
 $('half-done').onclick = () => askRuns(true);
 $('switch-half').onclick = () => { if (isFinal()) { toast('比賽已結束，紀錄已鎖定'); return; } askRuns(false); };
 $('undo').onclick = () => {
+  if (FB.me && FB.me.role === 'coach') { toast('教練組帳號只能查看，不能記錄或修改'); return false; }
   if (isFinal()) { toast('比賽已結束，紀錄已鎖定'); return false; }
   const last = D.myStack.pop(); if (!last) { toast('這台裝置本次沒有可復原的紀錄'); return; }
   U.ptr[last.k] = last.ptr; U.inn = last.inn; U.side = last.side; saveU(); subscribeScope();

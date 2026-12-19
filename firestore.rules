@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // 慢壘賽事紀錄系統 — Firestore 安全規則
-// 角色存在 users/{uid}.role：admin（賽務管理）、scorer（紀錄員）、pending（待審核）
+// 角色存在 users/{uid}.role：admin（賽務管理）、scorer（紀錄員）、coach（教練組：只能看）、pending（待審核）
 service cloud.firestore {
   match /databases/{db}/documents {
 
@@ -10,6 +10,7 @@ service cloud.firestore {
     function role() { return exists(userDoc()) ? get(userDoc()).data.role : 'none'; }
     function isAdmin() { return signedIn() && role() == 'admin'; }
     function isScorer() { return signedIn() && role() in ['admin', 'scorer']; }
+    function canView() { return signedIn() && role() in ['admin', 'scorer', 'coach']; }   // 教練組：可讀落點資料，不能寫
 
     // 使用者：登入後可自行建立待審核資料；角色只能由管理員變更
     match /users/{uid} {
@@ -17,9 +18,10 @@ service cloud.firestore {
       allow create: if signedIn() && request.auth.uid == uid
                     && request.resource.data.role == 'pending'
                     && request.resource.data.keys().hasOnly(['email', 'name', 'role', 'createdAt']);
-      // 本人只能修改自己的姓名；角色等其他欄位僅管理員可改
+      // 本人只能修改自己的姓名與申請身分（want：scorer／coach）；角色等其他欄位僅管理員可改
       allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']));
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'want'])
+                    && request.resource.data.get('want', 'scorer') in ['scorer', 'coach']);
       allow delete: if isAdmin();
     }
 
@@ -71,7 +73,7 @@ service cloud.firestore {
 
       // 擊球落點：屬於球探資料，只有紀錄員與管理員可讀寫
       match /balls/{id} {
-        allow read: if isScorer();
+        allow read: if canView();
         // 比賽已結束（final）就鎖定，不能再新增、修改或刪除落點
         function gameOpen(gid) { return get(/databases/$(db)/documents/tournaments/$(tid)/games/$(gid)).data.status != 'final'; }
         // 管理員從紀錄表匯入時，比賽已結束也可以寫入（更正用）

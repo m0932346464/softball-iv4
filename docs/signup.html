@@ -63,9 +63,13 @@ if ('serviceWorker' in navigator) {
   <div id="setup" class="readonly-note" hidden>尚未連接資料庫：請在 config.js 貼上 Firebase 專案設定。</div>
 
   <form class="card" id="form" hidden novalidate>
-    <h2>建立紀錄員帳號</h2>
-    <p class="note">註冊後由管理員開通，就能使用打擊落點紀錄上傳資料、回報逐局比分紀錄。</p>
+    <h2>建立帳號</h2>
+    <p class="note">註冊後由管理員開通。紀錄員可記錄、上傳、回報比分；教練組可查看後台資訊中控。</p>
     <label class="fld">姓名<input id="su-name" autocomplete="name" required><small>會顯示在逐局比分紀錄的「記錄員」欄</small></label>
+    <fieldset class="fld" style="border:0;padding:0;margin:0"><legend style="padding:0;margin-bottom:4px">申請身分</legend>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="su-want" value="scorer" checked> 紀錄員<small style="color:var(--muted)">場邊記錄、上傳、回報比分</small></label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="su-want" value="coach"> 教練組<small style="color:var(--muted)">只看後台資訊中控的情蒐與成績，不能記錄</small></label>
+    </fieldset>
     <label class="fld">Email<input id="su-email" type="email" autocomplete="username" required></label>
     <label class="fld">密碼<input id="su-pass" type="password" autocomplete="new-password" minlength="6" required><small>至少 6 個字元</small></label>
     <label class="fld">再輸入一次密碼<input id="su-pass2" type="password" autocomplete="new-password" required></label>
@@ -90,8 +94,8 @@ if ('serviceWorker' in navigator) {
     <h2 style="font-size:15px">開通流程</h2>
     <ol class="steps">
       <li>在這頁填<b>姓名、Email、密碼</b>完成註冊。</li>
-      <li>通知管理員到「管理後台 → 帳號」把你設為<b>紀錄員</b>。</li>
-      <li>回打擊落點紀錄或逐局比分紀錄，重新整理即可開始紀錄。</li>
+      <li>通知管理員到「賽務管理後台 → 紀錄員」把你設為<b>紀錄員</b>或<b>教練組</b>。</li>
+      <li>紀錄員回打擊落點紀錄或逐局比分紀錄、教練組開後台資訊中控，重新整理即可使用。</li>
     </ol>
   </div>
 </div>
@@ -100,7 +104,7 @@ if ('serviceWorker' in navigator) {
 <script>
 'use strict';
 let busy = false;
-const ROLE = { admin: ['管理員', 'ok2'], scorer: ['紀錄員', 'ok2'], pending: ['待開通', 'pending'] };
+const ROLE = { admin: ['管理員', 'ok2'], scorer: ['紀錄員', 'ok2'], coach: ['教練組', 'ok2'], pending: ['待開通', 'pending'] };
 function showForm() { $('form').hidden = false; $('done').hidden = true; setTimeout(() => $('su-name').focus(), 0); }
 function showDone(fresh, nm, em) {
   const r = ROLE[FB.me.role] || ROLE.pending;
@@ -110,8 +114,9 @@ function showDone(fresh, nm, em) {
   $('done-email').textContent = em || FB.me.email || '';
   $('done-role').textContent = r[0]; $('done-role').className = 'role ' + r[1];
   $('done-note').textContent = FB.me.role === 'pending'
-    ? '帳號待開通：請通知管理員在後台「帳號」把你設為紀錄員，開通後重新整理紀錄頁面即可使用。'
-    : '帳號已開通，可以直接開始紀錄。';
+    ? `帳號待開通：請通知管理員在後台「紀錄員」分頁把你設為${FB.me.want === 'coach' ? '教練組' : '紀錄員'}，開通後重新整理頁面即可使用。`
+    : FB.me.role === 'coach' ? '帳號已開通（教練組）：可以查看後台資訊中控的情蒐、單一球員與成績。' : '帳號已開通，可以直接開始紀錄。';
+  { const m = $('done').querySelector('.links .main'); if (m) { const c = FB.me.role === 'coach' || FB.me.want === 'coach'; m.href = c ? 'index.html' : 'sheet.html'; m.textContent = c ? '後台資訊中控' : '打擊落點紀錄'; } }
 }
 if (!FB.ready) $('setup').hidden = false;
 else FB.auth.onAuthStateChanged(async user => {
@@ -136,6 +141,8 @@ $('form').addEventListener('submit', async e => {
     try { user.updateProfile && await user.updateProfile({ displayName: nm }); } catch (_) {}
     await ensureUser(user);
     if (!FB.me.name) { await saveMyName(nm); }
+    { const want = (document.querySelector('input[name="su-want"]:checked') || {}).value || 'scorer';   // 申請身分：給管理員開通時參考
+      try { await FB.db.collection('users').doc(user.uid).update({ want }); FB.me.want = want; } catch (_) {} }
     showDone(true, nm, em);
   } catch (err) { fail(friendlyError(err)); }
   finally { busy = false; $('su-btn').disabled = false; $('su-btn').textContent = '註冊'; }
