@@ -1283,7 +1283,7 @@ function scopeBalls() {
   switch (U.scope) {
     case 'team': return D.scopeBalls;
     case 'teamHist': return D.histBalls.filter(b => b.gameId !== U.gid).concat(D.gameBalls.filter(b => b.teamId === tm));
-    case 'batterGame': return D.gameBalls.filter(b => b.batterId === bid);
+    case 'batterGame': return gameBallsOf(bid, tm);
     case 'batterHist': return batterBalls();
     case 'batterErr': return errBalls(bp, tm);
     default: return D.gameBalls.filter(b => b.teamId === tm);
@@ -1292,7 +1292,13 @@ function scopeBalls() {
 /* 目前打者：歷屆（不含本場）＋本場即時 */
 function batterBalls() {
   const bid = curBatter(), bp = pById(bid); if (!bp) return [];
-  return D.histBalls.filter(b => isMine(bp, b) && b.gameId !== U.gid).concat(D.gameBalls.filter(b => b.batterId === bid));
+  return D.histBalls.filter(b => isMine(bp, b) && b.gameId !== U.gid).concat(gameBallsOf(bid, batTeamId()));
+}
+/* 本場打席：已正式匯入的用匯入資料；還沒匯入時用打擊落點紀錄即時回報的打席（和左欄統計一致） */
+function gameBallsOf(bid, tm) {
+  const g = D.gameBalls.filter(b => b.batterId === bid); if (g.length) return g;
+  const lv = liveOfTeam(tm), le = lv ? lv.order.filter(e => (matchP(tm, e) || {}).id === bid).pop() : null;
+  return le ? livePAballs(le, tm) : [];
 }
 /* 打者傾向：給守備布局參考 */
 function renderTend() {
