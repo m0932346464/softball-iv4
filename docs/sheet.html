@@ -455,7 +455,7 @@ if ('serviceWorker' in navigator) {
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" id="up-close">關閉</button><button class="btn pri" id="up-ok" hidden>上傳</button></div>
 </dialog>
 <dialog id="dlg-new" class="ngbox" style="width:620px"><h2>新增一場比賽</h2>
-  <p style="margin:0;color:var(--muted);font-size:15px">一位紀錄員記錄攻守雙方：建立後有「先攻」「後攻」兩張表，三人出局自動換邊。背號會自動帶入該隊最近一場的打序。</p>
+  <p style="margin:0;color:var(--muted);font-size:15px">一位紀錄員記錄攻守雙方：建立後有「先攻」「後攻」兩張表，三人出局自動換邊。建立後輪到哪一棒就輸入哪一棒的背號；也可按「沿用上一場打序」一次帶入。</p>
   <label>賽事<select id="ng-tid"><option value="">載入中…</option></select></label>
   <label>賽程場次<select id="ng-game"><option value="">— 從賽程選（選了自動帶入雙方並連結本場）—</option></select></label>
   <div id="ng-who" hidden><div class="ngq">誰先攻？<small>賽程只排對戰組合，請依現場猜拳／擲硬幣結果點選</small></div><div class="ngwho" id="ng-who-btns"></div></div>
@@ -614,9 +614,8 @@ function ready() {
   if (!sh().rows[cur().r].res[cur().c] && endedOf(sh())) { toast(`比賽已結束，不能再記新打席；要更正請按「🏁 比賽結束」重新開啟`); return false; }
   if (!sh().rows[cur().r].res[cur().c] && cur().k !== 'stat' && partner(sh()) && !turnCheck()) return false;   // 先檢查半局順序：不是這一隊進攻就切到對方
   if (!(sh().team || '').trim()) { toast('① 請先填寫最上方基本資料（隊伍）'); setTimeout(() => $('h-team').focus(), 30); return false; }
-  const missRow = starters().slice(0, 10).find(r => !r.no), miss = missRow ? sh().rows.indexOf(missRow) : -1, row = sh().rows[cur().r];
-  if (miss >= 0) { toast(`② 本場至少 10 棒，請先填第 ${missRow.slot} 棒的背號`); setTimeout(() => { const el = document.querySelector(`input[data-no="${miss}"]`); if (el) el.focus(); }, 30); return false; }
-  if (!row.no) { toast(`② 請先填第 ${row.ord} 棒的背號`); const rr = cur().r; setTimeout(() => { const el = document.querySelector(`input[data-no="${rr}"]`); if (el) el.focus(); }, 30); return false; }
+  const row = sh().rows[cur().r];
+  if (!row.no) { toast(`② 請先在左下方輸入第 ${row.ord} 棒的背號（或點名單上的球員）`); setTimeout(() => { const el = $('ln-no'); if (el) el.focus(); }, 30); return false; }
   if (!row.res[cur().c] && !turnCheck()) return false;   // 已記過的格子可修改；新打席要照半局順序
   return true;
 }
@@ -658,8 +657,14 @@ function setRes(code) {
 /* 換下一棒：依打擊次序輪；有替補的棒次由最後一位替補那一行接著記 */
 /* 打擊順序：第 1 棒 → 最後一棒 → 回第 1 棒，不可跳過；唯一例外是該棒被替補取代（由替補那一行接） */
 function rowAt(slot, k) { let idx = -1; sh().rows.forEach((r, i) => { if (r.slot === slot && (r.from || 0) <= k) idx = i; }); return idx; }
+/* 逐棒登錄：第一輪還在進行（還沒按「回第 1 棒」、也沒有人打第二輪）時，第 10 棒之後先問「下一棒有沒有人」，不自動回第 1 棒 */
+function openFirst(s) { s = s || sh(); return !s.lnClosed && !s.rows.some(r => r.res.slice(1).some(Boolean)); }
 function due() {
   const n = lineupN();
+  if (openFirst() && n < MAXSLOT) {
+    let all = true; for (let sl = 1; sl <= n; sl++) { const i = rowAt(sl, 0); if (i >= 0 && !sh().rows[i].res[0]) { all = false; break; } }
+    if (all) { let i = rowAt(n + 1, 0); if (i < 0) { sh().rows.push(prep(mkRow(n + 1, 0, ''))); i = sh().rows.length - 1; } return { r: i, c: 0 }; }
+  }
   for (let k = 0; k < PA; k++) for (let sl = 1; sl <= n; sl++) { const i = rowAt(sl, k); if (i >= 0 && !sh().rows[i].res[k]) return { r: i, c: k }; }
   return null;
 }
@@ -770,7 +775,7 @@ function render() {
   { const tr = $('sheet').querySelector('tr.cur'), w = tr && tr.closest('.tblwrap');   // 超過 12 棒時表格可上下捲動：目前這一棒自動捲到看得到的位置
     if (w) { const head = $('sheet').tHead ? $('sheet').tHead.offsetHeight : 0, t = tr.offsetTop, b = t + tr.offsetHeight; if (t - head < w.scrollTop) w.scrollTop = t - head; else if (b > w.scrollTop + w.clientHeight) w.scrollTop = b - w.clientHeight; } }
   const row = s.rows[c.r];
-  const step = !(s.team || '').trim() ? '<b>①</b> 先填最上方基本資料（隊伍、球場、天氣、風勢）' : starters().slice(0, 10).some(r => !r.no) ? '<b>②</b> 在表格「背號」欄填本場第 1–10 棒背號（至少 10 人，按 Enter 換下一棒）' : '';
+  const step = !(s.team || '').trim() ? '<b>①</b> 先填最上方基本資料（隊伍、球場、天氣、風勢）' : !row.no && !row.res[c.c] ? `<b>②</b> 第 ${row.slot} 棒上場：在左下方輸入背號或點名單上的球員，再記這一棒的成績` : '';
   $('hint').innerHTML = step || `第 <b>${s.inning || 1}</b> 局・第 <b>${row.ord}</b> 棒${row.no ? ' #' + row.no : ''}${row.name ? ' ' + esc(row.name) + sexTag(pOfRow(row)) : ''}・第 <b>${'一二三四'[c.c]}</b> 輪　${c.k === 'loc' ? '點球場記落點（三振、保送不點落點，直接按結果）' : c.k === 'stat' ? '有人回本壘就在下方面板點選；沒有就直接記下一棒' : '請按結果代碼'}`;
   { const pq = $('pq'), on = !step && row.pid && s.teamId; pq.hidden = !on;   // 查此打者：放在球場右下角空白處，不遮球場
     if (on) { pq.dataset.pid = row.pid; pq.dataset.ri = c.r; pq.href = `index.html?t=${encodeURIComponent(s.tid || RO.tid || '')}&g=${encodeURIComponent((s.link && s.link.gid) || '')}&p=${encodeURIComponent(row.pid)}&tm=${encodeURIComponent(s.teamId)}`; pq.innerHTML = `🔍 查此打者<small>${row.no ? '#' + esc(row.no) + ' ' : ''}${esc(row.name || '')} 歷屆落點</small>`; } }
@@ -947,7 +952,7 @@ $('ng-who-btns').onclick = e => { const b = e.target.closest('[data-first]'); if
 function teamByName(v) { const n = normT(v); if (!n) return null; const hit = RO.teams.filter(x => normT(x.name) === n); if (hit.length === 1) return hit[0]; const part = RO.teams.filter(x => normT(x.name).includes(n)); return part.length === 1 ? part[0] : null; }
 function sideSheet(name, side, g) {
   const t = teamByName(name), prev = Object.values(DB.sheets).filter(x => (t ? x.teamId === t.id : normT(x.team) === normT(name)) && x.rows.some(r => r.no)).sort((a, b) => b.updated - a.updated)[0];
-  const s = blankSheet(prev); s.id = 's' + Date.now().toString(36) + side[0];
+  const s = blankSheet(); s.id = 's' + Date.now().toString(36) + side[0]; s.prevLu = prev ? prev.id : '';   // 逐棒登錄；上一場打序可在面板按「沿用」一次帶入
   s.team = t ? t.name : name; s.teamId = t ? t.id : ''; s.tid = RO.tid; s.side = side; s.inning = 1; delete s.ended; delete s.clock; s.round = g ? g.round || '' : '';
   if (g) { s.field = g.field || s.field; s.link = { tid: RO.tid, gid: g.id, side, gameNo: String(g.gameNo || ''), team: s.team }; s.reported = {}; }
   return s;
@@ -1357,6 +1362,7 @@ $('pad').addEventListener('click', e => { if (!e.target.closest('#rebtn')) retur
   const r = $('ro-row'); if (r) { r.scrollIntoView({ block: 'nearest' }); r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 900); } else toast('這個打席沒有在壘上的跑者'); });
 function renderStat() {
   const p = $('statp'), c = cur(), bat = sh().rows[c.r];
+  if (bat && !bat.no && !bat.res[c.c] && !endedOf(sh()) && (sh().team || '').trim()) { renderLnp(p, bat); return; }
   if (!bat || !bat.res[c.c] || c.k === 'loc') { p.classList.remove('on'); return; }
   const key = bat.id + ':' + c.c, seq = seqPA(), at = seq.findIndex(x => x.r === c.r && x.c === c.c);
   const cand = [];
@@ -1368,8 +1374,42 @@ function renderStat() {
     <div class="rw"><b>本打席打點</b><span class="stepper"><button type="button" data-rbi="-1">−</button><b>${bat.rbi[c.c] || 0}</b><button type="button" data-rbi="1">＋</button></span><small style="color:var(--muted)">點回本壘的人會自動＋1；失誤、雙殺回來不算打點就按 −</small></div>${roPanel(bat, c, key, cand)}${defPanel(bat, c.c)}`;
   p.classList.add('on');
 }
+/* ---------- 逐棒登錄背號：輪到沒有背號的棒次時，在這裡輸入或點名單 ---------- */
+function prevLineup(s) { const p = s.prevLu && DB.sheets[s.prevLu]; return p ? p.rows.filter(r => !r.sub && r.no).sort((a, b) => a.slot - b.slot) : []; }
+function renderLnp(p, bat) {
+  const s = sh(), used = new Set(), usedNo = new Set();
+  s.rows.forEach((r, i) => { if (r.no && activeIdx(r.slot) === i) { if (r.pid) used.add(r.pid); usedNo.add(String(r.no)); } });
+  const ros = RO.players.filter(x => x.teamId === s.teamId && !used.has(x.id) && !(usedNo.has(String(x.no)) && !RO.players.some(y => y !== x && y.teamId === s.teamId && y.no === x.no))).sort((a, b) => (parseInt(a.no) || 999) - (parseInt(b.no) || 999));
+  const pl = prevLineup(s), noneYet = !starters().some(r => r.no);
+  p.innerHTML = `<div class="t">第 ${bat.slot} 棒上場：輸入背號<small>輸入後就記這一棒的成績，記完自動換下一棒</small></div>
+    <div class="rw"><b>背號</b><input id="ln-no" inputmode="numeric" autocomplete="off" placeholder="背號" style="width:90px;font:700 18px var(--display);padding:4px 8px;border:2px solid var(--line);border-radius:8px;text-align:center"><button type="button" class="chip sel" data-ln="ok">確定</button>
+      ${openFirst() && bat.slot > 10 ? `<button type="button" class="chip" data-ln="close" style="margin-left:auto">沒有第 ${bat.slot} 棒了，回第 1 棒 ▶</button>` : ''}</div>
+    ${noneYet && pl.length ? `<div class="rw"><b>上一場</b><button type="button" class="chip" data-ln="copy">↺ 沿用上一場打序（${pl.length} 人：${pl.slice(0, 3).map(r => '#' + esc(r.no) + (r.name ? ' ' + esc(r.name) : '')).join('、')}…）</button></div>` : ''}
+    ${ros.length ? `<div class="rw" style="max-height:132px;overflow:auto;align-items:flex-start"><b>名單</b>${ros.map(x => `<button type="button" class="chip" data-lnp="${x.id}">#${esc(x.no)} ${esc(x.name)}${isF(x) ? '<small>女</small>' : ''}</button>`).join('')}</div>` : s.teamId ? '' : '<div class="rw"><small style="color:var(--muted)">隊伍沒有對到名單，直接輸入背號即可</small></div>'}`;
+  p.classList.add('on');
+}
+function setLn(no, pid) {
+  const s = sh(), c = cur(), i = c.r, r = s.rows[i]; no = String(no || '').trim(); if (!no) { toast('請輸入背號'); return; }
+  const m = lineupConflict(r.slot, no, pid || '', r); if (m) { toast('請先修正：' + m); return; }
+  snap(); r.no = no; r.pid = ''; r.name = '';
+  if (pid) { const x = RO.players.find(y => y.id === pid); if (x) { r.pid = x.id; r.name = x.name; } save(); render(); toast(`第 ${r.slot} 棒 #${r.no}${r.name ? ' ' + r.name : ''}，請點落點或按結果`); }
+  else { save(); matchRow(i, true); }
+}
+function copyPrevLineup() {
+  const s = sh(), pl = prevLineup(s); if (!pl.length) return; snap();
+  pl.forEach(src => { let i = rowAt(src.slot, 0); if (i < 0) { s.rows.push(prep(mkRow(src.slot, 0, ''))); i = s.rows.length - 1; } Object.assign(s.rows[i], { no: src.no, pid: src.pid || '', name: src.name || '' }); });
+  if (pl.length >= 10) s.lnClosed = true;
+  s.cur = { r: rowAt(1, 0), c: 0, k: 'loc' }; save(); render(); toast(`已帶入上一場打序 ${pl.length} 人，有變動直接改表格背號`);
+}
+$('statp').addEventListener('keydown', e => { if (e.target.id === 'ln-no' && e.key === 'Enter') { e.preventDefault(); setLn(e.target.value); } });
 $('statp').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ln === 'ok') { setLn($('ln-no').value); return; }
+  if (b.dataset.lnp) { const x = RO.players.find(y => y.id === b.dataset.lnp); if (x) setLn(x.no, x.id); return; }
+  if (b.dataset.ln === 'copy') { copyPrevLineup(); return; }
+  if (b.dataset.ln === 'close') { const s = sh(), c = cur(), r = s.rows[c.r]; snap(); s.lnClosed = true;
+    if (!r.no && !r.res.some(Boolean) && r.slot > SLOTS && c.r === s.rows.length - 1) s.rows.pop();
+    const d = due(); if (d) s.cur = { r: d.r, c: d.c, k: 'loc' }; save(); render(); toast(`本場 ${lineupN()} 棒，回第 1 棒`); return; }
   if (b.dataset.run) { const [r, k] = b.dataset.run.split(':').map(Number); toggleRun(r, k); }
   else if (b.dataset.ro) { const [r, k] = b.dataset.ro.split(':').map(Number); toggleRO(r, k); }
   else if (b.dataset.xe) { const c = cur(), bat = sh().rows[c.r], d = defOf(sh()); snap(); const sel = (bat.xe[c.c] || '').split(',').filter(Boolean), pos = b.dataset.xe, i = sel.indexOf(pos);
@@ -1686,7 +1726,7 @@ $('new').onclick = () => {
 };
 $('dlg-cancel').onclick = () => $('dlg-new').close();
 $('dlg-blank').onclick = () => { const s = blankSheet(); DB.sheets[s.id] = s; DB.cur = s.id; undo = []; save(); render(); $('dlg-new').close(); toast('已新增空白紀錄表'); };
-$('copy-list').onclick = e => { const b = e.target.closest('[data-copy]'); if (!b) return; const s = blankSheet(DB.sheets[b.dataset.copy]); DB.sheets[s.id] = s; DB.cur = s.id; undo = []; save(); render(); $('dlg-new').close(); toast('已新增，背號已帶入'); };
+$('copy-list').onclick = e => { const b = e.target.closest('[data-copy]'); if (!b) return; const s = blankSheet(DB.sheets[b.dataset.copy]); if (s.rows.filter(r => r.no).length >= 10) s.lnClosed = true; DB.sheets[s.id] = s; DB.cur = s.id; undo = []; save(); render(); $('dlg-new').close(); toast('已新增，背號已帶入'); };
 function download(name, text, type) {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('已下載 ' + name); }
   catch (_) { toast('此環境不支援下載'); }
