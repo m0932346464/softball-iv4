@@ -283,3 +283,7 @@ td.num,th.num{text-align:right}
   .mast.lr .mast-bar{grid-area:b;padding:0;margin:0;max-width:none;justify-content:flex-end}
   .mast.lr .mast-bar label{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
 }
+/* 頁首選單：標籤放在選單左邊（同一行），不再上下排列增加高度 */
+@media (min-width:700px){
+  .mast-bar label{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+}
