@@ -372,7 +372,7 @@ if ('serviceWorker' in navigator) {
     <section class="panel tabpane" data-t="users" hidden>
       <div class="ph"><h2>帳號與權限</h2><span class="note">新紀錄員先到<a href="signup.html">紀錄員註冊頁</a>註冊，再於此開通</span></div>
       <div class="pb"><div class="tbl-wrap" style="max-height:none"><table>
-        <thead><tr><th>姓名</th><th>Email</th><th>註冊時間</th><th>權限</th></tr></thead>
+        <thead><tr><th>姓名</th><th>Email</th><th>註冊時間</th><th>權限</th><th></th></tr></thead>
         <tbody id="user-rows"></tbody>
       </table></div></div>
     </section>
@@ -380,7 +380,7 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <div class="confirm" id="confirm" hidden>
-  <div class="in"><span id="cf-msg" style="flex:1 1 240px"></span><button class="ghost" type="button" id="cf-no">取消</button><button class="btn-danger" type="button" id="cf-yes">確認刪除</button></div>
+  <div class="in"><span id="cf-msg" style="flex:1 1 240px;white-space:pre-line"></span><button class="ghost" type="button" id="cf-no">取消</button><button class="btn-danger" type="button" id="cf-yes">確認刪除</button></div>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
 
@@ -938,8 +938,16 @@ function renderUsers() {
   $('user-rows').innerHTML = [...D.users].sort((a, b) => (order[a.role] ?? 0) - (order[b.role] ?? 0)).map(u => `<tr data-id="${u.id}">
     <td><input data-k="name" value="${esc(u.name || '')}" placeholder="填寫姓名" aria-label="姓名" style="width:100%;min-width:100px"></td><td>${esc(u.email || u.id)}${u.id === me ? ' <span class="badge">你</span>' : ''}</td><td>${fmtDT(u.createdAt)}</td>
     <td><select data-k="role" aria-label="權限" ${u.id === me ? 'disabled' : ''}>${[['pending', '待開通'], ['scorer', '紀錄員'], ['admin', '管理員']].map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-    ${u.role === 'pending' ? '<span class="badge pending">待開通</span>' : ''}</td></tr>`).join('');
+    ${u.role === 'pending' ? '<span class="badge pending">待開通</span>' : ''}</td>
+    <td>${u.id === me ? '' : `<button class="ghost sm" type="button" data-del-user="${u.id}">${u.role === 'pending' ? '剔除申請' : '移除帳號'}</button>`}</td></tr>`).join('');
 }
+$('user-rows').addEventListener('click', e => {   // 剔除申請／移除紀錄員：刪掉權限資料，對方就無法再進入紀錄與後台頁面
+  const b = e.target.closest('[data-del-user]'); if (!b) return;
+  const u = D.users.find(x => x.id === b.dataset.delUser); if (!u) return;
+  const who = `${u.name || '（未填姓名）'}・${u.email || u.id}`;
+  ask(`${u.role === 'pending' ? '剔除這筆申請' : '移除這個帳號的權限'}？\n${who}\n移除後對方無法再登入紀錄或後台；已記錄、已匯入的資料不受影響。對方若再到註冊頁申請，會重新出現在「待開通」。`, u.role === 'pending' ? '剔除' : '移除',
+    () => FB.db.collection('users').doc(u.id).delete().then(() => { D.users = D.users.filter(x => x.id !== u.id); renderUsers(); toast(`已${u.role === 'pending' ? '剔除' : '移除'}：${who}`); }, err => toast(friendlyError(err))));
+});
 $('user-rows').addEventListener('change', e => {
   const id = e.target.closest('tr')?.dataset.id; if (!id) return;
   if (e.target.dataset.k === 'name') { FB.db.collection('users').doc(id).update({ name: e.target.value.trim() }).then(() => toast('已更新姓名'), err => toast(friendlyError(err))); return; }
