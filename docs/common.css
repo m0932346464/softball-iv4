@@ -271,3 +271,15 @@ td.num,th.num{text-align:right}
 :root { --xt-bg: #fee2e2; --xt: #dc2626; }
 .xt { display: inline-flex; align-items: center; justify-content: center; height: 1.45em; padding: 0 .28em; margin: 0 .1em 0 .3em; border-radius: 5px; font-size: .78em; font-weight: 800; line-height: 1; vertical-align: .1em; white-space: nowrap; background: var(--xt-bg); color: var(--xt); }
 .xt.xu { background: #eef0f3; color: #8a94a3; }
+/* 寬螢幕：標題在左、選單與連結在右（左右排列，頁首更矮） */
+@media (min-width:1000px){
+  .mast.lr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t w" "t b";column-gap:32px;row-gap:6px;align-items:center;
+    padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .mast.lr .mast-top{display:contents}
+  .mast.lr h1{grid-area:t;flex-wrap:wrap;row-gap:6px;margin:0}
+  .mast.lr h1::after{content:"";flex-basis:100%;order:2}
+  .mast.lr .brand-eyebrow{order:3;margin-left:42px}
+  .mast.lr .who{grid-area:w;justify-self:end}
+  .mast.lr .mast-bar{grid-area:b;padding:0;margin:0;max-width:none;justify-content:flex-end}
+  .mast.lr .mast-bar label{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+}
